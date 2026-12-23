@@ -15,8 +15,9 @@
   // the story: one screen, and the scroll position decides what is on it (times are in screen heights)
   const root = document.documentElement, story = $('.story'), stage = $('.stage'), hero = $('.hero-text'), heroShot = $('.hero-shot'), views = $('.views'), whole = $('.whole');
   const steps = $$('.step'), shots = $$('.view'), scenes = $$('.scene'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const V0 = 2.3, V = 1.6, S0 = V0 + 4 * V + .7, S = 1; // first view, time per view, first scene, time per scene
-  root.style.setProperty('--len', (S0 + 3 * S + 1.35) * 100 + 'vh');
+  const V0 = 2.3, narrow = matchMedia('(max-width: 860px)'), unit = window.CSS?.supports('height', '1svh') ? 'svh' : 'vh';
+  let V, S0, S, K; // time per view, first scene, time per scene, and how much faster a phone goes through it all
+  const pace = () => { [V, S, K] = narrow.matches ? [1, .9, 1.3] : [1.6, 1, 1]; S0 = V0 + 4 * V + .7; root.style.setProperty('--len', ((S0 + 3 * S + .3) / K + 1.05) * 100 + unit); };
   const clamp = (x) => Math.min(1, Math.max(0, x)), part = (p, a, b) => clamp((p - a) / (b - a)), soft = (x) => x * x * (3 - 2 * x);
   const put = (el, o, t) => { el.style.opacity = o; if (t !== undefined) el.style.transform = t; el.classList.toggle('idle', o < .5); };
   const wallBox = $('.parts'), wall = $('#belts'); let q = -1;
@@ -39,7 +40,7 @@
       el.children[1].style.opacity = el.children[2].style.opacity = words; el.children[1].style.transform = `translateY(${-x * 90}px)`;
     });
   };
-  const goal = () => Math.max(0, -story.getBoundingClientRect().top / stage.clientHeight);
+  const goal = () => Math.max(0, -story.getBoundingClientRect().top / stage.clientHeight * K);
   const wallGoal = () => { const r = wallBox.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - stage.clientHeight)); };
   let ticking = false, before = 0;
   const tick = (t) => { // follow the scroll with a little glide
@@ -50,11 +51,12 @@
   };
   const kick = () => { if (live && !ticking) { ticking = true; requestAnimationFrame(tick); } };
   const setup = () => {
+    pace();
     const want = !calm.matches && innerHeight >= 560; if (want === live) return kick();
     live = want; root.classList.toggle('live', live); now = -1;
     if (live) kick(); else [hero, heroShot, whole, views, ...scenes, ...scenes.flatMap((x) => [...x.children])].forEach((el) => { el.style.opacity = el.style.transform = ''; el.classList.remove('idle'); });
   };
-  const goTo = (p) => scrollTo({ top: story.offsetTop + p * stage.clientHeight });
+  const goTo = (p) => scrollTo({ top: story.offsetTop + p / K * stage.clientHeight });
   steps.forEach((b, i) => { b.addEventListener('click', () => live ? goTo(V0 + (i + .4) * V) : choose(i)); b.addEventListener('focus', () => { if (live && b.matches(':focus-visible')) goTo(V0 + (i + .4) * V); }); });
   hero.addEventListener('focusin', (e) => { if (live && e.target.matches(':focus-visible')) goTo(0); });
   addEventListener('scroll', kick, { passive: true }); addEventListener('resize', setup); calm.addEventListener('change', setup); setup();
@@ -63,24 +65,24 @@
   (() => {
     const cv = $('#traces'), g = cv.getContext('2d'); let paths = [], base, w, h, raf = 0, last = 0;
     const build = () => {
-      const k = Math.min(devicePixelRatio, 1.5); w = innerWidth; h = innerHeight; cv.width = w * k; cv.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
+      const k = Math.min(devicePixelRatio, 1.5); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * k; cv.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, u = 44; paths = [];
-      for (let i = 0; i < Math.round(w * h / 52000); i++) {
+      for (let i = 0; i < Math.round(w * h / 76000); i++) {
         let x = Math.round(rnd() * w / u) * u, y = Math.round(rnd() * h / u) * u, dir = Math.floor(rnd() * 8); const pts = [[x, y]]; let len = 0;
         for (let s = 0; s < 4; s++) { const n = 2 + Math.floor(rnd() * 5), a = dir * Math.PI / 4, dx = Math.round(Math.cos(a)), dy = Math.round(Math.sin(a)); x += dx * n * u; y += dy * n * u; pts.push([x, y]); len += Math.hypot(dx, dy) * n * u; dir = (dir + (rnd() < .5 ? 1 : 7)) % 8; }
-        paths.push({ pts, len, at: rnd(), signal: i % 3 === 0 });
+        paths.push({ pts, len, at: rnd(), signal: i % 5 === 0 });
       }
-      base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(k, 0, 0, k, 0, 0); b.strokeStyle = b.fillStyle = 'rgba(138,160,200,.075)'; b.lineWidth = 1.5; b.lineJoin = 'round';
-      for (const { pts } of paths) { b.beginPath(); pts.forEach(([x, y], i) => i ? b.lineTo(x, y) : b.moveTo(x, y)); b.stroke(); for (const [x, y] of [pts[0], pts.at(-1)]) { b.beginPath(); b.arc(x, y, 3.5, 0, 7); b.fill(); } }
+      base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; const b = base.getContext('2d'); b.setTransform(k, 0, 0, k, 0, 0); b.strokeStyle = b.fillStyle = 'rgba(138,160,200,.042)'; b.lineWidth = 1; b.lineJoin = 'round';
+      for (const { pts } of paths) { b.beginPath(); pts.forEach(([x, y], i) => i ? b.lineTo(x, y) : b.moveTo(x, y)); b.stroke(); for (const [x, y] of [pts[0], pts.at(-1)]) { b.beginPath(); b.arc(x, y, 2.5, 0, 7); b.fill(); } }
     };
     const paint = () => {
-      g.clearRect(0, 0, w, h); g.drawImage(base, 0, 0, w, h); g.strokeStyle = 'rgba(76,141,255,.5)'; g.lineWidth = 1.5; g.lineJoin = 'round';
+      g.clearRect(0, 0, w, h); g.drawImage(base, 0, 0, w, h); g.strokeStyle = 'rgba(76,141,255,.2)'; g.lineWidth = 1; g.lineJoin = 'round';
       for (const q of paths) if (q.signal) { const run = q.len + 90; g.setLineDash([70, run * 2]); g.lineDashOffset = 80 - (q.at % 1) * run; g.beginPath(); q.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
       g.setLineDash([]);
     };
-    const loop = (t) => { raf = requestAnimationFrame(loop); if (t - last < 33) return; const dt = Math.min(100, t - last); last = t; paths.forEach((q) => { q.at += dt * .055 / (q.len + 90); }); paint(); };
+    const loop = (t) => { raf = requestAnimationFrame(loop); if (t - last < 33) return; const dt = Math.min(100, t - last); last = t; paths.forEach((q) => { q.at += dt * .038 / (q.len + 90); }); paint(); };
     const start = () => { cancelAnimationFrame(raf); build(); if (calm.matches) g.drawImage(base, 0, 0, w, h); else raf = requestAnimationFrame(loop); };
-    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(start, 150); }); calm.addEventListener('change', start); start();
+    let t; addEventListener('resize', () => { if (cv.clientWidth === w && cv.clientHeight === h) return; clearTimeout(t); t = setTimeout(start, 150); }); calm.addEventListener('change', start); start();
   })();
 
   const site = window.SITE;
@@ -109,7 +111,14 @@
   $('#v').textContent = 'Version ' + site.version;
   $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB';
   const note = $('#dl-note');
-  if (!/Windows/.test(navigator.userAgent)) note.textContent = 'You are not on a Windows PC right now. CircuitLabs only runs on Windows.';
+  if (!/Windows/.test(navigator.userAgent)) {
+    note.textContent = 'CircuitLabs runs on Windows PCs, so open this page on yours to install it.';
+    const send = $('#dl-send'), link = location.href.split('#')[0]; send.hidden = false;
+    send.addEventListener('click', async () => {
+      try { if (navigator.share) await navigator.share({ title: 'CircuitLabs', url: link }); else { await navigator.clipboard.writeText(link); send.textContent = 'Link copied'; } }
+      catch (e) { if (e.name !== 'AbortError') note.textContent = 'Open this address on your PC: ' + link; }
+    });
+  }
   $('#dl').addEventListener('click', () => { if (site.setup.url) note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
   $('#h1n').textContent = site.setup.name; $('#h1').textContent = site.setup.sha256; $('#h2n').textContent = site.zip.name; $('#h2').textContent = site.zip.sha256;
 })();
