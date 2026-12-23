@@ -1,0 +1,40 @@
+// Refreshes everything on the page that comes from the project: data.js (parts, version, file sizes, checksums),
+// terms.html and privacy.html. Run it after each release:  .tools\node\node.exe website\build.cjs
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'), { rolldown } = require(path.join(root, 'node_modules', 'rolldown'));
+
+// ---- the only setting: the web folder the installer and zip are in, e.g. 'https://github.com/NAME/REPO/releases/download/v0.3.1/'
+const DOWNLOAD_BASE = '';
+
+const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const sums = fs.readFileSync(path.join(root, 'release', 'SHA256.txt'), 'utf8').trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/));
+const file = (end) => {
+  const name = `CircuitLabs-${version}-${end}`, sum = sums.find((s) => s[1] === name);
+  if (!sum) throw new Error(`release/SHA256.txt has no ${name}: make the release first.`);
+  return { name, sha256: sum[0], mb: Math.round(fs.statSync(path.join(root, 'release', name)).size / 1e6), url: DOWNLOAD_BASE && DOWNLOAD_BASE + name };
+};
+const parts = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map(({ name, category, file }) => ({ name, category, file }));
+fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, setup: file('setup.exe'), zip: file('win.zip'), parts }, null, 1)};\n`);
+
+// the legal texts are the app's own, so the two can't drift apart
+const legal = async (f) => {
+  // same setting as tools/make-release.cjs: the texts for a release without the store
+  const plugins = [{ name: 'store-off', transform: (code, id) => id.endsWith('release.ts') ? code.replace('(import.meta as any).env', "({ VITE_STORE: 'off' })") : null }];
+  const { output } = await (await rolldown({ input: path.join(root, 'src', 'legal', f + '.ts'), plugins })).generate({ format: 'cjs' });
+  const m = { exports: {} };
+  new Function('module', 'exports', output[0].code)(m, m.exports);
+  return m.exports;
+};
+const page = (title, body) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} - CircuitLabs</title>
+<link rel="icon" href="brand/app-icon-32.png"><link rel="stylesheet" href="styles.css"></head>
+<body class="doc"><header class="nav"><a class="logo" href="index.html"><img src="brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a><a class="nav-link" href="index.html">Back to the main page</a></header>
+<main class="legal">${body}</main></body></html>
+`;
+(async () => {
+  const { EULA_TERMS_HTML } = await legal('eula'), { PRIVACY_HTML, PRIVACY_OFFLINE } = await legal('privacy');
+  if (PRIVACY_OFFLINE && PRIVACY_HTML !== PRIVACY_OFFLINE) throw new Error('these are the store texts, not the release ones');
+  fs.writeFileSync(path.join(__dirname, 'terms.html'), page('Terms of Service', EULA_TERMS_HTML));
+  fs.writeFileSync(path.join(__dirname, 'privacy.html'), page('Privacy Policy', PRIVACY_HTML));
+  console.log(`website ready: ${version}, ${parts.length} parts, download link ${DOWNLOAD_BASE || 'NOT SET'}`);
+})();

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>CircuitLabs</title>
+  <!-- CircuitLabs mark (2026-12): an extruded "C" (front face + darker side face) with a plug/pin entering it.
+       Pure geometry on a 24-unit grid, transparent background. Keep in sync with tools/make-brand-icon.cjs. -->
+  <path d="M0.47 7.83L4.61 3.81V20.18L0.47 16.03Z" fill="#6686DF"/>
+  <path d="M4.61 3.81H18.45V7.91H10.89L9.45 9.35V14.65L10.89 16.09H18.45V20.18H4.61Z" fill="#7398FD"/>
+  <rect x="11.25" y="9.53" width="7.22" height="4.78" fill="#747474"/>
+  <rect x="18.47" y="9.53" width="5.09" height="4.78" fill="#B0B0B0"/>
+</svg>

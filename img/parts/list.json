@@ -1,0 +1,667 @@
+[
+ {
+  "id": "bb-400",
+  "name": "Breadboard",
+  "category": "Boards",
+  "origin": "built-in",
+  "file": "bb-400.webp"
+ },
+ {
+  "id": "esp32-devkit-v1",
+  "name": "ESP32 DevKit V1 (30-pin)",
+  "category": "Boards",
+  "origin": "built-in",
+  "file": "esp32-devkit-v1.webp"
+ },
+ {
+  "id": "arduino-uno-r3",
+  "name": "Arduino Uno R3",
+  "category": "Boards",
+  "origin": "built-in",
+  "file": "arduino-uno-r3.webp"
+ },
+ {
+  "id": "tact-6x6",
+  "name": "Pushbutton",
+  "category": "Switches",
+  "origin": "built-in",
+  "file": "tact-6x6.webp"
+ },
+ {
+  "id": "potentiometer",
+  "name": "Potentiometer",
+  "category": "Passives",
+  "origin": "built-in",
+  "file": "potentiometer.webp"
+ },
+ {
+  "id": "freenove-lcd1602-i2c",
+  "name": "LCD 1602 I2C (16x2)",
+  "category": "Displays",
+  "origin": "built-in",
+  "file": "freenove-lcd1602-i2c.webp"
+ },
+ {
+  "id": "lcd1602-i2c-blue",
+  "name": "LCD 1602 I2C, blue backlight (16x2)",
+  "category": "Displays",
+  "origin": "built-in",
+  "file": "lcd1602-i2c-blue.webp"
+ },
+ {
+  "id": "lcd2004-i2c-blue",
+  "name": "LCD 2004 I2C, blue backlight (20x4)",
+  "category": "Displays",
+  "origin": "built-in",
+  "file": "lcd2004-i2c-blue.webp"
+ },
+ {
+  "id": "sk6812-ec20-matrix",
+  "name": "SK6812-EC20 LED matrix (clear PCB)",
+  "category": "Displays",
+  "origin": "built-in",
+  "file": "sk6812-ec20-matrix.webp"
+ },
+ {
+  "id": "resistor",
+  "name": "Resistor",
+  "category": "Passives",
+  "origin": "built-in",
+  "file": "resistor.webp"
+ },
+ {
+  "id": "led",
+  "name": "LED",
+  "category": "LEDs",
+  "origin": "built-in",
+  "file": "led.webp"
+ },
+ {
+  "id": "ws2812b-stick-8",
+  "name": "WS2812B stick, 8 LEDs",
+  "category": "LEDs",
+  "origin": "core",
+  "file": "ws2812b-stick-8.webp"
+ },
+ {
+  "id": "ws2812b-ring-12",
+  "name": "WS2812B ring, 12 LEDs",
+  "category": "LEDs",
+  "origin": "core",
+  "file": "ws2812b-ring-12.webp"
+ },
+ {
+  "id": "ws2812b-ring-16",
+  "name": "WS2812B ring, 16 LEDs",
+  "category": "LEDs",
+  "origin": "core",
+  "file": "ws2812b-ring-16.webp"
+ },
+ {
+  "id": "ws2812b-ring-24",
+  "name": "WS2812B ring, 24 LEDs",
+  "category": "LEDs",
+  "origin": "core",
+  "file": "ws2812b-ring-24.webp"
+ },
+ {
+  "id": "ws2812b-strip-1m-60",
+  "name": "WS2812B strip, 1 m, 60 LEDs",
+  "category": "LEDs",
+  "origin": "core",
+  "file": "ws2812b-strip-1m-60.webp"
+ },
+ {
+  "id": "adxl345-module",
+  "name": "3-axis accelerometer",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "adxl345-module.webp"
+ },
+ {
+  "id": "battery-4xaa",
+  "name": "AA battery pack",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "battery-4xaa.webp"
+ },
+ {
+  "id": "battery-9v",
+  "name": "9 V battery",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "battery-9v.webp"
+ },
+ {
+  "id": "bh1750-module",
+  "name": "Digital light sensor (lux)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "bh1750-module.webp"
+ },
+ {
+  "id": "bme280-module",
+  "name": "Pressure, humidity & temperature sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "bme280-module.webp"
+ },
+ {
+  "id": "bmp280-module",
+  "name": "Pressure & temperature sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "bmp280-module.webp"
+ },
+ {
+  "id": "buck-lm2596",
+  "name": "Step-down (buck) converter",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "buck-lm2596.webp"
+ },
+ {
+  "id": "buzzer-active-5v",
+  "name": "Active buzzer",
+  "category": "Outputs",
+  "origin": "bundle",
+  "file": "buzzer-active-5v.webp"
+ },
+ {
+  "id": "buzzer-passive",
+  "name": "Passive buzzer",
+  "category": "Outputs",
+  "origin": "bundle",
+  "file": "buzzer-passive.webp"
+ },
+ {
+  "id": "cap-ceramic",
+  "name": "Ceramic capacitor",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "cap-ceramic.webp"
+ },
+ {
+  "id": "cap-electrolytic",
+  "name": "Electrolytic capacitor",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "cap-electrolytic.webp"
+ },
+ {
+  "id": "daoki-5mm-rgb-ca",
+  "name": "5mm 4-Pin RGB LED (Common Anode)",
+  "category": "LEDs",
+  "origin": "bundle",
+  "file": "daoki-5mm-rgb-ca.webp"
+ },
+ {
+  "id": "darlington-tip120",
+  "name": "NPN transistor TIP120",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "darlington-tip120.webp"
+ },
+ {
+  "id": "dc-jack-5521",
+  "name": "DC barrel jack 5.5 x 2.1 mm",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "dc-jack-5521.webp"
+ },
+ {
+  "id": "dc-motor-130",
+  "name": "DC motor",
+  "category": "Outputs",
+  "origin": "bundle",
+  "file": "dc-motor-130.webp"
+ },
+ {
+  "id": "dht22",
+  "name": "Temperature & humidity sensor (precise)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "dht22.webp"
+ },
+ {
+  "id": "diode-1n4007",
+  "name": "Rectifier diode",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "diode-1n4007.webp"
+ },
+ {
+  "id": "diode-1n4148",
+  "name": "Signal diode 1N4148",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "diode-1n4148.webp"
+ },
+ {
+  "id": "diode-1n5819",
+  "name": "Schottky diode 1N5819",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "diode-1n5819.webp"
+ },
+ {
+  "id": "dip-switch-4",
+  "name": "DIP switch, 4 positions",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "dip-switch-4.webp"
+ },
+ {
+  "id": "dip-switch-8",
+  "name": "DIP switch, 8 positions",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "dip-switch-8.webp"
+ },
+ {
+  "id": "ds18b20",
+  "name": "Digital thermometer (1-Wire)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ds18b20.webp"
+ },
+ {
+  "id": "ec11-encoder",
+  "name": "Rotary encoder EC11",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "ec11-encoder.webp"
+ },
+ {
+  "id": "fsr-402",
+  "name": "Force sensitive resistor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "fsr-402.webp"
+ },
+ {
+  "id": "hall-a3144",
+  "name": "Hall effect sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "hall-a3144.webp"
+ },
+ {
+  "id": "hc-sr04",
+  "name": "Ultrasonic distance sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "hc-sr04.webp"
+ },
+ {
+  "id": "hmc5883l-module",
+  "name": "3-axis magnetometer (compass)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "hmc5883l-module.webp"
+ },
+ {
+  "id": "hx711-module",
+  "name": "24-bit load-cell amplifier",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "hx711-module.webp"
+ },
+ {
+  "id": "ic-74hc595",
+  "name": "Shift register 74HC595",
+  "category": "ICs",
+  "origin": "bundle",
+  "file": "ic-74hc595.webp"
+ },
+ {
+  "id": "ic-ne555",
+  "name": "555 timer NE555",
+  "category": "ICs",
+  "origin": "bundle",
+  "file": "ic-ne555.webp"
+ },
+ {
+  "id": "ic-uln2003a",
+  "name": "Darlington array ULN2003A",
+  "category": "ICs",
+  "origin": "bundle",
+  "file": "ic-uln2003a.webp"
+ },
+ {
+  "id": "ina219-module",
+  "name": "Current / power monitor (I2C)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ina219-module.webp"
+ },
+ {
+  "id": "ir-obstacle-fc51",
+  "name": "IR obstacle sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ir-obstacle-fc51.webp"
+ },
+ {
+  "id": "ir-receiver-vs1838b",
+  "name": "IR receiver 38 kHz",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ir-receiver-vs1838b.webp"
+ },
+ {
+  "id": "ir-remote-nec",
+  "name": "IR remote control (21 keys, NEC)",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "ir-remote-nec.webp"
+ },
+ {
+  "id": "joystick-ky023",
+  "name": "Joystick module",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "joystick-ky023.webp"
+ },
+ {
+  "id": "keypad-3x4-membrane",
+  "name": "3x4 membrane keypad",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "keypad-3x4-membrane.webp"
+ },
+ {
+  "id": "keypad-4x4-membrane",
+  "name": "4x4 membrane keypad",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "keypad-4x4-membrane.webp"
+ },
+ {
+  "id": "keypad-4x4-tact-module",
+  "name": "4x4 tactile keypad module",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "keypad-4x4-tact-module.webp"
+ },
+ {
+  "id": "ky-004-button",
+  "name": "Button module",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "ky-004-button.webp"
+ },
+ {
+  "id": "ky-040-encoder",
+  "name": "Rotary encoder module",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "ky-040-encoder.webp"
+ },
+ {
+  "id": "l298n-module",
+  "name": "L298N dual motor driver module",
+  "category": "Motion",
+  "origin": "bundle",
+  "file": "l298n-module.webp"
+ },
+ {
+  "id": "ldr-gl5528",
+  "name": "Photoresistor (LDR)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ldr-gl5528.webp"
+ },
+ {
+  "id": "ldr-module-lm393",
+  "name": "Light sensor module",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ldr-module-lm393.webp"
+ },
+ {
+  "id": "led-5mm-bicolor",
+  "name": "Bi-colour LED 5 mm (red/green)",
+  "category": "LEDs",
+  "origin": "bundle",
+  "file": "led-5mm-bicolor.webp"
+ },
+ {
+  "id": "led-5mm-white",
+  "name": "White LED 5 mm",
+  "category": "LEDs",
+  "origin": "bundle",
+  "file": "led-5mm-white.webp"
+ },
+ {
+  "id": "led-ir-940nm",
+  "name": "IR LED 940 nm (5 mm)",
+  "category": "LEDs",
+  "origin": "bundle",
+  "file": "led-ir-940nm.webp"
+ },
+ {
+  "id": "level-shifter-4ch",
+  "name": "Logic level shifter, 4 channel",
+  "category": "Modules",
+  "origin": "bundle",
+  "file": "level-shifter-4ch.webp"
+ },
+ {
+  "id": "lm35",
+  "name": "Analog temperature sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "lm35.webp"
+ },
+ {
+  "id": "mpu6050-gy521",
+  "name": "6-axis accelerometer + gyro",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "mpu6050-gy521.webp"
+ },
+ {
+  "id": "mq2-gas-module",
+  "name": "Gas / smoke sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "mq2-gas-module.webp"
+ },
+ {
+  "id": "nmos-2n7000",
+  "name": "N-MOSFET 2N7000",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "nmos-2n7000.webp"
+ },
+ {
+  "id": "nmos-irlz44n",
+  "name": "N-channel MOSFET (logic level)",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "nmos-irlz44n.webp"
+ },
+ {
+  "id": "npn-2n3904",
+  "name": "NPN transistor 2N3904",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "npn-2n3904.webp"
+ },
+ {
+  "id": "npn-pn2222a",
+  "name": "NPN transistor",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "npn-pn2222a.webp"
+ },
+ {
+  "id": "ntc-10k-3950",
+  "name": "Thermistor 10 kΩ (NTC)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "ntc-10k-3950.webp"
+ },
+ {
+  "id": "oled-ssd1306-096",
+  "name": "OLED 0.96\" 128x64 I2C (SSD1306)",
+  "category": "Displays",
+  "origin": "bundle",
+  "file": "oled-ssd1306-096.webp"
+ },
+ {
+  "id": "opto-pc817",
+  "name": "Optocoupler PC817",
+  "category": "ICs",
+  "origin": "bundle",
+  "file": "opto-pc817.webp"
+ },
+ {
+  "id": "pir-hc-sr501",
+  "name": "PIR motion sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "pir-hc-sr501.webp"
+ },
+ {
+  "id": "pnp-2n3906",
+  "name": "PNP transistor 2N3906",
+  "category": "Transistors",
+  "origin": "bundle",
+  "file": "pnp-2n3906.webp"
+ },
+ {
+  "id": "psu-mb102",
+  "name": "Breadboard power supply",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "psu-mb102.webp"
+ },
+ {
+  "id": "reed-switch",
+  "name": "Reed switch",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "reed-switch.webp"
+ },
+ {
+  "id": "reg-lm7805",
+  "name": "5 V regulator",
+  "category": "Power",
+  "origin": "bundle",
+  "file": "reg-lm7805.webp"
+ },
+ {
+  "id": "relay-module-5v",
+  "name": "Relay module (1 channel, 5 V)",
+  "category": "Outputs",
+  "origin": "bundle",
+  "file": "relay-module-5v.webp"
+ },
+ {
+  "id": "rgb-5mm-cc",
+  "name": "5mm 4-Pin RGB LED (Common Cathode)",
+  "category": "LEDs",
+  "origin": "bundle",
+  "file": "rgb-5mm-cc.webp"
+ },
+ {
+  "id": "seg7-1d-cc-056",
+  "name": "7-segment display, 1 digit, common cathode",
+  "category": "Displays",
+  "origin": "bundle",
+  "file": "seg7-1d-cc-056.webp"
+ },
+ {
+  "id": "servo-sg90",
+  "name": "Micro servo SG90",
+  "category": "Motion",
+  "origin": "bundle",
+  "file": "servo-sg90.webp"
+ },
+ {
+  "id": "slide-pot-module-b10k",
+  "name": "Slide potentiometer module",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "slide-pot-module-b10k.webp"
+ },
+ {
+  "id": "slide-switch-spdt",
+  "name": "Slide switch (SPDT)",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "slide-switch-spdt.webp"
+ },
+ {
+  "id": "soil-moisture-module",
+  "name": "Soil moisture sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "soil-moisture-module.webp"
+ },
+ {
+  "id": "stepper-28byj48",
+  "name": "Stepper motor 28BYJ-48 (5 V)",
+  "category": "Motion",
+  "origin": "bundle",
+  "file": "stepper-28byj48.webp"
+ },
+ {
+  "id": "tilt-switch-sw520d",
+  "name": "Tilt switch",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "tilt-switch-sw520d.webp"
+ },
+ {
+  "id": "tm1637-4d-module",
+  "name": "TM1637 4-digit display module",
+  "category": "Displays",
+  "origin": "bundle",
+  "file": "tm1637-4d-module.webp"
+ },
+ {
+  "id": "tmp36",
+  "name": "Analog temperature sensor (low voltage)",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "tmp36.webp"
+ },
+ {
+  "id": "toggle-switch-mts102",
+  "name": "Toggle switch SPDT",
+  "category": "Switches",
+  "origin": "bundle",
+  "file": "toggle-switch-mts102.webp"
+ },
+ {
+  "id": "ttp223-touch",
+  "name": "Capacitive touch button",
+  "category": "Input",
+  "origin": "bundle",
+  "file": "ttp223-touch.webp"
+ },
+ {
+  "id": "uln2003-driver-board",
+  "name": "ULN2003 stepper driver board",
+  "category": "Motion",
+  "origin": "bundle",
+  "file": "uln2003-driver-board.webp"
+ },
+ {
+  "id": "vl53l0x-module",
+  "name": "Time-of-flight distance sensor",
+  "category": "Sensors",
+  "origin": "bundle",
+  "file": "vl53l0x-module.webp"
+ },
+ {
+  "id": "zener-1n4733a",
+  "name": "Zener diode 5.1 V",
+  "category": "Passives",
+  "origin": "bundle",
+  "file": "zener-1n4733a.webp"
+ }
+]

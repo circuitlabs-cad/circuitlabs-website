@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Terms of Service - CircuitLabs</title>
+<link rel="icon" href="brand/app-icon-32.png"><link rel="stylesheet" href="styles.css"></head>
+<body class="doc"><header class="nav"><a class="logo" href="index.html"><img src="brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a><a class="nav-link" href="index.html">Back to the main page</a></header>
+<main class="legal">
+<h2>Part A: End User License Agreement and Terms of Service</h2>
+<p class="eula-meta">Last updated: December 23, 2026</p>
+<p>This agreement is between you and Stefan Salga, operating as CircuitLabs, based in Ontario, Canada ("we", "us"). It covers the CircuitLabs desktop application, its documentation and any updates (the "Software"). By clicking "Accept", or by installing or using the Software, you accept this agreement and acknowledge the Privacy Policy (Part B). If you do not agree, do not install or use the Software. If you use the optional Marketplace, the Marketplace Terms and the Copyright and Content Reporting Policy also apply (Help menu, or the links at the bottom of the Marketplace).</p>
+<p><b>Important:</b> Sections 5 (Safety), 6 (Firmware), 13 (Warranty disclaimer), 14 (Limitation of liability) and 15 (Assumption of risk) limit our responsibility and affect your rights. Please read them.</p>
+
+<h3>1. Who may use CircuitLabs</h3>
+<ul><li>You must be at least 13 years old. If you are under the age of majority where you live, you may use the Software only with the permission of a parent or guardian, who accepts this agreement for you and supervises any work with real electronics.</li><li>Marketplace accounts have their own age limits: at least 13, at least 16 in the European Economic Area (or the lower age of digital consent your country sets), and adults only for selling. See the Privacy Policy and Marketplace Terms.</li><li>If you use the Software in a class or club, the teacher or organiser is responsible for supervising participants and for any consents required.</li><li>If you accept this agreement for an organisation, you confirm that you have authority to bind it.</li><li>You may not use the Software where the law forbids it (see section 18).</li></ul>
+
+<h3>2. Licence and restrictions</h3>
+<p><b>2.1 Grant.</b> We grant you a free, personal, non-exclusive, non-transferable, revocable licence to install and use the Software on devices you own or control, for learning, hobby, educational and design purposes, subject to this agreement. The Software is licensed, not sold.</p>
+<p><b>2.2 Restrictions.</b> You must not:</p>
+<ul><li>sell, rent, lease, sublicense or commercially redistribute the Software;</li><li>copy or share the Software except as this agreement or an open-source licence allows;</li><li>reverse engineer, decompile or modify our proprietary code, except where the law does not allow this restriction or an open-source licence gives you the right;</li><li>remove copyright, trademark or licence notices;</li><li>circumvent the Software's sandbox or other security measures, or build bundles or scripts meant to attack, spy on or damage users or their computers;</li><li>interfere with, overload, scrape or attack the Marketplace or its server, or access it other than through the Software;</li><li>use the Software to design or test devices intended to cause harm, or in breach of any law.</li></ul>
+<p><b>2.3 Reserved rights.</b> We and our licensors keep all rights not expressly granted. No licence is implied.</p>
+<p><b>2.4 Feedback.</b> If you send us ideas or suggestions, we may use them freely, without payment or obligation to you.</p>
+
+<h3>3. Offline by default; when the Software uses the network</h3>
+<p>The Software works offline. Your projects stay on your computer, and its pages are blocked from reaching the internet. It has no advertising, analytics, telemetry or crash reporting. The Software uses the network only when you choose to:</p>
+<ul><li>open the Marketplace (the item list is loaded from our store server);</li><li>sign in with Google (in your web browser), or stay signed in (the Software refreshes the sign-in with Google);</li><li>buy an item or set up seller payouts (Stripe pages open in your web browser);</li><li>download, publish or rate a Marketplace item;</li><li>click an external link, such as a "Buy the real components" link, which opens in your web browser;</li><li>build firmware when a needed compiler or library package is missing (the bundled build tool may download it from its public registry).</li></ul>
+<p>Accounts are optional and are used only for the Marketplace. The Privacy Policy (Part B) explains what is collected when you use these features.</p>
+
+<h3>4. Your projects</h3>
+<p>You own the circuits, projects, firmware and files you create ("Your Projects"). We claim no ownership of them. Your Projects, backups and settings are stored on your own computer, and you are responsible for keeping your own backups. Parts, models and code that ship with the Software or come from third-party or Marketplace bundles carry their own licences, which may require attribution or share-alike, or forbid redistribution.</p>
+
+<h3>5. Safety, simulation accuracy and no professional use</h3>
+<p><b>5.1 The simulator is an approximation.</b> CircuitLabs is an educational and hobby tool. It uses mathematical models and simplifications. Voltages, currents, timing, temperatures, warnings, and the absence of warnings may differ from what happens with real components, which vary with tolerance, temperature, age, counterfeit parts, wiring, power supply and environment. The absence of a warning does not mean a circuit is safe.</p>
+<p><b>5.2 Not a substitute for real-world testing.</b> A simulation does not replace testing real hardware. Before you build or power a real circuit, read the manufacturer's datasheets and absolute maximum ratings, and use proper current limiting, fusing, protection and test equipment. Do not rely on the Software as your only check.</p>
+<p><b>5.3 Real-world hazards.</b> Real electronics can cause electric shock, burns, fire, explosion (including from batteries such as lithium-polymer cells, and from capacitors), injury, property damage, and damage to components, computers and connected devices. You alone are responsible for how you build, power, test and use real hardware, and for working safely, with supervision and protective equipment where appropriate. This also applies to parts bought through sourcing links shown in the Software.</p>
+<p><b>5.4 Prohibited uses.</b> The Software is not designed, tested or intended for, and you must not use it for:</p>
+<ul><li>safety-critical systems, or medical, life-support, automotive, aviation, rail, marine, nuclear or industrial-control applications;</li><li>circuits connected to mains power (for example 120 V or 230 V), or other high-energy circuits that can seriously injure;</li><li>professional engineering sign-off, certification or regulatory compliance evidence.</li></ul>
+
+<h3>6. Firmware and real hardware</h3>
+<p>The Software can compile and run your firmware in emulators (including QEMU for ESP32 and avr8js for Arduino Uno). Emulators do not reproduce every behaviour of real chips. Timing, interrupts, memory, analog behaviour, power draw, radio and failure modes can differ. Firmware that works in the emulator may fail on real hardware, or behave dangerously, for example by driving a motor, heater or relay unexpectedly.</p>
+<p>Before leaving firmware running unattended, or connecting it to anything that can cause harm, test it cautiously on real hardware with safeguards such as current limiting, thermal protection, a watchdog and a physical cut-off.</p>
+
+<h3>7. Third-party, community and Marketplace bundles</h3>
+<ul><li>You can import "part bundles" (data files, 3D models and JavaScript behaviour scripts) from files or the Marketplace. Except for packs published by us, they are made by others. We do not create, review, test, verify or endorse them. They may be inaccurate, unsafe, infringing or malicious.</li><li>Every bundle is checked by the Software before it is installed, and user-generated scripts run only in a sandbox without access to your files or the network. No sandbox is perfect, and we do not promise that it will stop every harm. Import bundles only from sources you trust; you import at your own risk.</li><li>You are responsible for having the right to import, use and share any bundle, and for following its licence.</li><li>Bundle authors and Marketplace sellers are not our agents or representatives, and we are not responsible for what they make, except as the Marketplace Terms or mandatory law provide.</li></ul>
+
+<h3>8. Marketplace</h3>
+<p>In this version the Marketplace only shows the packs that come with the app. Nothing is sold in it, and it has no accounts, uploads or ratings. What this agreement says about buying, selling, accounts and the Marketplace Terms does not apply until a later version adds them and asks you to accept their terms.</p>
+
+<h3>9. Sourcing links</h3>
+<p>Some packs include links to search for the real components on Amazon. These are plain links with no affiliate tag; we earn nothing from them and do not sell, endorse or guarantee those products. Third-party websites are governed by their own terms and privacy policies.</p>
+
+<h3>10. Open-source and third-party components</h3>
+<p>The Software includes components released under open-source licences, including Electron, three.js, avr8js, PlatformIO, QEMU (Espressif's fork), Python and KiCad 3D models. A list of these components, their licences and their required notices is in THIRD-PARTY-NOTICES.txt in the CircuitLabs folder (Help > About > Open-source licences). Those licences apply to those components.</p>
+<p>Nothing in this agreement limits the rights that an open-source licence gives you, and the restrictions in section 2.2 do not apply to those components. If this agreement conflicts with an open-source licence, the open-source licence wins for that component. Source code for components that require it is available by written request to circuitlabs.support@gmail.com, as described in that file.</p>
+
+<h3>11. Trademarks</h3>
+<p>Arduino, ESP32, Espressif, Amazon, Google, Stripe and other product and company names are trademarks of their owners. We use them only to describe the parts, services and software the Software works with. We are not affiliated with, sponsored by or endorsed by those owners. "CircuitLabs" and our logo are ours, and you may not use them without our written permission.</p>
+
+<h3>12. Updates, availability and termination</h3>
+<ul><li><b>Changes.</b> The Software is free and provided as is. We may change, suspend or stop any part of it, including the Marketplace, at any time. We do not promise updates, support, compatibility with future systems, or any level of availability.</li><li><b>Unsigned software.</b> If the Software is not digitally signed, Windows may show "unknown publisher". Download it only from the official CircuitLabs download page and compare the SHA-256 hash we publish there. We are not responsible for copies from other sources.</li><li><b>Ending this agreement.</b> You may stop at any time by uninstalling the Software. We may end your licence, or your access to the Marketplace, if you break this agreement. Then you must stop using the Software and delete your copies. Sections that by their nature should continue (including 4 to 7, 13 to 17 and 20) continue after termination.</li><li><b>Local data.</b> Uninstalling may delete data stored in the app's folder. Export anything you want to keep first.</li></ul>
+
+<h3>13. Disclaimer of warranties</h3>
+<p>TO THE FULLEST EXTENT PERMITTED BY LAW, THE SOFTWARE AND THE MARKETPLACE ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY. THIS INCLUDES ANY WARRANTY OF ACCURACY OF SIMULATION RESULTS, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, UNINTERRUPTED OR ERROR-FREE OPERATION, SECURITY, COMPATIBILITY, AND DATA INTEGRITY. WE DO NOT PROMISE THAT THE SOFTWARE WILL BE FREE OF BUGS OR CRASHES, THAT THE SANDBOX WILL STOP EVERY HARMFUL BUNDLE, OR THAT YOUR PROJECTS WILL NOT BE LOST OR CORRUPTED.</p>
+<p>Some places do not allow certain warranties to be excluded. Where that is so, any such warranty is limited to the shortest duration and narrowest scope the law allows.</p>
+
+<h3>14. Limitation of liability</h3>
+<p><b>14.1 Excluded losses.</b> TO THE FULLEST EXTENT PERMITTED BY LAW, WE ARE NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA OR GOODWILL, OR FOR DAMAGE TO COMPONENTS, DEVICES, COMPUTERS OR PROPERTY, OR FOR INJURY OR LOSS ARISING FROM BUILDING, POWERING OR RUNNING REAL CIRCUITS, HARDWARE OR FIRMWARE BASED ON THE SOFTWARE'S RESULTS.</p>
+<p><b>14.2 Cap.</b> TO THE FULLEST EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ALL CLAIMS RELATING TO THE SOFTWARE AND THE MARKETPLACE WILL NOT EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID US IN THE 12 MONTHS BEFORE THE CLAIM AND (B) CAD $50.</p>
+<p><b>14.3 Any legal theory.</b> These limits apply whether the claim is in contract, tort (including negligence), strict liability, statute or otherwise, and even if we were told the loss was possible.</p>
+<p><b>14.4 What is not limited.</b> Nothing in this agreement excludes or limits liability that cannot lawfully be excluded or limited, including liability for fraud, for death or personal injury caused by negligence where the law does not allow it to be limited, for intentional or gross fault where the law does not allow it to be limited, or your rights under mandatory consumer protection law.</p>
+<p><b>14.5 Why.</b> The core Software is free. The limits in this section reflect that, and are a basic part of the deal between us.</p>
+
+<h3>15. Assumption of risk</h3>
+<p>You understand the risks described in sections 5 to 7. To the fullest extent the law allows, you voluntarily accept those risks and release us from claims for injury, loss or damage arising from real hardware that you (or a minor you supervise or are responsible for) build, power or program using the Software.</p>
+
+<h3>16. Indemnification</h3>
+<p>To the extent the law allows, you will defend and compensate us for third-party claims, losses and reasonable legal costs that arise from (a) content or bundles you create, publish or share, (b) your breach of this agreement, or (c) your infringement of anyone's rights or breach of the law. This section does not apply where consumer protection law forbids it.</p>
+
+<h3>17. Governing law and disputes</h3>
+<p><b>17.1 Governing law.</b> This agreement is governed by the laws of the Province of Ontario and the federal laws of Canada that apply there, without regard to conflict-of-law rules. The UN Convention on Contracts for the International Sale of Goods does not apply.</p>
+<p><b>17.2 Talk to us first.</b> Before starting a claim, email circuitlabs.support@gmail.com with a description of the problem and try to resolve it informally for 30 days.</p>
+<p><b>17.3 Courts.</b> Subject to 17.4, the courts of Ontario are the proper place for disputes about this agreement.</p>
+<p><b>17.4 Your local consumer rights.</b> If you are a consumer, you keep the protection of the mandatory consumer laws where you live, including any right to bring a claim in your local courts. Nothing in this agreement is meant to take those rights away.</p>
+<p><b>17.5 Our IP.</b> We may seek urgent court orders anywhere to protect our intellectual property.</p>
+
+<h3>18. Export controls and sanctions</h3>
+<p>You must follow Canadian, US, EU and other export-control and sanctions laws that apply to you. You confirm that you are not located in, or ordinarily resident in, a country or region under comprehensive sanctions, and are not on a restricted-party list. If you are a US government user, the Software is "commercial computer software" licensed with the rights described in this agreement.</p>
+
+<h3>19. Changes to this agreement</h3>
+<p>We may update this agreement. We will post the new version at the official CircuitLabs download page with a new date and version number, and show it in the app the next time you start it. If a change is material, we will ask you to accept it again. If you keep using the Software after the new version takes effect, you accept it, where the law allows; otherwise you must stop using the Software. A change does not affect claims that arose before it, and does not reduce what you already paid for.</p>
+
+<h3>20. General</h3>
+<ul><li><b>Severability.</b> If a part of this agreement is held invalid, it is limited or reworded to the smallest extent needed, and the rest stays in effect.</li><li><b>Entire agreement.</b> This agreement, the Privacy Policy, the Marketplace Terms and the Copyright and Content Reporting Policy (when you use the Marketplace), and any open-source licences that apply, are the whole agreement between us about the Software.</li><li><b>No waiver.</b> If we do not enforce a right, we have not given it up.</li><li><b>Assignment.</b> You may not transfer this agreement. We may transfer it to a successor, for example in a sale of the business.</li><li><b>Language.</b> The English version controls where the law allows. Translations are for convenience.</li><li><b>Notices.</b> We may give notice by posting it on our website, in the app, or by email if you have given us your address (for example through Google sign-in).</li><li><b>No third-party beneficiaries,</b> except that licensors of open-source components may enforce their own licences, and Marketplace sellers may enforce the licence terms for their items.</li></ul>
+
+<h3>21. Contact</h3>
+<p>Stefan Salga, operating as CircuitLabs, Ontario, Canada · circuitlabs.support@gmail.com</p>
+</main></body></html>
