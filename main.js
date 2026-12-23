@@ -19,6 +19,7 @@
   root.style.setProperty('--len', (S0 + 3 * S + 1.35) * 100 + 'vh');
   const clamp = (x) => Math.min(1, Math.max(0, x)), part = (p, a, b) => clamp((p - a) / (b - a)), soft = (x) => x * x * (3 - 2 * x);
   const put = (el, o, t) => { el.style.opacity = o; if (t !== undefined) el.style.transform = t; el.classList.toggle('idle', o < .5); };
+  const wallBox = $('.parts'), wall = $('#belts'); let q = -1;
   let live = false, now = -1, chosen = 0;
   const choose = (i) => { if (i === chosen) return; chosen = i; steps.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); shots.forEach((v, k) => v.classList.toggle('on', k === i)); };
   const draw = (p) => {
@@ -39,11 +40,13 @@
     });
   };
   const goal = () => Math.max(0, -story.getBoundingClientRect().top / stage.clientHeight);
+  const wallGoal = () => { const r = wallBox.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - stage.clientHeight)); };
   let ticking = false, before = 0;
   const tick = (t) => { // follow the scroll with a little glide
     const to = goal(), dt = before ? Math.min(400, t - before) : 16; before = t; now = now < 0 || Math.abs(to - now) > 2.5 ? to : now + (to - now) * (1 - Math.exp(-dt / 95));
     if (Math.abs(to - now) < .0008) now = to; draw(now);
-    if (now !== to) requestAnimationFrame(tick); else { ticking = false; before = 0; }
+    const qt = wallGoal(); q = q < 0 ? qt : q + (qt - q) * (1 - Math.exp(-dt / 140)); if (Math.abs(qt - q) < .0008) q = qt; wall.style.setProperty('--q', q);
+    if (now !== to || q !== qt) requestAnimationFrame(tick); else { ticking = false; before = 0; }
   };
   const kick = () => { if (live && !ticking) { ticking = true; requestAnimationFrame(tick); } };
   const setup = () => {
