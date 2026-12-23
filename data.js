@@ -1,17 +1,17 @@
 // made by build.cjs
 window.SITE = {
- "version": "0.3.2",
+ "version": "0.3.4",
  "shown": 107,
  "setup": {
-  "name": "CircuitLabs-0.3.2-setup.exe",
-  "sha256": "afd40f13b36866e615355294c59449a7106c8af7ac71d273caecee34ab2cfeac",
-  "mb": 429,
+  "name": "CircuitLabs-0.3.4-setup.exe",
+  "sha256": "31e771bff853ceab2e5aa1466e6f857a982bba720a93de13f49ae7e9654b6748",
+  "mb": 424,
   "url": ""
  },
  "zip": {
-  "name": "CircuitLabs-0.3.2-win.zip",
-  "sha256": "4c6c080952c96d2d444dfd2a58a1b6cde7ed999979edbb5f622f3cd702854e3e",
-  "mb": 482,
+  "name": "CircuitLabs-0.3.4-win.zip",
+  "sha256": "cf49d73d5ed4f838ba094a1eb0efd7069c4027dea1b541338e137bd7afe136bb",
+  "mb": 468,
   "url": ""
  },
  "parts": [

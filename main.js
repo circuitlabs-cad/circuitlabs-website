@@ -107,7 +107,15 @@
 
   // download details
   $('#dl-text').textContent = site.setup.url ? 'Download for Windows' : 'Coming soon';
-  if (site.setup.url) { $('#dl').href = site.setup.url; $('#dl').removeAttribute('aria-disabled'); $('#dl-zip').href = site.zip.url; $('#dl-zip').hidden = false; }
+  $('#dl').classList.toggle('soon', !site.setup.url); $('#dl-zip').hidden = !site.zip.url;
+  const ask = $('#ask'), go = $('#ask-go');
+  const askFor = (f) => { // the note comes first, the file after it
+    $('#ask-file').textContent = f.name; $('#ask-hash').textContent = f.sha256;
+    if (f.url) { go.href = f.url; go.removeAttribute('aria-disabled'); go.textContent = 'Download'; }
+    ask.showModal();
+  };
+  $('#dl').addEventListener('click', () => askFor(site.setup)); $('#dl-zip').addEventListener('click', () => askFor(site.zip));
+  $('#ask-no').addEventListener('click', () => ask.close()); ask.addEventListener('click', (e) => { if (e.target === ask) { const r = ask.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ask.close(); } });
   $('#v').textContent = 'Version ' + site.version;
   $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB';
   const note = $('#dl-note');
@@ -119,6 +127,6 @@
       catch (e) { if (e.name !== 'AbortError') note.textContent = 'Open this address on your PC: ' + link; }
     });
   }
-  $('#dl').addEventListener('click', () => { if (site.setup.url) note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
+  go.addEventListener('click', () => { if (!go.href) return; ask.close(); note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
   $('#h1n').textContent = site.setup.name; $('#h1').textContent = site.setup.sha256; $('#h2n').textContent = site.zip.name; $('#h2').textContent = site.zip.sha256;
 })();
