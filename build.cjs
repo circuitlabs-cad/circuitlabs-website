@@ -1,5 +1,5 @@
 // Refreshes everything on the page that comes from the project: data.js (parts, version, file sizes, checksums),
-// terms.html and privacy.html. Run it after each release:  .tools\node\node.exe website\build.cjs
+// terms.html and privacy.html. Run it after each release and after editing styles.css or main.js:  .tools\node\node.exe website\build.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), { rolldown } = require(path.join(root, 'node_modules', 'rolldown'));
 
@@ -38,5 +38,11 @@ const page = (title, body) => `<!doctype html>
   if (PRIVACY_OFFLINE && PRIVACY_HTML !== PRIVACY_OFFLINE) throw new Error('these are the store texts, not the release ones');
   fs.writeFileSync(path.join(__dirname, 'terms.html'), page('Terms of Service', EULA_TERMS_HTML));
   fs.writeFileSync(path.join(__dirname, 'privacy.html'), page('Privacy Policy', PRIVACY_HTML));
+  // every page names its styles and scripts with a stamp of their contents, so a browser never mixes a new page with old saved files
+  const stamp = (n) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, n))).digest('hex').slice(0, 10);
+  for (const p of ['index.html', 'terms.html', 'privacy.html']) {
+    const at = path.join(__dirname, p), html = fs.readFileSync(at, 'utf8');
+    fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|data\.js|main\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
+  }
   console.log(`website ready: ${version}, ${parts.length} parts, download link ${DOWNLOAD_BASE || 'NOT SET'}`);
 })();
