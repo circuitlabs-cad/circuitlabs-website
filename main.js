@@ -128,5 +128,4 @@
     });
   }
   go.addEventListener('click', () => { if (!go.href) return; ask.close(); note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
-  $('#h1n').textContent = site.setup.name; $('#h1').textContent = site.setup.sha256; $('#h2n').textContent = site.zip.name; $('#h2').textContent = site.zip.sha256;
 })();

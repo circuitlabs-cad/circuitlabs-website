@@ -99,25 +99,20 @@
       </ul>
       <p class="dl-other">Not available for Mac or Linux. <button class="link" id="dl-zip" type="button" aria-haspopup="dialog" hidden>Get the zip instead</button></p>
     </div>
-    <ol class="dl-steps">
-      <li><b>Download the installer</b><span>One file, with every part and example inside.</span></li>
-      <li><b>Open it and choose Install</b><span>It sets up CircuitLabs for your Windows user and adds it to the Start menu.</span></li>
-      <li><b>Run your first circuit</b><span>Pick an example, press Build &amp; Run and watch it work. A short tutorial is there if you want one.</span></li>
-    </ol>
-    <div class="req" id="requirements">
-      <h3>Minimum PC requirements</h3>
-      <dl>
-        <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-        <div><dt>Processor</dt><dd>64-bit Intel or AMD, 4 cores</dd></div>
-        <div><dt>Memory</dt><dd>8 GB RAM</dd></div>
-        <div><dt>Graphics</dt><dd>Built-in graphics with WebGL 2</dd></div>
-        <div><dt>Storage</dt><dd>1.5 GB of free space</dd></div>
-        <div><dt>Screen</dt><dd>1280 x 720 or larger</dd></div>
-      </dl>
-      <p>You need the internet for the download, and once for examples that use extra code libraries.</p>
-    </div>
-    <details class="sum"><summary>Check the file (SHA-256)</summary><p>Compare this with the output of <code>Get-FileHash</code> on the file you downloaded.</p><p class="hash"><b id="h1n"></b><code id="h1"></code></p><p class="hash"><b id="h2n"></b><code id="h2"></code></p></details>
   </div>
+</section>
+
+<section class="req wrap reveal" id="requirements">
+  <h2>Minimum PC requirements</h2>
+  <dl>
+    <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+    <div><dt>Processor</dt><dd>64-bit Intel or AMD, 4 cores</dd></div>
+    <div><dt>Memory</dt><dd>8 GB RAM</dd></div>
+    <div><dt>Graphics</dt><dd>Built-in graphics with WebGL 2</dd></div>
+    <div><dt>Storage</dt><dd>1.5 GB of free space</dd></div>
+    <div><dt>Screen</dt><dd>1280 x 720 or larger</dd></div>
+  </dl>
+  <p>You need the internet for the download, and once for examples that use extra code libraries.</p>
 </section>
 
 <section class="faq wrap" id="questions">
@@ -125,7 +120,7 @@
   <div class="reveal">
     <details><summary>Is it really free?</summary><p>Yes. The app and all the parts shown on this page are included in the download, and it does not ask for an account.</p></details>
     <details><summary><span>Am I limited to the <span class="n">107</span> parts?</span></summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content opens in a later version. Until then, you can already import your own part files.</p></details>
-    <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one in the download section first. If they differ, do not run it.</p></details>
+    <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one shown when you press the download button. If they differ, do not run it.</p></details>
     <details><summary>Which boards can I program?</summary><p>The ESP32 DevKit V1 and the Arduino Uno R3.</p></details>
     <details><summary>Will my circuit behave exactly like this in real life?</summary><p>No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware.</p></details>
     <details><summary>Does it work on Mac or Linux?</summary><p>Not at the moment. CircuitLabs is a Windows app.</p></details>
