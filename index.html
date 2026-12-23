@@ -17,7 +17,7 @@
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="CircuitLabs, top of page"><img src="brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="#app">The app</a><a class="nav-link" href="#parts">Parts</a><a class="nav-link" href="#questions">Questions</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="#app">The app</a><a class="nav-link" href="#parts">Parts</a><a class="nav-link" href="#questions">Q&amp;A</a></nav>
   <a class="btn small" href="#download">Download</a>
 </header>
 
@@ -33,15 +33,20 @@
       <p class="fine">Free. No account. Windows 10 and 11, 64-bit.</p>
     </div>
 
+    <div class="whole">
+      <h2>Your whole bench in one window</h2>
+      <div class="ph"><img src="img/app/uno-security-alarm-3d.webp" alt="The CircuitLabs window with a night alarm circuit running on the bench" width="2400" height="1350"></div>
+    </div>
+
     <div class="views">
-      <div class="steps">
-        <h2>One project, four views</h2>
-        <button class="step on" data-view="0" aria-current="true"><img src="img/app/uno-lcd-menu-3d.webp" alt="" width="96" height="54"><span><b>3D bench</b><small>Place parts and pull wires between real pins.</small></span><i aria-hidden="true"></i></button>
-        <button class="step" data-view="1"><img src="img/app/uno-lcd-menu-2d.webp" alt="" width="96" height="54"><span><b>2D editor</b><small>See every hole and wire from straight above.</small></span><i aria-hidden="true"></i></button>
-        <button class="step" data-view="2"><img src="img/app/uno-lcd-menu-sch.webp" alt="" width="96" height="54"><span><b>Schematic</b><small>Drawn for you from the wiring you built.</small></span><i aria-hidden="true"></i></button>
-        <button class="step" data-view="3"><img src="img/app/uno-lcd-menu-code.webp" alt="" width="96" height="54"><span><b>Firmware</b><small>Write the code beside the circuit and run it.</small></span><i aria-hidden="true"></i></button>
+      <div class="steps" role="group" aria-label="Four views of the same circuit">
+        <p class="same">The same circuit, seen four ways</p>
+        <button class="step on" aria-current="true"><b>3D bench</b><span class="more"><span>Pick up parts, turn them around and pull wires between real pins.</span></span><i aria-hidden="true"></i></button>
+        <button class="step"><b>2D editor</b><span class="more"><span>Look straight down, so every hole and wire is easy to follow.</span></span><i aria-hidden="true"></i></button>
+        <button class="step"><b>Schematic</b><span class="more"><span>The circuit diagram, drawn for you from the wiring you built.</span></span><i aria-hidden="true"></i></button>
+        <button class="step"><b>Firmware</b><span class="more"><span>The code that runs on the board, next to the circuit it controls.</span></span><i aria-hidden="true"></i></button>
       </div>
-      <div class="screen"><div class="view ph on"><img src="img/app/uno-lcd-menu-3d.webp" alt="The 3D bench with an Arduino Uno, a breadboard and a lit LCD" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-2d.webp" alt="The same circuit from straight above in the 2D editor" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-sch.webp" alt="The schematic of the same circuit" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-code.webp" alt="The code editor open under the running circuit" width="2400" height="1350"></div></div>
+      <div class="screen"><div class="view v-3d ph on"><img src="img/app/uno-security-alarm-3d.webp" alt="The 3D bench: a night alarm with an Arduino Uno, a motion sensor and a buzzer" width="2400" height="1350"></div><div class="view v-2d ph"><img src="img/app/uno-security-alarm-2d.webp" alt="The same alarm circuit from straight above in the 2D editor" width="2400" height="1350"></div><div class="view v-sch ph"><img src="img/app/uno-security-alarm-sch.webp" alt="The schematic of the same alarm circuit" width="2400" height="1350"></div><div class="view v-code ph"><img src="img/app/uno-security-alarm-code.webp" alt="The alarm code open under the running circuit" width="2400" height="1350"></div></div>
     </div>
 
     <article class="scene">
@@ -73,31 +78,34 @@
     <p>All of them free. Boards, sensors, displays, motors and the small stuff in between.</p>
   </div>
   <div class="wall"><div class="belts" id="belts"></div></div>
-  <button class="quiet" id="pause" aria-pressed="false">Pause</button>
 </section>
 
-<section class="get" id="download">
-  <div class="wrap get-in reveal">
-    <img class="get-icon" src="brand/app-icon-256.png" alt="" width="88" height="88">
-    <h2>Get CircuitLabs for Windows</h2>
-    <p class="lead">Free, with every part and example included. No account and no administrator rights needed.</p>
-    <a class="btn big-btn" id="dl" aria-disabled="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.500h8.500V19H1zM10.500 10.500H19V19h-8.500z"/></svg><span id="dl-text"><span class="skel line w-btn">Download</span></span></a>
-    <p class="fine"><span id="dl-note"><span class="skel line w-note">Loading</span></span> <a id="dl-zip" hidden>Zip version</a></p>
-    <ul class="facts">
-      <li><b>Windows 10 and 11</b><span>64-bit</span></li>
-      <li><b id="v"><span class="skel line w-s">0.0.0</span></b><span>Current version</span></li>
-      <li><b>About 1.5 GB</b><span>Disk space</span></li>
-      <li><b>Mac and Linux</b><span>Not supported</span></li>
-    </ul>
+<section class="get wrap" id="download">
+  <div class="dl-card reveal">
+    <div class="dl-main">
+      <div class="dl-app"><img src="brand/app-icon-256.png" alt="" width="76" height="76"><div><h2>CircuitLabs</h2><p><span id="v"><span class="skel line w-s">0.0.0</span></span> for Windows</p></div></div>
+      <a class="btn big-btn" id="dl" aria-disabled="true"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 2.500v10M5.800 8.500L10 12.700l4.200-4.200M3 17h14"/></svg><span id="dl-text"><span class="skel line w-btn">Download</span></span></a>
+      <p class="dl-file"><span id="dl-name"><span class="skel line w-note">File</span></span><span id="dl-size"></span></p>
+      <p class="dl-note" id="dl-note" role="status"></p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>Windows 10 or 11, 64-bit</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>1.5 GB of free disk space</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>No account</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>No administrator rights</li>
+      </ul>
+      <p class="dl-other">Not available for Mac or Linux. <a id="dl-zip" hidden>Get the zip instead</a></p>
+    </div>
+    <ol class="dl-steps">
+      <li><b>Download the installer</b><span>One file, with every part and example inside.</span></li>
+      <li><b>Open it and choose Install</b><span>It sets up CircuitLabs for your Windows user and adds it to the Start menu.</span></li>
+      <li><b>Run your first circuit</b><span>Pick an example, press Build &amp; Run and watch it work. A short tutorial is there if you want one.</span></li>
+    </ol>
+    <details class="sum"><summary>Check the file (SHA-256)</summary><p>Compare this with the output of <code>Get-FileHash</code> on the file you downloaded.</p><p class="hash"><b id="h1n"></b><code id="h1"></code></p><p class="hash"><b id="h2n"></b><code id="h2"></code></p></details>
   </div>
-  <div class="get-shot ph reveal"><img loading="lazy" src="img/app/uno-security-alarm-3d.webp" alt="CircuitLabs with a night alarm circuit on the bench" width="2400" height="1350"></div>
-  <details class="sum wrap"><summary>Check the file (SHA-256)</summary><p>Compare this with the output of <code>Get-FileHash</code> on the file you downloaded.</p><p class="hash"><b id="h1n"></b><code id="h1"></code></p><p class="hash"><b id="h2n"></b><code id="h2"></code></p></details>
 </section>
 
 <section class="faq wrap" id="questions">
-  <h2 class="reveal">Questions</h2>
+  <h2 class="reveal">Q&amp;A</h2>
   <div class="reveal">
     <details><summary>Is it really free?</summary><p>Yes. The app and all the parts shown on this page are included in the download, and it does not ask for an account.</p></details>
+    <details><summary>Am I limited to the <span class="n">107</span> parts?</summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content opens in a later version. Until then, you can already import your own part files.</p></details>
     <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one in the download section first. If they differ, do not run it.</p></details>
     <details><summary>Which boards can I program?</summary><p>The ESP32 DevKit V1 and the Arduino Uno R3.</p></details>
     <details><summary>Will my circuit behave exactly like this in real life?</summary><p>No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware.</p></details>

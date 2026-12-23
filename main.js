@@ -13,9 +13,10 @@
   $$('.reveal').forEach((el) => io.observe(el));
 
   // the story: one screen, and the scroll position decides what is on it (times are in screen heights)
-  const root = document.documentElement, story = $('.story'), stage = $('.stage'), hero = $('.hero-text'), heroShot = $('.hero-shot'), views = $('.views');
+  const root = document.documentElement, story = $('.story'), stage = $('.stage'), hero = $('.hero-text'), heroShot = $('.hero-shot'), views = $('.views'), whole = $('.whole');
   const steps = $$('.step'), shots = $$('.view'), scenes = $$('.scene'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const V0 = 1, V = .75, S0 = 4.7, S = .85; // first view, time per view, first scene, time per scene
+  const V0 = 2.3, V = 1.6, S0 = V0 + 4 * V + .7, S = 1; // first view, time per view, first scene, time per scene
+  root.style.setProperty('--len', (S0 + 3 * S + 1.35) * 100 + 'vh');
   const clamp = (x) => Math.min(1, Math.max(0, x)), part = (p, a, b) => clamp((p - a) / (b - a)), soft = (x) => x * x * (3 - 2 * x);
   const put = (el, o, t) => { el.style.opacity = o; if (t !== undefined) el.style.transform = t; el.classList.toggle('idle', o < .5); };
   let live = false, now = -1, chosen = 0;
@@ -24,7 +25,9 @@
     const a = soft(part(p, .08, .95)), out = soft(part(p, S0 - .7, S0 - .15));
     put(hero, clamp(1 - a * 3.2), `translateY(${-a * 90}px)`);
     put(heroShot, 1 - soft(part(p, .25, .95)), `scale(${1 + a * .14})`);
-    put(views, clamp((a - .34) * 2.6) * (1 - out), `translateY(${(1 - a) * 78 - out * 10}vh) scale(${.88 + a * .12 - out * .05})`);
+    const near = soft(part(p, 1.6, 2.3)); // from the whole window in to the work area
+    put(whole, clamp((a - .34) * 2.6) * (1 - soft(part(p, 1.8, 2.2))), `translateY(${(1 - a) * 78}vh)`); whole.style.setProperty('--head', 1 - part(p, 1.5, 1.75)); whole.style.setProperty('--zoom', .9 + a * .1 + near * .45);
+    put(views, soft(part(p, 1.95, 2.3)) * (1 - out), `translateY(${-out * 10}vh) scale(${.95 + near * .05 - out * .05})`);
     choose(Math.min(3, Math.max(0, Math.floor((p - V0) / V))));
     steps.forEach((b, i) => b.style.setProperty('--fill', part(p, V0 + i * V, V0 + (i + 1) * V)));
     scenes.forEach((el, i) => {
@@ -36,17 +39,17 @@
     });
   };
   const goal = () => Math.max(0, -story.getBoundingClientRect().top / stage.clientHeight);
-  let ticking = false;
-  const tick = () => { // follow the scroll with a little glide
-    const to = goal(); now = now < 0 || Math.abs(to - now) > 2.5 ? to : now + (to - now) * .16;
+  let ticking = false, before = 0;
+  const tick = (t) => { // follow the scroll with a little glide
+    const to = goal(), dt = before ? Math.min(400, t - before) : 16; before = t; now = now < 0 || Math.abs(to - now) > 2.5 ? to : now + (to - now) * (1 - Math.exp(-dt / 95));
     if (Math.abs(to - now) < .0008) now = to; draw(now);
-    if (now !== to) requestAnimationFrame(tick); else ticking = false;
+    if (now !== to) requestAnimationFrame(tick); else { ticking = false; before = 0; }
   };
   const kick = () => { if (live && !ticking) { ticking = true; requestAnimationFrame(tick); } };
   const setup = () => {
     const want = !calm.matches && innerHeight >= 560; if (want === live) return kick();
     live = want; root.classList.toggle('live', live); now = -1;
-    if (live) kick(); else [hero, heroShot, views, ...scenes, ...scenes.flatMap((x) => [...x.children])].forEach((el) => { el.style.opacity = el.style.transform = ''; el.classList.remove('idle'); });
+    if (live) kick(); else [hero, heroShot, whole, views, ...scenes, ...scenes.flatMap((x) => [...x.children])].forEach((el) => { el.style.opacity = el.style.transform = ''; el.classList.remove('idle'); });
   };
   const goTo = (p) => scrollTo({ top: story.offsetTop + p * stage.clientHeight });
   steps.forEach((b, i) => { b.addEventListener('click', () => live ? goTo(V0 + (i + .4) * V) : choose(i)); b.addEventListener('focus', () => { if (live && b.matches(':focus-visible')) goTo(V0 + (i + .4) * V); }); });
@@ -88,20 +91,22 @@
     const name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
     ph.append(img); el.append(ph, name); watch(ph); return el;
   };
-  $('#count').textContent = site.shown;
-  const belts = $('#belts'), rows = [[], [], [], []], pause = $('#pause');
+  $('#count').textContent = site.shown; $$('.n').forEach((x) => { x.textContent = site.shown; });
+  const belts = $('#belts'), rows = [[], [], [], []];
   site.parts.forEach((p, i) => rows[i % 4].push(p));
   rows.forEach((row, i) => {
     const b = document.createElement('div'); b.className = 'belt' + (i % 2 ? ' right' : ''); b.style.setProperty('--dur', row.length * (4.4 + i * .3) + 's');
     const again = row.map((p) => { const c = card(p); c.classList.add('copy'); c.setAttribute('aria-hidden', 'true'); return c; });
     b.append(...row.map(card), ...again); belts.append(b); // twice, so the loop has no seam
   });
-  pause.addEventListener('click', () => { const on = belts.classList.toggle('paused'); pause.setAttribute('aria-pressed', on); pause.textContent = on ? 'Play' : 'Pause'; });
 
   // download details
-  $('#dl-text').textContent = site.setup.url ? `Download for Windows (${site.setup.mb} MB)` : 'Coming soon for Windows';
+  $('#dl-text').textContent = site.setup.url ? 'Download for Windows' : 'Coming soon';
   if (site.setup.url) { $('#dl').href = site.setup.url; $('#dl').removeAttribute('aria-disabled'); $('#dl-zip').href = site.zip.url; $('#dl-zip').hidden = false; }
   $('#v').textContent = 'Version ' + site.version;
-  $('#dl-note').textContent = site.setup.url ? 'By installing you accept the Terms of Service.' : `The installer will be ${site.setup.mb} MB.`;
+  $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB';
+  const note = $('#dl-note');
+  if (!/Windows/.test(navigator.userAgent)) note.textContent = 'You are not on a Windows PC right now. CircuitLabs only runs on Windows.';
+  $('#dl').addEventListener('click', () => { if (site.setup.url) note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
   $('#h1n').textContent = site.setup.name; $('#h1').textContent = site.setup.sha256; $('#h2n').textContent = site.zip.name; $('#h2').textContent = site.zip.sha256;
 })();
