@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CircuitLabs - Build, simulate and program real circuits</title>
-<meta name="description" content="A 3D electronics bench for Windows. Wire up a circuit, simulate it with a real solver and run real ESP32 and Arduino Uno firmware on it. Free, with 95 parts included.">
+<meta name="description" content="A 3D electronics bench for Windows. Wire up a circuit, simulate it with a real solver and run real ESP32 and Arduino Uno firmware on it. Free, with every part included.">
 <meta name="theme-color" content="#0c0e11">
 <link rel="icon" href="brand/app-icon-32.png">
 <link rel="preload" as="image" href="img/cine/uno-plant-watering-b.webp">
@@ -12,6 +12,7 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="traces" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -21,83 +22,76 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="hero-shot" aria-hidden="true"><img src="img/cine/uno-plant-watering-b.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
-  <div class="wrap hero-text">
-    <h1>Build, simulate and program real circuits.</h1>
-    <p class="lead">CircuitLabs is a 3D electronics bench for Windows. Wire up the parts, run your own ESP32 or Arduino Uno code on them, and find the mistakes before you solder anything.</p>
-    <div class="actions"><a class="btn" href="#download">Download for Windows</a><a class="btn ghost" href="#app">See the app</a></div>
-    <p class="fine">Free. No account. Windows 10 and 11, 64-bit.</p>
-  </div>
-</section>
-
-<section class="app wrap" id="app">
-  <div class="head reveal">
-    <h2>One project, four ways to look at it</h2>
-    <p>This is an Arduino Uno running a menu on an LCD. Change the wiring on the bench and the other views follow.</p>
-  </div>
-  <div class="viewer reveal">
-    <div class="tabs" role="tablist" aria-label="Views of the app">
-      <span class="pill" aria-hidden="true"></span>
-      <button role="tab" id="t-3d" aria-controls="shot" aria-selected="true" data-img="3d" data-alt="The 3D bench with an Arduino Uno, a breadboard and a lit LCD" data-cap="Place parts on the bench and pull wires between real pins and breadboard holes.">3D bench</button>
-      <button role="tab" id="t-2d" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="2d" data-alt="The same circuit from straight above in the 2D editor" data-cap="Work from straight above when you want to see every hole and wire at once.">2D editor</button>
-      <button role="tab" id="t-sch" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="sch" data-alt="The schematic of the same circuit" data-cap="The schematic is drawn from the wiring you built.">Schematic</button>
-      <button role="tab" id="t-code" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="code" data-alt="The code editor open under the running circuit" data-cap="Write the code beside the circuit, then press Build &amp; Run.">Firmware</button>
+<section class="story" id="top">
+  <span class="mark" id="app"></span>
+  <div class="stage">
+    <div class="hero-shot" aria-hidden="true"><img src="img/cine/uno-plant-watering-b.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+    <div class="hero-text wrap">
+      <h1>Build, simulate and program real circuits.</h1>
+      <p class="lead">CircuitLabs is a 3D electronics bench for Windows. Wire up the parts, run your own ESP32 or Arduino Uno code on them, and find the mistakes before you solder anything.</p>
+      <div class="actions"><a class="btn" href="#download">Download for Windows</a><a class="btn ghost" href="#app">See the app</a></div>
+      <p class="fine">Free. No account. Windows 10 and 11, 64-bit.</p>
     </div>
-    <div class="shot" id="shot" role="tabpanel" aria-labelledby="t-3d">
-      <div class="ph"><img src="img/app/uno-lcd-menu-3d.webp" alt="The 3D bench with an Arduino Uno, a breadboard and a lit LCD" width="2400" height="1350"></div>
+
+    <div class="views">
+      <div class="steps">
+        <h2>One project, four views</h2>
+        <button class="step on" data-view="0" aria-current="true"><img src="img/app/uno-lcd-menu-3d.webp" alt="" width="96" height="54"><span><b>3D bench</b><small>Place parts and pull wires between real pins.</small></span><i aria-hidden="true"></i></button>
+        <button class="step" data-view="1"><img src="img/app/uno-lcd-menu-2d.webp" alt="" width="96" height="54"><span><b>2D editor</b><small>See every hole and wire from straight above.</small></span><i aria-hidden="true"></i></button>
+        <button class="step" data-view="2"><img src="img/app/uno-lcd-menu-sch.webp" alt="" width="96" height="54"><span><b>Schematic</b><small>Drawn for you from the wiring you built.</small></span><i aria-hidden="true"></i></button>
+        <button class="step" data-view="3"><img src="img/app/uno-lcd-menu-code.webp" alt="" width="96" height="54"><span><b>Firmware</b><small>Write the code beside the circuit and run it.</small></span><i aria-hidden="true"></i></button>
+      </div>
+      <div class="screen"><div class="view ph on"><img src="img/app/uno-lcd-menu-3d.webp" alt="The 3D bench with an Arduino Uno, a breadboard and a lit LCD" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-2d.webp" alt="The same circuit from straight above in the 2D editor" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-sch.webp" alt="The schematic of the same circuit" width="2400" height="1350"></div><div class="view ph"><img src="img/app/uno-lcd-menu-code.webp" alt="The code editor open under the running circuit" width="2400" height="1350"></div></div>
     </div>
-    <p class="cap" id="cap" aria-live="polite">Place parts on the bench and pull wires between real pins and breadboard holes.</p>
+
+    <article class="scene">
+      <div class="scene-pic ph"><img src="img/cine/uno-lcd-menu-c.webp" alt="Close-up of an LCD showing the menu entry Blink, 3 of 5" width="1920" height="1080"></div>
+      <div class="scene-text"><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated ESP32 or Arduino Uno. The display shows what your code sends it, and the serial monitor prints what your code prints.</p></div>
+      <p class="fact">The text on this display was sent by the sketch.</p>
+    </article>
+    <article class="scene">
+      <div class="scene-pic ph"><img src="img/cine/uno-lcd-menu-d.webp" alt="Close-up of a red LED, a resistor and a knob on a breadboard" width="1920" height="1080"></div>
+      <div class="scene-text"><h2>The circuit is solved, not faked</h2><p>Voltages and currents are calculated through every part. Touch the probe to a pin to read it. Leave out the resistor and you will see why it belongs there.</p></div>
+      <p class="fact">Turning this knob changes a real voltage in the simulation.</p>
+    </article>
+    <article class="scene">
+      <div class="scene-pic ph"><img src="img/cine/uno-plant-watering-a.webp" alt="Close-up of a blue relay module with red and black wires" width="1920" height="1080"></div>
+      <div class="scene-text"><h2>Ready for the real build</h2><p>Wiring checks point out likely mistakes, the logic analyzer shows the signals, and the bill of materials lists what to buy.</p></div>
+      <p class="fact">This relay switches a water pump when the soil is dry.</p>
+    </article>
+    <article class="scene">
+      <div class="scene-pic ph"><img src="img/cine/uno-led-matrix-c.webp" alt="An 8 by 8 LED matrix lit in blue and white on a dark bench" width="1920" height="1080"></div>
+      <div class="scene-text"><h2>Start from something that works</h2><p>Open an example such as this 8x8 LED matrix, a plant waterer or a night alarm. Run it, then change it.</p></div>
+      <p class="fact">64 LEDs, one data wire.</p>
+    </article>
   </div>
-</section>
-
-<section class="rows wrap">
-  <article class="row reveal">
-    <figure class="ph wide"><img loading="lazy" src="img/cine/uno-lcd-menu-c.webp" alt="Close-up of an LCD showing the menu entry Blink, 3 of 5" width="1920" height="1080"><figcaption class="tag">Text sent by the sketch</figcaption></figure>
-    <div><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated ESP32 or Arduino Uno. The display shows what your code sends it, and the serial monitor prints what your code prints.</p></div>
-  </article>
-  <article class="row flip reveal">
-    <figure class="ph wide"><img loading="lazy" src="img/cine/uno-lcd-menu-d.webp" alt="Close-up of a red LED, a resistor and a knob on a breadboard" width="1920" height="1080"><figcaption class="tag">LED, resistor and knob</figcaption></figure>
-    <div><h2>The circuit is solved, not faked</h2><p>Voltages and currents are calculated through every part. Touch the probe to a pin to read it. Leave out the resistor and you will see why it belongs there.</p></div>
-  </article>
-  <article class="row reveal">
-    <figure class="ph wide"><img loading="lazy" src="img/cine/uno-plant-watering-a.webp" alt="Close-up of a blue relay module with red and black wires" width="1920" height="1080"><figcaption class="tag">Relay switching a pump</figcaption></figure>
-    <div><h2>Ready for the real build</h2><p>Wiring checks point out likely mistakes, the logic analyzer shows the signals, and the bill of materials lists what to buy.</p></div>
-  </article>
-</section>
-
-<section class="band" aria-label="Example project">
-  <div class="ph"><img loading="lazy" src="img/cine/uno-led-matrix-c.webp" alt="An 8 by 8 LED matrix lit in blue and white on a dark bench" width="1920" height="1080"></div>
-  <div class="band-card reveal"><h2>Start from something that works</h2><p>Open an example such as this 8x8 LED matrix, a plant waterer or a night alarm. Run it, then change it.</p></div>
 </section>
 
 <section class="parts" id="parts">
-  <div class="wrap head reveal">
-    <p class="big"><span id="count">95</span> parts</p>
-    <h2>Completely free, and already in the box</h2>
-    <p>Boards, sensors, displays, motors and the small stuff in between. Nothing to unlock.</p>
+  <div class="wrap parts-head reveal">
+    <h2><span id="count">107</span> parts and counting</h2>
+    <p>All of them free. Boards, sensors, displays, motors and the small stuff in between.</p>
   </div>
-  <div class="belts" id="belts" aria-hidden="true"></div>
-  <ul class="all wrap" id="all" hidden></ul>
-  <div class="wrap parts-tools"><button class="btn ghost" id="toggle-all" aria-expanded="false" aria-controls="all">Show every part</button><button class="btn ghost" id="pause" aria-pressed="false">Pause</button></div>
+  <div class="wall"><div class="belts" id="belts"></div></div>
+  <button class="quiet" id="pause" aria-pressed="false">Pause</button>
 </section>
 
-<section class="get wrap" id="download">
-  <div class="get-card reveal">
-    <div>
-      <h2>Download CircuitLabs</h2>
-      <p>The installer sets everything up for your Windows user. It does not need administrator rights.</p>
-      <div class="actions"><a class="btn" id="dl" aria-disabled="true"><span class="skel line w-btn">Download</span></a><a class="btn ghost" id="dl-zip" aria-disabled="true"><span class="skel line w-btn">Zip</span></a></div>
-      <p class="fine" id="dl-note"><span class="skel line w-note">Loading</span></p>
-    </div>
-    <dl>
-      <div><dt>Version</dt><dd id="v"><span class="skel line w-s">0.0.0</span></dd></div>
-      <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-      <div><dt>Disk space</dt><dd>About 1.5 GB</dd></div>
-      <div><dt>Price</dt><dd>Free</dd></div>
-    </dl>
-    <details class="sum"><summary>Check the file (SHA-256)</summary><p>Compare this with the output of <code>Get-FileHash</code> on the file you downloaded.</p><p class="hash"><b id="h1n"></b><code id="h1"></code></p><p class="hash"><b id="h2n"></b><code id="h2"></code></p></details>
+<section class="get" id="download">
+  <div class="wrap get-in reveal">
+    <img class="get-icon" src="brand/app-icon-256.png" alt="" width="88" height="88">
+    <h2>Get CircuitLabs for Windows</h2>
+    <p class="lead">Free, with every part and example included. No account and no administrator rights needed.</p>
+    <a class="btn big-btn" id="dl" aria-disabled="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.500h8.500V19H1zM10.500 10.500H19V19h-8.500z"/></svg><span id="dl-text"><span class="skel line w-btn">Download</span></span></a>
+    <p class="fine"><span id="dl-note"><span class="skel line w-note">Loading</span></span> <a id="dl-zip" hidden>Zip version</a></p>
+    <ul class="facts">
+      <li><b>Windows 10 and 11</b><span>64-bit</span></li>
+      <li><b id="v"><span class="skel line w-s">0.0.0</span></b><span>Current version</span></li>
+      <li><b>About 1.5 GB</b><span>Disk space</span></li>
+      <li><b>Mac and Linux</b><span>Not supported</span></li>
+    </ul>
   </div>
+  <div class="get-shot ph reveal"><img loading="lazy" src="img/app/uno-security-alarm-3d.webp" alt="CircuitLabs with a night alarm circuit on the bench" width="2400" height="1350"></div>
+  <details class="sum wrap"><summary>Check the file (SHA-256)</summary><p>Compare this with the output of <code>Get-FileHash</code> on the file you downloaded.</p><p class="hash"><b id="h1n"></b><code id="h1"></code></p><p class="hash"><b id="h2n"></b><code id="h2"></code></p></details>
 </section>
 
 <section class="faq wrap" id="questions">

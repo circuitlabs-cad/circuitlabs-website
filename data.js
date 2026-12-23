@@ -1,6 +1,7 @@
 // made by build.cjs
 window.SITE = {
  "version": "0.3.1",
+ "shown": 107,
  "setup": {
   "name": "CircuitLabs-0.3.1-setup.exe",
   "sha256": "787b83cb0fd84e1b2a1c70958d401a1e2cc705436c9e98ca37550a3393253071",
