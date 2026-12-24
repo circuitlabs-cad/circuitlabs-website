@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CircuitLabs - 3D circuit simulator for ESP32 and Arduino Uno</title>
-<meta name="description" content="An offline 3D circuit simulator for Windows. Build on a virtual breadboard and run your own ESP32 or Arduino Uno code on it. Free beta, with all 95 parts included.">
+<meta name="description" content="An offline 3D circuit simulator for Windows. Build on a virtual breadboard and run your own ESP32 or Arduino Uno code on it. Free beta for Windows.">
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/">
-<meta property="og:title" content="CircuitLabs - Build, simulate and program real circuits"><meta property="og:description" content="A free 3D electronics bench for Windows, with ESP32 and Arduino Uno firmware running on it.">
-<meta property="og:image" content="https://circuitlabs.ca/img/cine/uno-plant-watering-b.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Simulate circuits in real time for free"><meta property="og:description" content="A free 3D electronics bench for Windows, with ESP32 and Arduino Uno firmware running on it.">
+<meta property="og:image" content="https://circuitlabs.ca/img/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A circuit built in CircuitLabs"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/app-icon-32.png">
 <link rel="preload" as="image" href="img/cine/uno-plant-watering-b.webp">
-<link rel="stylesheet" href="styles.css?v=c44dc481d3">
+<link rel="stylesheet" href="styles.css?v=eb1fa5e66a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="CircuitLabs, top of page"><img src="brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
   <nav aria-label="Page"><a class="nav-link" href="#app">The app</a><a class="nav-link" href="#parts">Parts</a><a class="nav-link" href="#questions">Q&amp;A</a></nav>
-  <a class="btn small" href="#download">Download</a>
+  <a class="btn small" href="/download">Download</a>
 </header>
 
 <main id="main">
@@ -33,8 +33,8 @@
     <div class="hero-text wrap">
       <h1>Build, simulate and program real circuits.</h1>
       <p class="lead">CircuitLabs is a 3D electronics bench for Windows. Wire up the parts, run your own ESP32 or Arduino Uno code on them, and find the mistakes before you solder anything.</p>
-      <div class="actions"><a class="btn" href="#download">Download the beta</a><a class="btn ghost" href="#app">See the app</a></div>
-      <p class="fine">Free beta. No account. Windows 10 and 11, <span style="white-space:nowrap">64-bit.</span> <a href="#requirements">Requirements</a></p>
+      <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#app">See the app</a></div>
+      <p class="fine">Free beta. No account. Windows 10 and 11, <span style="white-space:nowrap">64-bit.</span> <a href="/download#requirements">Requirements</a></p>
     </div>
 
     <div class="whole">
@@ -79,47 +79,25 @@
 <section class="parts" id="parts">
   <div class="parts-in">
   <div class="wrap parts-head reveal">
-    <h2><span id="count">95</span> parts and counting</h2>
-    <p>All of them are included in the free beta. Boards, sensors, displays, motors and the small stuff in between.</p>
+    <h2><span id="count">107</span> parts and counting</h2>
+    <p>Boards, sensors, displays, motors and the small stuff in between. <span class="now">95</span> are in the free beta now, with more on the way.</p>
   </div>
-  <div class="wall"><div class="belts" id="belts"></div></div>
-  </div>
-</section>
-
-<section class="get wrap" id="download">
-  <div class="dl-card reveal">
-    <div class="dl-main">
-      <div class="dl-app"><img src="brand/app-icon-256.png" alt="" width="76" height="76"><div><h2>CircuitLabs <span class="beta">Beta</span></h2><p><span id="v"><span class="skel line w-s">0.0.0</span></span> for Windows</p></div></div>
-      <button class="btn big-btn soon" id="dl" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 2.500v10M5.800 8.500L10 12.700l4.200-4.200M3 17h14"/></svg><span id="dl-text"><span class="skel line w-btn">Download</span></span></button>
-      <p class="dl-file"><span id="dl-name"><span class="skel line w-note">File</span></span><span id="dl-size"></span></p>
-      <p class="dl-note" id="dl-note" role="status"></p>
-      <button class="btn ghost" id="dl-send" type="button" hidden>Send this page to my PC</button>
-      <ul class="checks">
-        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>Free</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>No account</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>No admin rights</li><li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.500l3.200 3.200L13 4.800"/></svg>Works offline</li>
-      </ul>
-      <p class="dl-other">Not available for Mac or Linux. <button class="link" id="dl-zip" type="button" aria-haspopup="dialog" hidden>Get the zip instead</button></p>
-    </div>
+  <div class="wall" id="wall"><div class="belts" id="belts"></div></div>
+  <p class="all-btn"><button class="btn ghost" id="all" type="button" aria-expanded="false" aria-controls="wall">See every part</button></p>
   </div>
 </section>
 
-<section class="req wrap reveal" id="requirements">
-  <h2>Minimum PC requirements</h2>
-  <dl>
-    <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-    <div><dt>Processor</dt><dd>64-bit Intel or AMD, 4 cores</dd></div>
-    <div><dt>Memory</dt><dd>8 GB RAM</dd></div>
-    <div><dt>Graphics</dt><dd>Built-in graphics with WebGL 2</dd></div>
-    <div><dt>Storage</dt><dd>1.5 GB of free space</dd></div>
-    <div><dt>Screen</dt><dd>1280 x 720 or larger</dd></div>
-  </dl>
-  <p>You need the internet for the download, and once for examples that use extra code libraries.</p>
+<section class="get wrap reveal" id="download">
+  <h2>Ready to build something?</h2>
+  <p>Free beta for Windows. No account needed.</p>
+  <a class="btn big-btn" href="/download">Go to the download</a>
 </section>
 
 <section class="faq wrap" id="questions">
   <h2 class="reveal">Q&amp;A</h2>
   <div class="reveal">
-    <details><summary>Is it really free?</summary><p>Yes. The beta is free and all the parts shown on this page are included. It does not ask for an account.</p></details>
-    <details><summary><span>Am I limited to the <span class="n">95</span> parts?</span></summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content opens in a later version. Until then, you can already import your own part files.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. The beta is free and the parts shown on this page are included. It does not ask for an account.</p></details>
+    <details><summary><span>Am I limited to the parts in the app?</span></summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content opens in a later version. Until then, you can already import your own part files.</p></details>
     <details><summary>What does beta mean?</summary><p>The app works, but it is not finished. You may find bugs, and things can change between versions. Save your projects often, and tell us about problems at <a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a>.</p></details>
     <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one shown when you press the download button. If they differ, do not run it.</p></details>
     <details><summary>Which boards can I program?</summary><p>The ESP32 DevKit V1 and the Arduino Uno R3.</p></details>
@@ -134,16 +112,8 @@
   <nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
   <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders and screenshots from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
-<dialog class="ask" id="ask" aria-labelledby="ask-h">
-  <h2 id="ask-h">Before you download</h2>
-  <p>CircuitLabs is new and has not been code-signed yet. Windows cannot confirm who made it, so it may show a warning or block the installer.</p>
-  <p>Only use files from this page. To check yours, compare its SHA-256 with this one:</p>
-  <p class="ask-sum"><b id="ask-file"></b><code id="ask-hash"></code></p>
-  <p>The app is built with open-source software, including Electron, three.js and QEMU. The full list and licences come with it.</p>
-  <p class="ask-terms">By downloading you agree to the <a href="terms.html">Terms</a>.</p>
-  <div class="ask-btns"><button class="btn ghost" id="ask-no" type="button">Cancel</button><a class="btn" id="ask-go" aria-disabled="true">Coming soon</a></div>
-</dialog>
-<script src="data.js?v=1456feaba2" defer></script>
-<script src="main.js?v=5ea3e71bf6" defer></script>
+<script src="data.js?v=2cdd9eebac" defer></script>
+<script src="traces.js?v=cd7552f92d" defer></script>
+<script src="main.js?v=c2a55a4b0e" defer></script>
 </body>
 </html>
