@@ -1,14 +1,16 @@
 // Refreshes everything on the page that comes from the project: data.js (parts, version, file sizes, checksums),
-// terms.html and privacy.html. Run it after each release and after editing styles.css or main.js:  .tools\node\node.exe website\build.cjs
+// update.json, terms.html and privacy.html. Run it after each release and after editing styles.css or main.js:  .tools\node\node.exe website\build.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), { rolldown } = require(path.join(root, 'node_modules', 'rolldown'));
 
-// ---- the only setting: the web folder the installer and zip are in, e.g. 'https://github.com/NAME/REPO/releases/download/v0.3.1/'
-const DOWNLOAD_BASE = '';
+// ---- the only setting: the GitHub project whose Releases hold the installer (nothing else is kept there). Each release is tagged v<version>.
+// '' = not online yet
+const RELEASES = 'https://github.com/circuitlabs-cad/circuitlabs-downloads';
 // the headline number on the main page; the line under it says how many are really in this version
 const PARTS_SHOWN = 107;
 
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const DOWNLOAD_BASE = RELEASES && `${RELEASES}/releases/download/v${version}/`;
 const sums = fs.readFileSync(path.join(root, 'release', 'SHA256.txt'), 'utf8').trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/));
 const file = (end) => {
   const name = `CircuitLabs-${version}-${end}`, sum = sums.find((s) => s[1] === name);
@@ -16,7 +18,14 @@ const file = (end) => {
   return { name, sha256: sum[0], mb: Math.round(fs.statSync(path.join(root, 'release', name)).size / 1e6), url: DOWNLOAD_BASE && DOWNLOAD_BASE + name };
 };
 const parts = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map(({ name, category, file }) => ({ name, category, file }));
-fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: PARTS_SHOWN, setup: file('setup.exe'), zip: file('win.zip'), parts }, null, 1)};\n`);
+fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: PARTS_SHOWN, setup: file('setup.exe'), parts }, null, 1)};\n`);
+
+// update.json tells installed copies about this version. Publish it only after the files are on GitHub: people are offered the update at once
+const upd = path.join(__dirname, 'update.json'), { sign } = require(path.join(root, 'tools', 'sign-update.cjs'));
+if (RELEASES) {
+  const f = file('setup.exe');
+  fs.writeFileSync(upd, sign({ version, url: f.url, sha256: f.sha256, size: fs.statSync(path.join(root, 'release', f.name)).size }));
+} else fs.rmSync(upd, { force: true });
 
 // the legal texts are the app's own, so the two can't drift apart
 const legal = async (f) => {
