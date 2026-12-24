@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 with a 16x2 I2C LCD and a level shifter - CircuitLabs</title>
+<meta name="description" content="Connect a 5 V 16x2 I2C LCD to a 3.3 V ESP32 with a level shifter. Wiring, full code and a free simulator to try it in.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/esp32-lcd">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/esp32-lcd">
+<meta property="og:title" content="ESP32 with a 16x2 I2C LCD and a level shifter"><meta property="og:description" content="Connect a 5 V 16x2 I2C LCD to a 3.3 V ESP32 with a level shifter. Wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/esp32-lcd.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ESP32 with a 16x2 I2C LCD and a level shifter","description":"Connect a 5 V 16x2 I2C LCD to a 3.3 V ESP32 with a level shifter. Wiring, full code and a free simulator to try it in.","image":"https://circuitlabs.ca/img/projects/esp32-lcd.webp","url":"https://circuitlabs.ca/projects/esp32-lcd","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"ESP32 with a 16x2 LCD","item":"https://circuitlabs.ca/projects/esp32-lcd"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=5cf150771e">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>ESP32 with a 16x2 I2C LCD and a level shifter</h1><p class="lead">Show text on a 5 V display from a 3.3 V board. A small level shifter keeps the two apart.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/esp32-lcd.webp" alt="A blue 16x2 LCD showing Hello, world! with the ESP32 behind it" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>Two wires for the display</h3><p>I2C needs only SDA and SCL. This project uses GPIO13 and GPIO14, set with Wire.begin().</p></div><div><h3>Why the level shifter</h3><p>The LCD board pulls both wires up to 5 V, and ESP32 pins are made for 3.3 V. The shifter passes the signals on at the right voltage.</p></div><div><h3>It finds the address</h3><p>Most of these displays answer at 0x27 and some at 0x3F. The code checks 0x27 first, then switches.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/bb-400.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/esp32-devkit-v1.webp" alt="" width="420" height="420" loading="lazy"><span>ESP32 DevKit V1 (30-pin)</span></li><li><img src="/img/parts/freenove-lcd1602-i2c.webp" alt="" width="420" height="420" loading="lazy"><span>16x2 LCD with I2C</span></li><li><img src="/img/parts/level-shifter-4ch.webp" alt="" width="420" height="420" loading="lazy"><span>Level shifter, 4 channels</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/esp32-lcd-circuit.webp" alt="The whole circuit: ESP32 with a 16x2 LCD" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">LCD</th><td>VCC</td><td>VIN (5 V)</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>SDA</td><td>Level shifter HV1</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>SCL</td><td>Level shifter HV2</td></tr>
+<tr class="first"><th scope="row">Level shifter</th><td>HV</td><td>VIN (5 V)</td></tr>
+<tr><th scope="row"><span class="again">Level shifter</span></th><td>LV</td><td>3V3</td></tr>
+<tr><th scope="row"><span class="again">Level shifter</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Level shifter</span></th><td>LV1</td><td>GPIO13</td></tr>
+<tr><th scope="row"><span class="again">Level shifter</span></th><td>LV2</td><td>GPIO14</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><span class="lib">Library: LiquidCrystal_I2C</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// Text on a 16x2 LCD</span>
+<span class="c">// Shows a greeting and counts the seconds since start.</span>
+<span class="c">//</span>
+<span class="c">// Board:   ESP32 DevKit V1</span>
+<span class="c">// Library: LiquidCrystal_I2C</span>
+<span class="c">// Wiring:  LCD VCC -&gt; VIN (5 V), GND -&gt; GND</span>
+<span class="c">//          LCD SDA -&gt; level shifter -&gt; GPIO13</span>
+<span class="c">//          LCD SCL -&gt; level shifter -&gt; GPIO14</span>
+<span class="c">//          The level shifter keeps the LCD's 5 V signals away from the ESP32.</span>
+<span class="c">// Try it:  change the greeting (16 characters fit on a line).</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;LiquidCrystal_I2C.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Wire.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> SDA_PIN = <span class="n">13</span>;
+<span class="k">const</span> <span class="k">int</span> SCL_PIN = <span class="n">14</span>;
+
+LiquidCrystal_I2C <span class="f">lcd</span>(<span class="n">0x27</span>, <span class="n">16</span>, <span class="n">2</span>);
+
+<span class="k">bool</span> <span class="f">deviceAt</span>(<span class="k">uint8_t</span> address) {
+  Wire.<span class="f">beginTransmission</span>(address);
+  <span class="k">return</span> Wire.<span class="f">endTransmission</span>() == <span class="n">0</span>;
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Wire.<span class="f">begin</span>(SDA_PIN, SCL_PIN);
+  <span class="k">if</span> (!<span class="f">deviceAt</span>(<span class="n">0x27</span>)) lcd = <span class="f">LiquidCrystal_I2C</span>(<span class="n">0x3F</span>, <span class="n">16</span>, <span class="n">2</span>);  <span class="c">// some LCDs use 0x3F</span>
+
+  lcd.<span class="f">init</span>();
+  lcd.<span class="f">backlight</span>();
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">0</span>);
+  lcd.<span class="f">print</span>(<span class="s">&quot;Hello, world!&quot;</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">1</span>);
+  lcd.<span class="f">print</span>(<span class="s">&quot;Uptime: &quot;</span>);
+  lcd.<span class="f">print</span>(<span class="f">millis</span>() / <span class="n">1000</span>);
+  lcd.<span class="f">print</span>(<span class="s">&quot; s&quot;</span>);
+  <span class="f">delay</span>(<span class="n">1000</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">On the display:</p><pre class="pj-serial"><code>Hello, world!
+Uptime: 6 s</code></pre></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>Text on a 16x2 LCD</b>, and press Build &amp; Run. Then change the greeting. 16 characters fit on a line.</p><p class="pj-more">More about the <a href="/esp32-simulator">ESP32 simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/esp32-distance-sensor"><div class="ph"><img src="/img/projects/esp32-distance-sensor.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>ESP32 distance sensor</b><span>Measure distance with sound, and learn why the 5 V echo pin should not go straight to an ESP32.</span></a>
+<a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/led-matrix.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

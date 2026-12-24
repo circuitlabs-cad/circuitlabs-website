@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino Uno simulator for Windows - CircuitLabs</title>
+<meta name="description" content="Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/arduino-simulator">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/arduino-simulator">
+<meta property="og:title" content="Arduino Uno simulator for Windows"><meta property="og:description" content="Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code."><meta property="og:image" content="https://circuitlabs.ca/img/app/uno-security-alarm-3d.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Arduino Uno simulator for Windows","description":"Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code.","url":"https://circuitlabs.ca/arduino-simulator","image":"https://circuitlabs.ca/img/app/uno-security-alarm-3d.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}}</script>
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=5cf150771e">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><h1>Arduino Uno simulator for Windows</h1><p class="lead">Build the circuit on a 3D breadboard, run your own sketch on it and find the mistakes before you buy or solder anything.</p>
+    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#works">What it can do</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
+  <div class="pj-hero ph"><img src="/img/app/uno-security-alarm-3d.webp" alt="The CircuitLabs window with an Arduino Uno alarm circuit running" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>It runs your real sketch</h3><p>The code is compiled for the ATmega328P and the finished program runs on an emulated chip at 16 MHz, with its own timers and registers.</p></div><div><h3>Every wire counts</h3><p>You connect real pins and breadboard holes. If a wire is in the wrong place, the circuit does not work, just like on your desk.</p></div><div><h3>You can measure anything</h3><p>Touch the probe to a pin to read its voltage, or open the logic analyzer to see the signals.</p></div></div></section>
+
+<section id="works"><h2>What you can simulate</h2>
+<div class="pj-can"><div><h3>Works now</h3><ul><li>Digital pins, analogRead() and PWM</li><li>Timers, and code that uses the chip registers directly</li><li>I2C with Wire: LCDs, OLEDs, sensors and clocks</li><li>pulseIn(), for example with an HC-SR04</li><li>NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel</li><li>Relays, motors, buzzers and transistors</li><li>The serial monitor</li></ul></div><div><h3>Not yet</h3><ul><li>SPI devices, such as TFT screens, SD cards and RFID readers</li><li>DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)</li><li>Servo and stepper motors: the signals are right, but there is no motor part yet</li><li>Other boards, such as the Nano and Mega</li></ul></div></div>
+<p class="pj-libs">Libraries that work include LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, Bounce2, NewPing, Adafruit BME280, RTClib and ArduinoJson. The app tells you about the ones that don't.</p></section>
+
+<section><h2>Arduino Uno projects to start with</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/led-matrix.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a></div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Can I learn Arduino without buying a board?</summary><p>Yes. The app has a short tutorial and ready-made Uno examples. Open one, run it, then change the code or the wiring and see what happens.</p></details><details><summary>Does it work offline?</summary><p>Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.</p></details><details><summary>Can I use my own sketch?</summary><p>Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.</p></details><details><summary>Will it behave exactly like a real Uno?</summary><p>No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.</p></details></div></section>
+
+<section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. Using an ESP32 instead? <a href="/esp32-simulator">See the ESP32 simulator</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

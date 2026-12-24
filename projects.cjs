@@ -1,4 +1,4 @@
-// Makes the project pages (projects/index.html and one page per project). The code on them is read from firmware/, so it is
+// Makes the project pages (projects/index.html and one page per project) and the two simulator pages. The code on them is read from firmware/, so it is
 // always the code that ships with the app. Run it after changing an example:  .tools\node\node.exe website\projects.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(__dirname, 'projects');
@@ -54,6 +54,68 @@ const PROJECTS = [
     wiring: [['Soil sensor', 'VCC', '5V'], ['Soil sensor', 'GND', 'GND'], ['Soil sensor', 'AO', 'A0'], ['Relay', 'VCC', '5V'], ['Relay', 'GND', 'GND'], ['Relay', 'IN', 'D7'], ['Relay', 'COM', 'AA pack +'], ['Relay', 'NO', 'Pump +'], ['Pump', '-', 'AA pack -'], ['DIP switch', '1, 2, 3, 4', 'D2, D3, D5, D6'], ['DIP switch', 'Other side', 'GND'], ['9 V battery', '+', 'VIN'], ['9 V battery', '-', 'GND']],
     prints: 'Soil: 925  Limit: 500  Watering', tryIt: 'Select the soil sensor and change its moisture. Flip a DIP switch to water later.',
   },
+  {
+    slug: 'esp32-distance-sensor', board: 'esp32', example: 'distance-hcsr04', name: 'ESP32 distance sensor', title: 'ESP32 with an HC-SR04 ultrasonic distance sensor',
+    about: 'Connect an HC-SR04 to an ESP32 safely, with two resistors for its 5 V echo. Wiring, full code and a free simulator to try it in.',
+    lead: 'Measure distance with sound, and learn why the 5 V echo pin should not go straight to an ESP32.',
+    pic: 'An HC-SR04 ultrasonic sensor on a breadboard next to an ESP32',
+    how: [['Send a ping', 'A 10 microsecond pulse on TRIG makes the sensor send out a short burst of sound.'],
+      ['Time the echo', 'ECHO stays high until the sound comes back. Divide the microseconds by 58 to get centimetres.'],
+      ['Bring 5 V down to 3.3 V', 'The 1 kΩ and 2 kΩ resistors form a voltage divider, so GPIO18 gets two thirds of 5 V: about 3.3 V.']],
+    names: { 'hc-sr04': 'Ultrasonic sensor, HC-SR04' }, ohms: { R1: 'Resistor, 1 kΩ', R2: 'Resistor, 2 kΩ' },
+    wiring: [['HC-SR04', 'VCC', 'VIN (5 V)'], ['HC-SR04', 'GND', 'GND'], ['HC-SR04', 'TRIG', 'GPIO5'], ['HC-SR04', 'ECHO', 'GPIO18, through 1 kΩ'], ['2 kΩ resistor', 'One end', 'GPIO18'], ['2 kΩ resistor', 'Other end', 'GND']],
+    prints: 'Distance sensor ready\ndistance: 25.1 cm (1456 us)', tryIt: 'Then select the sensor and change its distance.',
+  },
+  {
+    slug: 'esp32-lcd', board: 'esp32', example: 'lcd-hello', name: 'ESP32 with a 16x2 LCD', title: 'ESP32 with a 16x2 I2C LCD and a level shifter',
+    about: 'Connect a 5 V 16x2 I2C LCD to a 3.3 V ESP32 with a level shifter. Wiring, full code and a free simulator to try it in.',
+    lead: 'Show text on a 5 V display from a 3.3 V board. A small level shifter keeps the two apart.',
+    pic: 'A blue 16x2 LCD showing Hello, world! with the ESP32 behind it',
+    how: [['Two wires for the display', 'I2C needs only SDA and SCL. This project uses GPIO13 and GPIO14, set with Wire.begin().'],
+      ['Why the level shifter', 'The LCD board pulls both wires up to 5 V, and ESP32 pins are made for 3.3 V. The shifter passes the signals on at the right voltage.'],
+      ['It finds the address', 'Most of these displays answer at 0x27 and some at 0x3F. The code checks 0x27 first, then switches.']],
+    names: { 'freenove-lcd1602-i2c': '16x2 LCD with I2C', 'level-shifter-4ch': 'Level shifter, 4 channels' },
+    wiring: [['LCD', 'VCC', 'VIN (5 V)'], ['LCD', 'GND', 'GND'], ['LCD', 'SDA', 'Level shifter HV1'], ['LCD', 'SCL', 'Level shifter HV2'], ['Level shifter', 'HV', 'VIN (5 V)'], ['Level shifter', 'LV', '3V3'], ['Level shifter', 'GND', 'GND'], ['Level shifter', 'LV1', 'GPIO13'], ['Level shifter', 'LV2', 'GPIO14']],
+    where: 'On the display', prints: 'Hello, world!\nUptime: 6 s', tryIt: 'Then change the greeting. 16 characters fit on a line.',
+  },
+];
+
+// The two pages for people who look for a simulator. Every claim here must match src/libs/compat.ts and the README.
+const SIMULATORS = [
+  {
+    slug: 'esp32-simulator', board: 'esp32', name: 'ESP32 simulator', title: 'Offline ESP32 simulator for Windows',
+    about: 'Run your own ESP32 code on your PC without a board. A free, offline ESP32 simulator for Windows with a 3D breadboard, sensors and displays.',
+    lead: 'Write the code, wire the circuit on a 3D breadboard and run both on your own PC. No board, no account and no browser tab.',
+    img: '/img/projects/esp32-distance-sensor.webp', pic: 'An ESP32 on a breadboard with an ultrasonic distance sensor in the simulator',
+    how: [['It runs the compiled firmware', 'Your code is built with PlatformIO, then runs in QEMU, the emulator that Espressif maintains for the ESP32. It is not a rewritten version of your sketch.'],
+      ['The circuit answers back', 'Pins drive a real circuit calculation. Turn a knob and analogRead() changes. Forget a resistor and the current shows it.'],
+      ['It catches 3.3 V mistakes', 'ESP32 pins are not made for 5 V. The app warns you when a part puts too much voltage on one.']],
+    works: ['Digital pins and analogRead()', 'PWM with LEDC', 'I2C with Wire: LCDs, OLEDs, sensors and clocks', 'pulseIn(), for example with an HC-SR04', 'DHT22 and DS18B20 temperature sensors', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'The serial monitor'],
+    not: ['Wi-Fi and Bluetooth', 'SPI devices, such as TFT screens and SD cards', 'I2S audio', 'Pin-change interrupts', 'Other ESP32 versions, such as the S3 and C3'],
+    libs: 'LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, DHT sensor library, DallasTemperature, Adafruit BME280, RTClib and ArduinoJson',
+    faq: [['Can I test Wi-Fi projects?', 'Not yet. WiFi.begin() never connects, so test the sensors, displays and logic here and the network part on a real board.'],
+      ['Does it really work offline?', 'Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
+      ['Which ESP32 board is it?', 'The ESP32 DevKit V1 with 30 pins, using the Arduino framework.'],
+      ['Can I use my own code?', 'Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.']],
+    projects: 'ESP32 projects to start with', other: ['arduino-simulator', 'Using an Arduino Uno instead?', 'See the Arduino Uno simulator'],
+  },
+  {
+    slug: 'arduino-simulator', board: 'uno', name: 'Arduino simulator', title: 'Arduino Uno simulator for Windows',
+    about: 'Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code.',
+    lead: 'Build the circuit on a 3D breadboard, run your own sketch on it and find the mistakes before you buy or solder anything.',
+    img: '/img/app/uno-security-alarm-3d.webp', pic: 'The CircuitLabs window with an Arduino Uno alarm circuit running',
+    how: [['It runs your real sketch', 'The code is compiled for the ATmega328P and the finished program runs on an emulated chip at 16 MHz, with its own timers and registers.'],
+      ['Every wire counts', 'You connect real pins and breadboard holes. If a wire is in the wrong place, the circuit does not work, just like on your desk.'],
+      ['You can measure anything', 'Touch the probe to a pin to read its voltage, or open the logic analyzer to see the signals.']],
+    works: ['Digital pins, analogRead() and PWM', 'Timers, and code that uses the chip registers directly', 'I2C with Wire: LCDs, OLEDs, sensors and clocks', 'pulseIn(), for example with an HC-SR04', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'Relays, motors, buzzers and transistors', 'The serial monitor'],
+    not: ['SPI devices, such as TFT screens, SD cards and RFID readers', 'DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)', 'Servo and stepper motors: the signals are right, but there is no motor part yet', 'Other boards, such as the Nano and Mega'],
+    libs: 'LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, Bounce2, NewPing, Adafruit BME280, RTClib and ArduinoJson',
+    faq: [['Can I learn Arduino without buying a board?', 'Yes. The app has a short tutorial and ready-made Uno examples. Open one, run it, then change the code or the wiring and see what happens.'],
+      ['Does it work offline?', 'Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
+      ['Can I use my own sketch?', 'Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.'],
+      ['Will it behave exactly like a real Uno?', 'No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.']],
+    projects: 'Arduino Uno projects to start with', other: ['esp32-simulator', 'Using an ESP32 instead?', 'See the ESP32 simulator'],
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -93,11 +155,12 @@ ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
   <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
 <script src="/projects.js?v=${stamp('projects.js')}" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -108,7 +171,7 @@ fs.mkdirSync(out, { recursive: true });
 for (const p of PROJECTS) {
   const dir = path.join(root, 'firmware', p.example), code = fs.readFileSync(path.join(dir, 'src', 'main.cpp'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   const { circuit, title: menuName } = JSON.parse(fs.readFileSync(path.join(dir, 'circuit.json'), 'utf8'));
-  const parts = circuit.parts.map((q) => { const l = partList.get(q.spec); if (!l) throw new Error(`no picture for ${q.spec}`); return { file: l.file, name: p.names[q.spec] ?? l.name }; });
+  const parts = circuit.parts.map((q) => { const l = partList.get(q.spec); if (!l) throw new Error(`no picture for ${q.spec}`); return { file: l.file, name: p.ohms?.[q.label] ?? p.names[q.spec] ?? l.name }; });
   // the page names the example the way the app's Examples menu does
   const inApp = menuName.split(' · ')[1], url = `/projects/${p.slug}`, img = `/img/projects/${p.slug}.webp`;
   const lib = (fs.readFileSync(path.join(dir, 'platformio.ini'), 'utf8').match(/lib_deps\s*=\s*([\s\S]*)/)?.[1] ?? '').match(/\/\s*([\w ]+?)\s*@/)?.[1];
@@ -140,18 +203,45 @@ ${rows}
 <section id="code"><h2>Code</h2>
 <div class="pj-code"><div class="pj-bar"><span>main.cpp</span>${lib ? `<span class="lib">Library: ${esc(lib)}</span>` : ''}<button type="button" id="copy">Copy</button></div>
 <pre id="src" tabindex="0"><code>${colour(code)}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
-<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>${esc(p.prints)}</code></pre></section>
+<p class="pj-prints">${p.where ?? 'In the serial monitor'}:</p><pre class="pj-serial"><code>${esc(p.prints)}</code></pre></section>
 
-<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>${esc(inApp)}</b>, and press Build &amp; Run. ${esc(p.tryIt)}</p></div><a class="btn" href="/download">Download the free beta</a></section>
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>${esc(inApp)}</b>, and press Build &amp; Run. ${esc(p.tryIt)}</p><p class="pj-more">${p.board === 'esp32' ? 'More about the <a href="/esp32-simulator">ESP32 simulator</a>' : 'More about the <a href="/arduino-simulator">Arduino Uno simulator</a>'}</p></div><a class="btn" href="/download">Download the free beta</a></section>
 
 <section><h2>More projects</h2>
-<div class="pj-cards three">${PROJECTS.filter((q) => q !== p).map(card).join('\n')}</div></section>`,
+<div class="pj-cards three">${[...PROJECTS].sort((a, b) => (b.board === p.board) - (a.board === p.board)).filter((q) => q !== p).slice(0, 3).map(card).join('\n')}</div></section>`,
   }));
 }
 fs.writeFileSync(path.join(out, 'index.html'), page({
-  url: '/projects/', title: 'Arduino projects you can build and simulate', about: 'Arduino Uno projects with wiring, clean code and pictures. Build them in the free CircuitLabs simulator before you buy the parts.', image: `/img/projects/${PROJECTS[0].slug}.webp`,
+  url: '/projects/', title: 'Arduino and ESP32 projects you can build and simulate', about: 'Arduino Uno and ESP32 projects with wiring, clean code and pictures. Build them in the free CircuitLabs simulator before you buy the parts.', image: `/img/projects/${PROJECTS[0].slug}.webp`,
   ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/projects/${p.slug}` })) },
-  body: `<div class="pj-list"><h1>Projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run.</p></div>
+  body: `<div class="pj-list"><h1>Arduino and ESP32 projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run.</p></div>
 <div class="pj-cards">${PROJECTS.map(card).join('\n')}</div>`,
 }));
-console.log(`project pages ready: ${PROJECTS.length}`);
+for (const s of SIMULATORS) {
+  const url = '/' + s.slug, mine = PROJECTS.filter((p) => (p.board ?? 'uno') === s.board).slice(0, 3), list = (a) => a.map((t) => `<li>${esc(t)}</li>`).join('');
+  fs.writeFileSync(path.join(__dirname, s.slug + '.html'), page({
+    url, title: s.title, about: s.about, image: s.img,
+    ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: s.title, description: s.about, url: SITE + url, image: SITE + s.img, isPartOf: { '@id': SITE + '/#site' }, publisher: ORG },
+    body: `<div class="pj-top">
+  <div><h1>${esc(s.title)}</h1><p class="lead">${esc(s.lead)}</p>
+    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#works">What it can do</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
+  <div class="pj-hero ph"><img src="${s.img}" alt="${esc(s.pic)}" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how">${s.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
+
+<section id="works"><h2>What you can simulate</h2>
+<div class="pj-can"><div><h3>Works now</h3><ul>${list(s.works)}</ul></div><div><h3>Not yet</h3><ul>${list(s.not)}</ul></div></div>
+<p class="pj-libs">Libraries that work include ${esc(s.libs)}. The app tells you about the ones that don't.</p></section>
+
+<section><h2>${esc(s.projects)}</h2>
+<div class="pj-cards ${mine.length > 2 ? 'three' : ''}">${mine.map(card).join('\n')}</div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div>${s.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></section>
+
+<section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. ${esc(s.other[1])} <a href="/${s.other[0]}">${esc(s.other[2])}</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
+  }));
+}
+console.log(`project pages ready: ${PROJECTS.length}, simulator pages: ${SIMULATORS.length}`);
