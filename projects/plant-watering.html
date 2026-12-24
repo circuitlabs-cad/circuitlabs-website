@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino Uno automatic plant watering system - CircuitLabs</title>
+<meta name="description" content="Water a plant automatically with an Arduino Uno, a soil moisture sensor and a relay. Wiring, full code and a free simulator.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/plant-watering">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/plant-watering">
+<meta property="og:title" content="Arduino Uno automatic plant watering system"><meta property="og:description" content="Water a plant automatically with an Arduino Uno, a soil moisture sensor and a relay. Wiring, full code and a free simulator."><meta property="og:image" content="https://circuitlabs.ca/img/projects/plant-watering.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino Uno automatic plant watering system","description":"Water a plant automatically with an Arduino Uno, a soil moisture sensor and a relay. Wiring, full code and a free simulator.","image":"https://circuitlabs.ca/img/projects/plant-watering.webp","url":"https://circuitlabs.ca/projects/plant-watering","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"Automatic plant watering","item":"https://circuitlabs.ca/projects/plant-watering"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=2dc519870c">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino Uno automatic plant watering system</h1><p class="lead">A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/plant-watering.webp" alt="The relay module and the pump motor, with the Arduino Uno behind them" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>Measure the soil</h3><p>The drier the soil, the higher the reading on A0: about 250 when wet, 1023 when bone dry.</p></div><div><h3>Set the limit by hand</h3><p>Four small switches raise the limit in 16 steps, so you can tune it without changing the code.</p></div><div><h3>Switch the pump</h3><p>A relay keeps the pump on its own battery pack, away from the Uno. In the app, a small motor stands in for the pump.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/bb-400.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/soil-moisture-module.webp" alt="" width="420" height="420" loading="lazy"><span>Soil moisture sensor</span></li><li><img src="/img/parts/dip-switch-4.webp" alt="" width="420" height="420" loading="lazy"><span>DIP switch, 4 positions</span></li><li><img src="/img/parts/relay-module-5v.webp" alt="" width="420" height="420" loading="lazy"><span>Relay module, 5 V</span></li><li><img src="/img/parts/dc-motor-130.webp" alt="" width="420" height="420" loading="lazy"><span>DC motor (the pump)</span></li><li><img src="/img/parts/battery-4xaa.webp" alt="" width="420" height="420" loading="lazy"><span>4x AA battery pack</span></li><li><img src="/img/parts/battery-9v.webp" alt="" width="420" height="420" loading="lazy"><span>9 V battery</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/plant-watering-circuit.webp" alt="The whole circuit: Automatic plant watering" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">Soil sensor</th><td>VCC</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">Soil sensor</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Soil sensor</span></th><td>AO</td><td>A0</td></tr>
+<tr class="first"><th scope="row">Relay</th><td>VCC</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">Relay</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Relay</span></th><td>IN</td><td>D7</td></tr>
+<tr><th scope="row"><span class="again">Relay</span></th><td>COM</td><td>AA pack +</td></tr>
+<tr><th scope="row"><span class="again">Relay</span></th><td>NO</td><td>Pump +</td></tr>
+<tr class="first"><th scope="row">Pump</th><td>-</td><td>AA pack -</td></tr>
+<tr class="first"><th scope="row">DIP switch</th><td>1, 2, 3, 4</td><td>D2, D3, D5, D6</td></tr>
+<tr><th scope="row"><span class="again">DIP switch</span></th><td>Other side</td><td>GND</td></tr>
+<tr class="first"><th scope="row">9 V battery</th><td>+</td><td>VIN</td></tr>
+<tr><th scope="row"><span class="again">9 V battery</span></th><td>-</td><td>GND</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// Automatic Plant Watering</span>
+<span class="c">// Switches on a pump when the soil gets too dry.</span>
+<span class="c">//</span>
+<span class="c">// Board:   Arduino Uno, powered by a 9 V battery on VIN</span>
+<span class="c">// Wiring:  Soil sensor  VCC -&gt; 5V, GND -&gt; GND, AO -&gt; A0</span>
+<span class="c">//          Relay        VCC -&gt; 5V, GND -&gt; GND, IN -&gt; D7</span>
+<span class="c">//          Pump         AA pack + -&gt; relay COM, relay NO -&gt; pump -&gt; AA pack -</span>
+<span class="c">//          DIP switch   1-4 -&gt; D2, D3, D5, D6, other side -&gt; GND</span>
+<span class="c">// Try it:  lower the soil moisture, or use the DIP switch to water sooner or later.</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> SOIL_PIN = A0;
+<span class="k">const</span> <span class="k">int</span> RELAY_PIN = <span class="n">7</span>;
+<span class="k">const</span> <span class="k">int</span> DIP_PINS[] = {<span class="n">2</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">6</span>};
+
+<span class="k">const</span> <span class="k">int</span> BASE_THRESHOLD = <span class="n">500</span>;  <span class="c">// soil reading: about 250 is wet, 1023 is bone dry</span>
+<span class="k">const</span> <span class="k">int</span> THRESHOLD_STEP = <span class="n">30</span>;   <span class="c">// added for each step on the DIP switch</span>
+
+<span class="c">// The four switches make a number from 0 to 15.</span>
+<span class="k">int</span> <span class="f">readDip</span>() {
+  <span class="k">int</span> value = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">4</span>; i++) {
+    <span class="k">if</span> (<span class="f">digitalRead</span>(DIP_PINS[i]) == <span class="k">LOW</span>) value |= <span class="n">1</span> &lt;&lt; i;
+  }
+  <span class="k">return</span> value;
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  <span class="k">for</span> (<span class="k">int</span> pin : DIP_PINS) <span class="f">pinMode</span>(pin, <span class="k">INPUT_PULLUP</span>);
+
+  <span class="c">// The relay switches on when its input is LOW, so start HIGH to keep the pump off.</span>
+  <span class="f">digitalWrite</span>(RELAY_PIN, <span class="k">HIGH</span>);
+  <span class="f">pinMode</span>(RELAY_PIN, <span class="k">OUTPUT</span>);
+  Serial.<span class="f">println</span>(<span class="s">&quot;Plant watering ready&quot;</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> soil = <span class="f">analogRead</span>(SOIL_PIN);
+  <span class="k">int</span> threshold = BASE_THRESHOLD + <span class="f">readDip</span>() * THRESHOLD_STEP;
+  <span class="k">bool</span> tooDry = soil &gt; threshold;
+  <span class="f">digitalWrite</span>(RELAY_PIN, tooDry ? <span class="k">LOW</span> : <span class="k">HIGH</span>);
+
+  Serial.<span class="f">print</span>(<span class="s">&quot;Soil: &quot;</span>);
+  Serial.<span class="f">print</span>(soil);
+  Serial.<span class="f">print</span>(<span class="s">&quot;  Limit: &quot;</span>);
+  Serial.<span class="f">print</span>(threshold);
+  Serial.<span class="f">println</span>(tooDry ? <span class="s">&quot;  Watering&quot;</span> : <span class="s">&quot;  OK&quot;</span>);
+  <span class="f">delay</span>(<span class="n">1000</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>Soil: 925  Limit: 500  Watering</code></pre></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>Automatic plant watering</b>, and press Build &amp; Run. Select the soil sensor and change its moisture. Flip a DIP switch to water later.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/led-matrix.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino Uno LCD menu with a potentiometer - CircuitLabs</title>
+<meta name="description" content="Build an LCD menu for the Arduino Uno and control it with one knob. Wiring, full code and a free simulator to try it in.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/lcd-menu">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/lcd-menu">
+<meta property="og:title" content="Arduino Uno LCD menu with a potentiometer"><meta property="og:description" content="Build an LCD menu for the Arduino Uno and control it with one knob. Wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/lcd-menu.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino Uno LCD menu with a potentiometer","description":"Build an LCD menu for the Arduino Uno and control it with one knob. Wiring, full code and a free simulator to try it in.","image":"https://circuitlabs.ca/img/projects/lcd-menu.webp","url":"https://circuitlabs.ca/projects/lcd-menu","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"LCD menu with a knob","item":"https://circuitlabs.ca/projects/lcd-menu"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=2dc519870c">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino Uno LCD menu with a potentiometer</h1><p class="lead">One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/lcd-menu.webp" alt="The display showing the menu entry Fade, 4 of 5, with the LED lit behind it" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>Turn to browse</h3><p>The knob gives A0 a voltage between 0 and 5 V. The sketch splits that range into five menu entries.</p></div><div><h3>Wait to select</h3><p>Leave the knob alone for half a second and the entry is selected. A star appears next to its number.</p></div><div><h3>Watch the LED</h3><p>Pin 9 uses PWM, so the LED can stay on, blink, fade or beat like a heart.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/bb-400.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/potentiometer.webp" alt="" width="420" height="420" loading="lazy"><span>Potentiometer, 10 kΩ</span></li><li><img src="/img/parts/resistor.webp" alt="" width="420" height="420" loading="lazy"><span>Resistor, 220 Ω</span></li><li><img src="/img/parts/led.webp" alt="" width="420" height="420" loading="lazy"><span>Red LED, 5 mm</span></li><li><img src="/img/parts/freenove-lcd1602-i2c.webp" alt="" width="420" height="420" loading="lazy"><span>16x2 LCD with I2C</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/lcd-menu-circuit.webp" alt="The whole circuit: LCD menu with a knob" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">LCD</th><td>VCC</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>SDA</td><td>A4</td></tr>
+<tr><th scope="row"><span class="again">LCD</span></th><td>SCL</td><td>A5</td></tr>
+<tr class="first"><th scope="row">Potentiometer</th><td>Left pin</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Potentiometer</span></th><td>Middle pin</td><td>A0</td></tr>
+<tr><th scope="row"><span class="again">Potentiometer</span></th><td>Right pin</td><td>5V</td></tr>
+<tr class="first"><th scope="row">LED</th><td>Long leg</td><td>D9, through 220 Ω</td></tr>
+<tr><th scope="row"><span class="again">LED</span></th><td>Short leg</td><td>GND</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><span class="lib">Library: LiquidCrystal_I2C</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// LCD Menu with a Knob</span>
+<span class="c">// Turn the knob to choose how the LED behaves. Leave it for half a second to select.</span>
+<span class="c">//</span>
+<span class="c">// Board:   Arduino Uno</span>
+<span class="c">// Library: LiquidCrystal_I2C</span>
+<span class="c">// Wiring:  LCD   VCC -&gt; 5V, GND -&gt; GND, SDA -&gt; A4, SCL -&gt; A5</span>
+<span class="c">//          Knob  ends -&gt; 5V and GND, middle -&gt; A0</span>
+<span class="c">//          LED   D9 -&gt; 220 ohm -&gt; LED -&gt; GND</span>
+<span class="c">// Try it:  add a mode: a name in MODES and a case in updateLed().</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;LiquidCrystal_I2C.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Wire.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> LED_PIN = <span class="n">9</span>;
+<span class="k">const</span> <span class="k">int</span> KNOB_PIN = A0;
+<span class="k">const</span> <span class="k">unsigned</span> <span class="k">long</span> SELECT_MS = <span class="n">500</span>;
+
+<span class="k">const</span> <span class="k">char</span> *<span class="k">const</span> MODES[] = {<span class="s">&quot;LED off&quot;</span>, <span class="s">&quot;LED on&quot;</span>, <span class="s">&quot;Blink&quot;</span>, <span class="s">&quot;Fade&quot;</span>, <span class="s">&quot;Heartbeat&quot;</span>};
+<span class="k">const</span> <span class="k">uint8_t</span> MODE_COUNT = <span class="f">sizeof</span>(MODES) / <span class="f">sizeof</span>(MODES[<span class="n">0</span>]);
+
+<span class="c">// Custom characters for the display</span>
+<span class="k">byte</span> ARROW[<span class="n">8</span>] = {<span class="n">0b00000</span>, <span class="n">0b01000</span>, <span class="n">0b01100</span>, <span class="n">0b01110</span>, <span class="n">0b01100</span>, <span class="n">0b01000</span>, <span class="n">0b00000</span>, <span class="n">0b00000</span>};
+<span class="k">byte</span> BLOCK[<span class="n">8</span>] = {<span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>, <span class="n">0b11111</span>};
+<span class="k">const</span> <span class="k">uint8_t</span> ARROW_CHAR = <span class="n">0</span>;
+<span class="k">const</span> <span class="k">uint8_t</span> BLOCK_CHAR = <span class="n">1</span>;
+<span class="k">const</span> <span class="k">uint8_t</span> BAR_WIDTH = <span class="n">10</span>;
+
+LiquidCrystal_I2C <span class="f">lcd</span>(<span class="n">0x27</span>, <span class="n">16</span>, <span class="n">2</span>);
+
+<span class="k">int8_t</span> shownMode = -<span class="n">1</span>;
+<span class="k">int8_t</span> activeMode = <span class="n">0</span>;
+<span class="k">unsigned</span> <span class="k">long</span> lastMove = <span class="n">0</span>;
+
+<span class="k">void</span> <span class="f">drawMenu</span>(<span class="k">uint8_t</span> mode, <span class="k">int</span> knob) {
+  <span class="c">// Line 1: the mode's name, padded with spaces to clear the old one</span>
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">0</span>);
+  lcd.<span class="f">write</span>(ARROW_CHAR);
+  lcd.<span class="f">print</span>(<span class="s">' '</span>);
+  lcd.<span class="f">print</span>(MODES[mode]);
+  <span class="k">for</span> (<span class="k">uint8_t</span> i = <span class="f">strlen</span>(MODES[mode]) + <span class="n">2</span>; i &lt; <span class="n">16</span>; i++) lcd.<span class="f">print</span>(<span class="s">' '</span>);
+
+  <span class="c">// Line 2: the knob's position and the mode's number (* = selected)</span>
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">1</span>);
+  <span class="k">uint8_t</span> filled = <span class="f">map</span>(knob, <span class="n">0</span>, <span class="n">1023</span>, <span class="n">0</span>, BAR_WIDTH);
+  <span class="k">for</span> (<span class="k">uint8_t</span> i = <span class="n">0</span>; i &lt; BAR_WIDTH; i++) {
+    <span class="k">if</span> (i &lt; filled) lcd.<span class="f">write</span>(BLOCK_CHAR);
+    <span class="k">else</span> lcd.<span class="f">print</span>(<span class="s">'-'</span>);
+  }
+  lcd.<span class="f">print</span>(<span class="s">&quot;  &quot;</span>);
+  lcd.<span class="f">print</span>(mode + <span class="n">1</span>);
+  lcd.<span class="f">print</span>(<span class="s">'/'</span>);
+  lcd.<span class="f">print</span>(MODE_COUNT);
+  lcd.<span class="f">print</span>(mode == activeMode ? <span class="s">'*'</span> : <span class="s">' '</span>);
+}
+
+<span class="k">void</span> <span class="f">updateLed</span>(<span class="k">unsigned</span> <span class="k">long</span> now) {
+  <span class="k">int</span> brightness = <span class="n">0</span>;
+  <span class="k">switch</span> (activeMode) {
+    <span class="k">case</span> <span class="n">1</span>:  <span class="c">// on</span>
+      brightness = <span class="n">255</span>;
+      <span class="k">break</span>;
+    <span class="k">case</span> <span class="n">2</span>:  <span class="c">// blink</span>
+      brightness = (now / <span class="n">400</span>) % <span class="n">2</span> ? <span class="n">255</span> : <span class="n">0</span>;
+      <span class="k">break</span>;
+    <span class="k">case</span> <span class="n">3</span>: {  <span class="c">// fade</span>
+      <span class="k">int</span> step = (now / <span class="n">6</span>) % <span class="n">510</span>;
+      brightness = step &lt; <span class="n">255</span> ? step : <span class="n">509</span> - step;
+      <span class="k">break</span>;
+    }
+    <span class="k">case</span> <span class="n">4</span>: {  <span class="c">// heartbeat: two quick beats every second</span>
+      <span class="k">int</span> beat = now % <span class="n">1000</span>;
+      brightness = beat &lt; <span class="n">100</span> || (beat &gt; <span class="n">200</span> &amp;&amp; beat &lt; <span class="n">300</span>) ? <span class="n">255</span> : <span class="n">10</span>;
+      <span class="k">break</span>;
+    }
+  }
+  <span class="f">analogWrite</span>(LED_PIN, brightness);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  <span class="f">pinMode</span>(LED_PIN, <span class="k">OUTPUT</span>);
+
+  lcd.<span class="f">init</span>();
+  lcd.<span class="f">backlight</span>();
+  lcd.<span class="f">createChar</span>(ARROW_CHAR, ARROW);
+  lcd.<span class="f">createChar</span>(BLOCK_CHAR, BLOCK);
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">0</span>);
+  lcd.<span class="f">print</span>(<span class="s">&quot;LCD menu&quot;</span>);
+  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">1</span>);
+  lcd.<span class="f">print</span>(<span class="s">&quot;Turn the knob&quot;</span>);
+  Serial.<span class="f">println</span>(<span class="f">F</span>(<span class="s">&quot;Menu ready&quot;</span>));
+  <span class="f">delay</span>(<span class="n">1200</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">unsigned</span> <span class="k">long</span> now = <span class="f">millis</span>();
+  <span class="k">int</span> knob = <span class="f">analogRead</span>(KNOB_PIN);
+  <span class="k">uint8_t</span> mode = (<span class="k">long</span>)knob * MODE_COUNT / <span class="n">1024</span>;
+
+  <span class="k">static</span> <span class="k">int</span> lastKnob = -<span class="n">100</span>;
+  <span class="k">if</span> (mode != shownMode || <span class="f">abs</span>(knob - lastKnob) &gt; <span class="n">20</span>) {
+    <span class="k">if</span> (mode != shownMode) lastMove = now;
+    shownMode = mode;
+    lastKnob = knob;
+    <span class="f">drawMenu</span>(mode, knob);
+  }
+
+  <span class="k">if</span> (mode != activeMode &amp;&amp; now - lastMove &gt; SELECT_MS) {
+    activeMode = mode;
+    <span class="f">drawMenu</span>(mode, knob);
+    Serial.<span class="f">print</span>(<span class="f">F</span>(<span class="s">&quot;Mode: &quot;</span>));
+    Serial.<span class="f">println</span>(MODES[activeMode]);
+  }
+
+  <span class="f">updateLed</span>(now);
+  <span class="f">delay</span>(<span class="n">20</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>Menu ready
+Mode: Fade</code></pre></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>LCD menu with a knob</b>, and press Build &amp; Run. Add a sixth mode: put its name in MODES and give it a case in updateLed().</p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/led-matrix.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a>
+<a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/plant-watering.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+</body>
+</html>

@@ -54,5 +54,6 @@ const page = (name, title, about, body) => `<!doctype html>
     const at = path.join(__dirname, p), html = fs.readFileSync(at, 'utf8').replace(/("softwareVersion":")[^"]*/, `$1${version}`);
     fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|data\.js|main\.js|traces\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
   }
+  require('./projects.cjs'); // the project pages, with the code and names of this version's examples
   console.log(`website ready: ${version}, ${parts.length} parts, download link ${DOWNLOAD_BASE || 'NOT SET'}`);
 })();

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino Uno 8x8 RGB LED matrix with FastLED - CircuitLabs</title>
+<meta name="description" content="Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/led-matrix">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/led-matrix">
+<meta property="og:title" content="Arduino Uno 8x8 RGB LED matrix with FastLED"><meta property="og:description" content="Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/led-matrix.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino Uno 8x8 RGB LED matrix with FastLED","description":"Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in.","image":"https://circuitlabs.ca/img/projects/led-matrix.webp","url":"https://circuitlabs.ca/projects/led-matrix","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"8x8 LED matrix animations","item":"https://circuitlabs.ca/projects/led-matrix"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=2dc519870c">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino Uno 8x8 RGB LED matrix with FastLED</h1><p class="lead">Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/led-matrix.webp" alt="The 8x8 LED matrix showing coloured rings in the dark" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>One wire for 64 LEDs</h3><p>Each LED keeps the first colour it receives and passes the rest on to the next one.</p></div><div><h3>Rows run in a zigzag</h3><p>Every second row is wired backwards. ledAt() turns an x and y position into the right LED number.</p></div><div><h3>Safe on USB power</h3><p>FastLED dims the picture whenever it would draw more than 400 mA.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/sk6812-ec20-matrix.webp" alt="" width="420" height="420" loading="lazy"><span>8x8 RGB LED matrix, SK6812</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/led-matrix-circuit.webp" alt="The whole circuit: 8x8 LED matrix animations" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">Matrix</th><td>5V</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">Matrix</span></th><td>GND</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Matrix</span></th><td>DIN</td><td>D6</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><span class="lib">Library: FastLED</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// LED Matrix Animations</span>
+<span class="c">// Plays pulsing rings, falling rain and a bouncing dot on an 8x8 matrix.</span>
+<span class="c">//</span>
+<span class="c">// Board:   Arduino Uno</span>
+<span class="c">// Library: FastLED</span>
+<span class="c">// Wiring:  Matrix 5V -&gt; 5V, GND -&gt; GND, DIN -&gt; D6</span>
+<span class="c">// Try it:  change the frame counts in loop() or write your own animation.</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;FastLED.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> DATA_PIN = <span class="n">6</span>;
+<span class="k">const</span> <span class="k">uint8_t</span> COLS = <span class="n">8</span>;
+<span class="k">const</span> <span class="k">uint8_t</span> ROWS = <span class="n">8</span>;
+<span class="k">const</span> <span class="k">uint16_t</span> LED_COUNT = COLS * ROWS;
+
+<span class="k">const</span> <span class="k">uint8_t</span> BRIGHTNESS = <span class="n">40</span>;       <span class="c">// 0-255</span>
+<span class="k">const</span> <span class="k">uint32_t</span> MAX_MILLIAMPS = <span class="n">400</span>;  <span class="c">// safe for USB power</span>
+
+CRGB leds[LED_COUNT];
+
+<span class="c">// The LEDs are chained in a zigzag, so every second row runs backwards.</span>
+<span class="k">uint16_t</span> <span class="f">ledAt</span>(<span class="k">uint8_t</span> x, <span class="k">uint8_t</span> y) {
+  <span class="k">return</span> y % <span class="n">2</span> ? y * COLS + (COLS - <span class="n">1</span> - x) : y * COLS + x;
+}
+
+<span class="c">// Squares that pulse outwards from the centre</span>
+<span class="k">void</span> <span class="f">rings</span>(<span class="k">uint16_t</span> frames) {
+  Serial.<span class="f">println</span>(<span class="f">F</span>(<span class="s">&quot;Rings&quot;</span>));
+  <span class="k">for</span> (<span class="k">uint16_t</span> frame = <span class="n">0</span>; frame &lt; frames; frame++) {
+    <span class="k">for</span> (<span class="k">uint8_t</span> y = <span class="n">0</span>; y &lt; ROWS; y++) {
+      <span class="k">for</span> (<span class="k">uint8_t</span> x = <span class="n">0</span>; x &lt; COLS; x++) {
+        <span class="k">uint8_t</span> dx = x &lt; <span class="n">4</span> ? <span class="n">3</span> - x : x - <span class="n">4</span>;
+        <span class="k">uint8_t</span> dy = y &lt; <span class="n">4</span> ? <span class="n">3</span> - y : y - <span class="n">4</span>;
+        <span class="k">uint8_t</span> ring = <span class="f">max</span>(dx, dy);  <span class="c">// 0 in the centre, 3 at the edge</span>
+        <span class="k">bool</span> bright = (ring + frame / <span class="n">4</span>) % <span class="n">4</span> == <span class="n">0</span>;
+        leds[<span class="f">ledAt</span>(x, y)] = <span class="f">CHSV</span>(frame * <span class="n">3</span> - ring * <span class="n">40</span>, <span class="n">255</span>, bright ? <span class="n">255</span> : <span class="n">60</span>);
+      }
+    }
+    FastLED.<span class="f">show</span>();
+    <span class="f">delay</span>(<span class="n">40</span>);
+  }
+}
+
+<span class="c">// One drop per column, each falling at its own speed</span>
+<span class="k">void</span> <span class="f">rain</span>(<span class="k">uint16_t</span> frames) {
+  Serial.<span class="f">println</span>(<span class="f">F</span>(<span class="s">&quot;Rain&quot;</span>));
+  <span class="k">uint8_t</span> position[COLS], speed[COLS];  <span class="c">// in quarter rows</span>
+  <span class="k">for</span> (<span class="k">uint8_t</span> x = <span class="n">0</span>; x &lt; COLS; x++) {
+    position[x] = <span class="f">random8</span>(ROWS * <span class="n">4</span>);
+    speed[x] = <span class="f">random8</span>(<span class="n">1</span>, <span class="n">4</span>);
+  }
+  <span class="k">for</span> (<span class="k">uint16_t</span> frame = <span class="n">0</span>; frame &lt; frames; frame++) {
+    <span class="f">fadeToBlackBy</span>(leds, LED_COUNT, <span class="n">70</span>);
+    <span class="k">for</span> (<span class="k">uint8_t</span> x = <span class="n">0</span>; x &lt; COLS; x++) {
+      position[x] = (position[x] + speed[x]) % (ROWS * <span class="n">4</span>);
+      leds[<span class="f">ledAt</span>(x, position[x] / <span class="n">4</span>)] = <span class="f">CRGB</span>(<span class="n">40</span>, <span class="n">120</span>, <span class="n">255</span>);
+    }
+    FastLED.<span class="f">show</span>();
+    <span class="f">delay</span>(<span class="n">50</span>);
+  }
+}
+
+<span class="c">// A dot that bounces off the edges and leaves a trail</span>
+<span class="k">void</span> <span class="f">bounce</span>(<span class="k">uint16_t</span> frames) {
+  Serial.<span class="f">println</span>(<span class="f">F</span>(<span class="s">&quot;Bounce&quot;</span>));
+  <span class="k">int8_t</span> x = <span class="n">1</span>, y = <span class="n">3</span>, stepX = <span class="n">1</span>, stepY = <span class="n">1</span>;
+  <span class="k">for</span> (<span class="k">uint16_t</span> frame = <span class="n">0</span>; frame &lt; frames; frame++) {
+    <span class="f">fadeToBlackBy</span>(leds, LED_COUNT, <span class="n">40</span>);
+    leds[<span class="f">ledAt</span>(x, y)] = <span class="f">CHSV</span>(frame * <span class="n">5</span>, <span class="n">255</span>, <span class="n">255</span>);
+    FastLED.<span class="f">show</span>();
+    <span class="k">if</span> (x + stepX &lt; <span class="n">0</span> || x + stepX &gt;= COLS) stepX = -stepX;
+    <span class="k">if</span> (y + stepY &lt; <span class="n">0</span> || y + stepY &gt;= ROWS) stepY = -stepY;
+    x += stepX;
+    y += stepY;
+    <span class="f">delay</span>(<span class="n">60</span>);
+  }
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  FastLED.addLeds&lt;SK6812, DATA_PIN, GRB&gt;(leds, LED_COUNT);
+  FastLED.<span class="f">setBrightness</span>(BRIGHTNESS);
+  FastLED.<span class="f">setMaxPowerInVoltsAndMilliamps</span>(<span class="n">5</span>, MAX_MILLIAMPS);
+  FastLED.<span class="f">clear</span>(<span class="k">true</span>);
+  Serial.<span class="f">println</span>(<span class="f">F</span>(<span class="s">&quot;LED matrix ready&quot;</span>));
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">rings</span>(<span class="n">120</span>);
+  <span class="f">rain</span>(<span class="n">120</span>);
+  <span class="f">bounce</span>(<span class="n">150</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>LED matrix ready
+Rings
+Rain
+Bounce</code></pre></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>8x8 LED matrix animations</b>, and press Build &amp; Run. Write your own animation: set colours with leds[ledAt(x, y)], then call FastLED.show().</p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a>
+<a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/plant-watering.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+</body>
+</html>

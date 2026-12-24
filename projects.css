@@ -1,0 +1,45 @@
+/* The project pages. Colours and buttons come from styles.css. */
+.pj main { padding: 128px 0 100px; }
+.pj section { margin-top: 88px; scroll-margin-top: 0; }
+.pj h2 { font-size: clamp(25px, 2.4vw, 32px); margin-bottom: 26px; }
+.pj h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+
+.pj-top { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
+.pj-top h1 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.1; }
+.pj-top .lead { font-size: 18px; margin: 18px 0 28px; }
+.crumb { font-size: 15px; margin-bottom: 14px; } .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+.pj-hero, .pj-wire .ph { border: 1px solid var(--bd2); border-radius: 12px; }
+.pj-hero { aspect-ratio: 16 / 10; } .pj-hero img, .pj-wire .ph img, .pj-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+.pj-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; } .pj-how > div { border-top: 1px solid var(--bd2); padding-top: 18px; } .pj-how p { font-size: 16px; }
+
+.pj-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 16px; }
+.pj-parts li { background: var(--s1); border: 1px solid var(--bd); border-radius: 12px; overflow: hidden; } .pj-parts img { width: 100%; aspect-ratio: 1 / .82; object-fit: cover; } .pj-parts span { display: block; padding: 10px 13px 13px; font-size: 14.5px; line-height: 1.35; }
+
+.pj-wire { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; } .pj-wire .ph { aspect-ratio: 5 / 4; position: sticky; top: 96px; }
+.pj table { width: 100%; border-collapse: collapse; font-size: 16px; } .pj th { text-align: left; font-weight: 600; } .pj thead th { color: var(--t3); font-size: 14px; font-weight: 400; padding: 0 12px 10px 0; }
+.pj tbody :is(th, td) { padding: 7px 12px 7px 0; vertical-align: top; } .pj tbody td { color: var(--t2); } .pj tbody td:last-child { color: var(--t1); } .pj tr.first > * { border-top: 1px solid var(--bd); padding-top: 13px; } .pj tr:has(+ .first) > * { padding-bottom: 13px; }
+.again { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pj-code { border: 1px solid var(--bd2); border-radius: 12px; overflow: hidden; background: #111317; }
+.pj-bar { display: flex; align-items: center; gap: 18px; padding: 8px 8px 8px 20px; background: var(--s1); border-bottom: 1px solid var(--bd); font-size: 14px; color: var(--t2); } .pj-bar .lib { color: var(--t3); }
+.pj-bar button { margin-left: auto; min-height: 34px; min-width: 78px; padding: 0 14px; border: 1px solid var(--bd2); border-radius: 6px; background: var(--s3); color: var(--t1); font: inherit; cursor: pointer; } .pj-bar button:hover { background: #2b3037; }
+.pj pre { margin: 0; overflow-x: auto; font-size: 15px; line-height: 1.6; tab-size: 2; } .pj-code pre { padding: 20px; } .pj pre code { font-size: 1em; }
+.pj-code.cut pre { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.more-code { display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--bd); background: var(--s1); color: var(--atext); font: inherit; font-size: 15px; cursor: pointer; } .more-code:hover { background: var(--s2); }
+.pj pre .c { color: #7f8a99; } .pj pre .s { color: #a5d6a7; } .pj pre .k { color: #8ab4ff; } .pj pre .n { color: #f0b67f; } .pj pre .f { color: #dfc98a; }
+.pj-prints { margin: 26px 0 10px; font-size: 15px; } .pj-serial { padding: 16px 20px; border: 1px solid var(--bd); border-radius: 10px; background: var(--s1); color: var(--t2); }
+
+.pj-try { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 36px 40px; border: 1px solid var(--bd2); border-radius: 12px; background: var(--s1); } .pj-try h2 { margin-bottom: 10px; } .pj-try p { max-width: 62ch; } .pj-try b { color: var(--t1); font-weight: 600; } .pj-try .btn { flex: none; }
+
+.pj-list { margin-bottom: 44px; } .pj-list h1 { font-size: clamp(38px, 4.6vw, 58px); } .pj-list .lead { margin: 16px 0 0; max-width: 40em; }
+.pj-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; } .pj-cards.three { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pj-card { display: block; color: var(--t2); text-decoration: none; } .pj-card .ph { aspect-ratio: 16 / 9.6; border: 1px solid var(--bd2); border-radius: 12px; transition: border-color 160ms; } .pj-card:hover .ph { border-color: var(--accent); }
+.pj-card b { display: block; margin: 16px 0 4px; font-size: 20px; font-weight: 600; color: var(--t1); } .pj-card span { display: block; font-size: 16px; line-height: 1.5; } .three .pj-card b { font-size: 18px; } .three .pj-card span { font-size: 15px; }
+
+@media (max-width: 860px) {
+  .pj main { padding: 96px 0 72px; width: calc(100% - 40px); } .pj section { margin-top: 60px; } .pj h2 { margin-bottom: 18px; }
+  .pj-top, .pj-wire, .pj-how, .pj-cards, .pj-cards.three { grid-template-columns: 1fr; } .pj-top { gap: 32px; } .pj-how { gap: 22px; } .pj-wire { gap: 26px; } .pj-wire .ph { position: static; }
+  .pj-parts { grid-template-columns: repeat(2, 1fr); gap: 12px; } .pj-code pre { padding: 16px; } .pj pre { font-size: 13px; } .pj-bar { padding-left: 16px; }
+  .pj-try { flex-direction: column; align-items: stretch; gap: 22px; padding: 26px 22px; } .pj-top .btn { flex: 1 1 auto; }
+}

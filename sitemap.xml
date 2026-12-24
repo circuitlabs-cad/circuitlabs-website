@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://circuitlabs.ca/</loc></url>
   <url><loc>https://circuitlabs.ca/download</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/lcd-menu</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/led-matrix</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/security-alarm</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/plant-watering</loc></url>
   <url><loc>https://circuitlabs.ca/terms.html</loc></url>
   <url><loc>https://circuitlabs.ca/privacy.html</loc></url>
 </urlset>

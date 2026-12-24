@@ -1,12 +1,12 @@
 // made by build.cjs
 window.SITE = {
- "version": "0.3.8",
+ "version": "0.3.9",
  "shown": 107,
  "setup": {
-  "name": "CircuitLabs-0.3.8-setup.exe",
-  "sha256": "b30053154e840e4459a971eac964cb50ebdc23bde2258bb61c835b7f8f621a44",
+  "name": "CircuitLabs-0.3.9-setup.exe",
+  "sha256": "44dea3cf37e766139c1eef843dfc32100b4b53f3e62385b9b666f39392568868",
   "mb": 428,
-  "url": "https://github.com/circuitlabs-cad/circuitlabs-downloads/releases/download/v0.3.8/CircuitLabs-0.3.8-setup.exe"
+  "url": "https://github.com/circuitlabs-cad/circuitlabs-downloads/releases/download/v0.3.9/CircuitLabs-0.3.9-setup.exe"
  },
  "parts": [
   {
