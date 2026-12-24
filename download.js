@@ -13,7 +13,7 @@
   $('#dl').addEventListener('click', () => askFor(site.setup)); $('#dl-zip').addEventListener('click', () => askFor(site.zip));
   $('#ask-no').addEventListener('click', () => ask.close()); ask.addEventListener('click', (e) => { if (e.target === ask) { const r = ask.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ask.close(); } });
   $('#v').textContent = 'Version ' + site.version + ' beta';
-  $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB';
+  $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB'; $('#dl-sha').textContent = site.setup.sha256;
   const note = $('#dl-note');
   if (!/Windows/.test(navigator.userAgent)) {
     note.textContent = 'CircuitLabs runs on Windows PCs, so open this page on yours to install it.';
