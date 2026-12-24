@@ -20,3 +20,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://circuitlabs.ca/sitemap.xml

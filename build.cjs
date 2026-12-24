@@ -5,8 +5,6 @@ const root = path.join(__dirname, '..'), { rolldown } = require(path.join(root, 
 
 // ---- the only setting: the web folder the installer and zip are in, e.g. 'https://github.com/NAME/REPO/releases/download/v0.3.1/'
 const DOWNLOAD_BASE = '';
-// ---- the number in "N parts and counting" (the page shows a picture of every part in img/parts/list.json)
-const PARTS_SHOWN = 107;
 
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const sums = fs.readFileSync(path.join(root, 'release', 'SHA256.txt'), 'utf8').trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/));
@@ -16,7 +14,7 @@ const file = (end) => {
   return { name, sha256: sum[0], mb: Math.round(fs.statSync(path.join(root, 'release', name)).size / 1e6), url: DOWNLOAD_BASE && DOWNLOAD_BASE + name };
 };
 const parts = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map(({ name, category, file }) => ({ name, category, file }));
-fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: PARTS_SHOWN, setup: file('setup.exe'), zip: file('win.zip'), parts }, null, 1)};\n`);
+fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: parts.length, setup: file('setup.exe'), zip: file('win.zip'), parts }, null, 1)};\n`);
 
 // the legal texts are the app's own, so the two can't drift apart
 const legal = async (f) => {

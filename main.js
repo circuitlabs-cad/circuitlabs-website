@@ -106,7 +106,7 @@
   });
 
   // download details
-  $('#dl-text').textContent = site.setup.url ? 'Download for Windows' : 'Coming soon';
+  $('#dl-text').textContent = site.setup.url ? 'Download the beta' : 'Beta coming soon';
   $('#dl').classList.toggle('soon', !site.setup.url); $('#dl-zip').hidden = !site.zip.url;
   const ask = $('#ask'), go = $('#ask-go');
   const askFor = (f) => { // the note comes first, the file after it
@@ -116,7 +116,7 @@
   };
   $('#dl').addEventListener('click', () => askFor(site.setup)); $('#dl-zip').addEventListener('click', () => askFor(site.zip));
   $('#ask-no').addEventListener('click', () => ask.close()); ask.addEventListener('click', (e) => { if (e.target === ask) { const r = ask.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ask.close(); } });
-  $('#v').textContent = 'Version ' + site.version;
+  $('#v').textContent = 'Version ' + site.version + ' beta';
   $('#dl-name').textContent = site.setup.name; $('#dl-size').textContent = site.setup.mb + ' MB';
   const note = $('#dl-note');
   if (!/Windows/.test(navigator.userAgent)) {

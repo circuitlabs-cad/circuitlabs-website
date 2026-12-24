@@ -114,6 +114,7 @@ main, footer { position: relative; z-index: 1; }
 .get { padding-top: 100px; }
 .dl-card { width: min(680px, 100%); margin: 0 auto; border: 1px solid rgba(140, 195, 255, .6); border-radius: 16px; background: var(--s1); box-shadow: 0 0 22px rgba(125, 190, 255, .3), 0 0 80px rgba(110, 180, 255, .26), 0 0 200px rgba(100, 170, 255, .2); overflow: hidden; }
 .dl-main { padding: 48px; } .dl-app { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; } .dl-app h2 { font-size: clamp(32px, 3.6vw, 46px); } .dl-app p { margin-top: 6px; font-size: 18px; }
+.beta { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 5px 11px; border: 2px solid var(--atext); border-radius: 6px; color: var(--atext); font-size: 15px; font-weight: 700; line-height: 1; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-5deg); }
 .big-btn { width: 100%; min-height: 72px; gap: 14px; font-size: 21px; border-radius: 10px; } .big-btn:not(.soon):hover svg { transform: translateY(3px); } .big-btn svg { transition: transform 200ms var(--ease); }
 .big-btn.soon, .big-btn.soon:hover { background: rgba(76, 141, 255, .16); border-color: rgba(140, 195, 255, .7); color: #dcebff; box-shadow: 0 0 26px rgba(125, 190, 255, .28); }
 .dl-file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font: 14px/1.6 'Cascadia Mono', Consolas, monospace; } .dl-note { font-size: 15px; margin-top: 8px; } .dl-note:empty { display: none; }
