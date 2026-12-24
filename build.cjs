@@ -36,21 +36,22 @@ const legal = async (f) => {
   new Function('module', 'exports', output[0].code)(m, m.exports);
   return m.exports;
 };
-const page = (title, body) => `<!doctype html>
+const page = (name, title, about, body) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} - CircuitLabs</title>
-<link rel="icon" href="brand/app-icon-32.png"><link rel="stylesheet" href="styles.css"></head>
+<meta name="description" content="${about}"><link rel="canonical" href="https://circuitlabs.ca/${name}.html">
+<link rel="icon" href="brand/app-icon-256.png" type="image/png" sizes="256x256"><link rel="stylesheet" href="styles.css"></head>
 <body class="doc"><header class="nav"><a class="logo" href="index.html"><img src="brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a><a class="nav-link" href="index.html">Back to the main page</a></header>
-<main class="legal">${body}</main></body></html>
+<main class="legal">${body.replace(/<h2>(.*?)<\/h2>/, '<h1>$1</h1>')}</main></body></html>
 `;
 (async () => {
   const { EULA_TERMS_HTML } = await legal('eula'), { PRIVACY_HTML, PRIVACY_OFFLINE } = await legal('privacy');
   if (PRIVACY_OFFLINE && PRIVACY_HTML !== PRIVACY_OFFLINE) throw new Error('these are the store texts, not the release ones');
-  fs.writeFileSync(path.join(__dirname, 'terms.html'), page('Terms of Service', EULA_TERMS_HTML));
-  fs.writeFileSync(path.join(__dirname, 'privacy.html'), page('Privacy Policy', PRIVACY_HTML));
+  fs.writeFileSync(path.join(__dirname, 'terms.html'), page('terms', 'Terms of Service', 'The license agreement and terms of service for the CircuitLabs desktop app.', EULA_TERMS_HTML));
+  fs.writeFileSync(path.join(__dirname, 'privacy.html'), page('privacy', 'Privacy Policy', 'What CircuitLabs does and does not do with your data. No accounts, ads or analytics.', PRIVACY_HTML));
   // every page names its styles and scripts with a stamp of their contents, so a browser never mixes a new page with old saved files
   const stamp = (n) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, n))).digest('hex').slice(0, 10);
   for (const p of ['index.html', 'download.html', 'terms.html', 'privacy.html']) {
-    const at = path.join(__dirname, p), html = fs.readFileSync(at, 'utf8');
+    const at = path.join(__dirname, p), html = fs.readFileSync(at, 'utf8').replace(/("softwareVersion":")[^"]*/, `$1${version}`);
     fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|data\.js|main\.js|traces\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
   }
   console.log(`website ready: ${version}, ${parts.length} parts, download link ${DOWNLOAD_BASE || 'NOT SET'}`);
