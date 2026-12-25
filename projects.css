@@ -38,7 +38,7 @@
 
 .pj-list { margin-bottom: 44px; } .pj-list h1 { font-size: clamp(38px, 4.6vw, 58px); } .pj-list .lead { margin: 16px 0 0; max-width: 40em; }
 .pj-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; } .pj-cards.three { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.pj-card { display: block; color: var(--t2); text-decoration: none; } .pj-card .ph { aspect-ratio: 16 / 9.6; border: 1px solid var(--bd2); border-radius: 12px; transition: border-color 160ms; } .pj-card:hover .ph { border-color: var(--accent); }
+.pj-card { display: block; color: var(--t2); text-decoration: none; } .pj-card .ph { aspect-ratio: 16 / 9.6; border: 1px solid var(--bd2); border-radius: 12px; transition: border-color 160ms; } .pj-card:hover .ph { border-color: var(--accent); } .pj-view:hover .ph { border-color: var(--bd2); }
 .pj-card b { display: block; margin: 16px 0 4px; font-size: 20px; font-weight: 600; color: var(--t1); } .pj-card span { display: block; font-size: 16px; line-height: 1.5; } .three .pj-card b { font-size: 18px; } .three .pj-card span { font-size: 15px; }
 
 @media (max-width: 860px) {

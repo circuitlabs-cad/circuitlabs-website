@@ -11,7 +11,7 @@
 <meta property="og:title" content="Arduino Uno simulator for Windows"><meta property="og:description" content="Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code."><meta property="og:image" content="https://circuitlabs.ca/img/app/uno-security-alarm-3d.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Arduino Uno simulator for Windows","description":"Try Arduino Uno projects without the hardware. A free, offline Arduino simulator for Windows with a 3D breadboard, real wiring and your own code.","url":"https://circuitlabs.ca/arduino-simulator","image":"https://circuitlabs.ca/img/app/uno-security-alarm-3d.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}}</script>
-<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=5cf150771e">
+<link rel="stylesheet" href="/styles.css?v=fd492ca7d2"><link rel="stylesheet" href="/projects.css?v=ae8f7b1b50">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -33,7 +33,7 @@
 <div class="pj-how"><div><h3>It runs your real sketch</h3><p>The code is compiled for the ATmega328P and the finished program runs on an emulated chip at 16 MHz, with its own timers and registers.</p></div><div><h3>Every wire counts</h3><p>You connect real pins and breadboard holes. If a wire is in the wrong place, the circuit does not work, just like on your desk.</p></div><div><h3>You can measure anything</h3><p>Touch the probe to a pin to read its voltage, or open the logic analyzer to see the signals.</p></div></div></section>
 
 <section id="works"><h2>What you can simulate</h2>
-<div class="pj-can"><div><h3>Works now</h3><ul><li>Digital pins, analogRead() and PWM</li><li>Timers, and code that uses the chip registers directly</li><li>I2C with Wire: LCDs, OLEDs, sensors and clocks</li><li>pulseIn(), for example with an HC-SR04</li><li>NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel</li><li>Relays, motors, buzzers and transistors</li><li>The serial monitor</li></ul></div><div><h3>Not yet</h3><ul><li>SPI devices, such as TFT screens, SD cards and RFID readers</li><li>DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)</li><li>Servo and stepper motors: the signals are right, but there is no motor part yet</li><li>Other boards, such as the Nano and Mega</li></ul></div></div>
+<div class="pj-can"><div><h3>Works now</h3><ul><li>Digital pins, analogRead() and PWM</li><li>Timers, and code that uses the chip registers directly</li><li>I2C with Wire: LCDs, OLEDs, sensors and clocks</li><li>pulseIn(), for example with an HC-SR04</li><li>NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel</li><li>Servos, relays, DC motors, buzzers and transistors</li><li>The serial monitor</li></ul></div><div><h3>Not yet</h3><ul><li>SPI devices, such as TFT screens, SD cards and RFID readers</li><li>DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)</li><li>Stepper motors: the part is there, but it still misses steps</li><li>Other boards, such as the Nano and Mega</li></ul></div></div>
 <p class="pj-libs">Libraries that work include LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, Bounce2, NewPing, Adafruit BME280, RTClib and ArduinoJson. The app tells you about the ones that don't.</p></section>
 
 <section><h2>Arduino Uno projects to start with</h2>
@@ -48,7 +48,7 @@
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
   <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>

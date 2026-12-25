@@ -1,4 +1,4 @@
-// Makes the project pages (projects/index.html and one page per project) and the two simulator pages. The code on them is read from firmware/, so it is
+// Makes the project pages (projects/index.html and one page per project) and the three simulator pages. The code on them is read from firmware/, so it is
 // always the code that ships with the app. Run it after changing an example:  .tools\node\node.exe website\projects.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(__dirname, 'projects');
@@ -80,7 +80,7 @@ const PROJECTS = [
   },
 ];
 
-// The two pages for people who look for a simulator. Every claim here must match src/libs/compat.ts and the README.
+// The pages for people who look for a simulator. Every claim here must match src/libs/compat.ts and the README.
 const SIMULATORS = [
   {
     slug: 'esp32-simulator', board: 'esp32', name: 'ESP32 simulator', title: 'Offline ESP32 simulator for Windows',
@@ -107,14 +107,32 @@ const SIMULATORS = [
     how: [['It runs your real sketch', 'The code is compiled for the ATmega328P and the finished program runs on an emulated chip at 16 MHz, with its own timers and registers.'],
       ['Every wire counts', 'You connect real pins and breadboard holes. If a wire is in the wrong place, the circuit does not work, just like on your desk.'],
       ['You can measure anything', 'Touch the probe to a pin to read its voltage, or open the logic analyzer to see the signals.']],
-    works: ['Digital pins, analogRead() and PWM', 'Timers, and code that uses the chip registers directly', 'I2C with Wire: LCDs, OLEDs, sensors and clocks', 'pulseIn(), for example with an HC-SR04', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'Relays, motors, buzzers and transistors', 'The serial monitor'],
-    not: ['SPI devices, such as TFT screens, SD cards and RFID readers', 'DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)', 'Servo and stepper motors: the signals are right, but there is no motor part yet', 'Other boards, such as the Nano and Mega'],
+    works: ['Digital pins, analogRead() and PWM', 'Timers, and code that uses the chip registers directly', 'I2C with Wire: LCDs, OLEDs, sensors and clocks', 'pulseIn(), for example with an HC-SR04', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'Servos, relays, DC motors, buzzers and transistors', 'The serial monitor'],
+    not: ['SPI devices, such as TFT screens, SD cards and RFID readers', 'DHT22 and DS18B20 sensors on the Uno (they work on the ESP32)', 'Stepper motors: the part is there, but it still misses steps', 'Other boards, such as the Nano and Mega'],
     libs: 'LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, Bounce2, NewPing, Adafruit BME280, RTClib and ArduinoJson',
     faq: [['Can I learn Arduino without buying a board?', 'Yes. The app has a short tutorial and ready-made Uno examples. Open one, run it, then change the code or the wiring and see what happens.'],
       ['Does it work offline?', 'Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
       ['Can I use my own sketch?', 'Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.'],
       ['Will it behave exactly like a real Uno?', 'No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.']],
     projects: 'Arduino Uno projects to start with', other: ['esp32-simulator', 'Using an ESP32 instead?', 'See the ESP32 simulator'],
+  },
+  {
+    slug: 'breadboard-simulator', name: 'Breadboard simulator', title: '3D breadboard simulator for Windows',
+    about: 'Build circuits on a 3D breadboard and see the real voltages and currents. A free breadboard simulator for Windows, with or without an Arduino or ESP32.',
+    lead: 'Plug parts into real holes, pull wires between them and watch the circuit work. Add an Arduino Uno or ESP32 when you want to run code.',
+    img: '/img/cine/uno-lcd-menu-d.webp', pic: 'A red LED, a resistor and a knob plugged into a breadboard in the simulator',
+    how: [['The holes are connected', 'Each row of five holes is joined inside, and the long rails carry power, like on a real board. A wire one hole off breaks the circuit here too.'],
+      ['Every voltage is calculated', 'The simulator solves the voltage and current through every part. Put the multimeter or the oscilloscope on any pin to see it.'],
+      ['Mistakes show up', 'Leave out the resistor or connect too much voltage and the app warns you, before it costs you a real part.']],
+    views: [['uno-security-alarm-3d', '3D bench', 'Turn the board around and pull wires between real pins.'], ['uno-security-alarm-2d', '2D editor', 'Look straight down, so every hole and wire is easy to follow.'], ['uno-security-alarm-sch', 'Schematic', 'The circuit diagram, drawn from the wiring you built.']],
+    works: ['Resistors, capacitors, diodes and LEDs', 'Transistors, MOSFETs and relays', 'Buttons, switches and potentiometers', '555 timers and shift registers', 'Batteries and breadboard power supplies', 'Sensors, displays, buzzers and motors', 'Your own code on an Arduino Uno or ESP32'],
+    not: ['Other breadboard sizes: there is one, with 400 holes', 'Stepper motors: the part is there, but it still misses steps', 'Fast analog signals, such as audio', 'Mac, Linux or running in a browser'],
+    note: 'The free beta has 95 parts, and you can import your own. The app also makes a list of what to buy for the real build.',
+    faq: [['Do I need an Arduino in the circuit?', 'No. A battery, a resistor and an LED are enough. Circuits without a board start working as soon as they are wired, and a 555 timer can blink an LED by itself.'],
+      ['Can I use it to learn how a breadboard works?', 'Yes. The app has a short tutorial that builds a first circuit with you, and you can move a wire and see at once what changes.'],
+      ['Does it work offline?', 'Yes. The circuit is calculated on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
+      ['Will my circuit behave exactly like this in real life?', 'No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware.']],
+    projects: 'Breadboard projects to start with', pick: ['security-alarm', 'esp32-distance-sensor', 'lcd-menu'], other: ['arduino-simulator', 'Want to add code?', 'See the Arduino Uno simulator'],
   },
 ];
 
@@ -155,7 +173,7 @@ ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
   <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
@@ -218,7 +236,7 @@ fs.writeFileSync(path.join(out, 'index.html'), page({
 <div class="pj-cards">${PROJECTS.map(card).join('\n')}</div>`,
 }));
 for (const s of SIMULATORS) {
-  const url = '/' + s.slug, mine = PROJECTS.filter((p) => (p.board ?? 'uno') === s.board).slice(0, 3), list = (a) => a.map((t) => `<li>${esc(t)}</li>`).join('');
+  const url = '/' + s.slug, mine = s.pick ? s.pick.map((k) => PROJECTS.find((p) => p.slug === k)) : PROJECTS.filter((p) => (p.board ?? 'uno') === s.board).slice(0, 3), list = (a) => a.map((t) => `<li>${esc(t)}</li>`).join('');
   fs.writeFileSync(path.join(__dirname, s.slug + '.html'), page({
     url, title: s.title, about: s.about, image: s.img,
     ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: s.title, description: s.about, url: SITE + url, image: SITE + s.img, isPartOf: { '@id': SITE + '/#site' }, publisher: ORG },
@@ -230,10 +248,13 @@ for (const s of SIMULATORS) {
 
 <section><h2>How it works</h2>
 <div class="pj-how">${s.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
-
+${s.views ? `
+<section><h2>The same circuit, seen three ways</h2>
+<div class="pj-cards three">${s.views.map(([f, h, t]) => `<div class="pj-card pj-view"><div class="ph"><img src="/img/app/${f}.webp" alt="${esc(h)} view of a night alarm circuit" width="2400" height="1350" loading="lazy"></div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div></section>
+` : ''}
 <section id="works"><h2>What you can simulate</h2>
 <div class="pj-can"><div><h3>Works now</h3><ul>${list(s.works)}</ul></div><div><h3>Not yet</h3><ul>${list(s.not)}</ul></div></div>
-<p class="pj-libs">Libraries that work include ${esc(s.libs)}. The app tells you about the ones that don't.</p></section>
+<p class="pj-libs">${s.note ? esc(s.note) : `Libraries that work include ${esc(s.libs)}. The app tells you about the ones that don't.`}</p></section>
 
 <section><h2>${esc(s.projects)}</h2>
 <div class="pj-cards ${mine.length > 2 ? 'three' : ''}">${mine.map(card).join('\n')}</div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>
