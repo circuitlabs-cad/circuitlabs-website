@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino temperature sensor that controls a fan - CircuitLabs</title>
+<meta name="description" content="Read a temperature sensor with an Arduino Uno and set the speed of a fan with a MOSFET and PWM. Wiring, full code and a free simulator.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/temperature-fan">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/temperature-fan">
+<meta property="og:title" content="Arduino temperature sensor that controls a fan"><meta property="og:description" content="Read a temperature sensor with an Arduino Uno and set the speed of a fan with a MOSFET and PWM. Wiring, full code and a free simulator."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-temperature-sensor-controlled-fan.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino temperature sensor that controls a fan","description":"Read a temperature sensor with an Arduino Uno and set the speed of a fan with a MOSFET and PWM. Wiring, full code and a free simulator.","image":["https://circuitlabs.ca/img/projects/arduino-temperature-sensor-controlled-fan.webp","https://circuitlabs.ca/img/projects/arduino-temperature-sensor-controlled-fan-wiring.webp"],"url":"https://circuitlabs.ca/projects/temperature-fan","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"Temperature-controlled fan","item":"https://circuitlabs.ca/projects/temperature-fan"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a DHT11 or LM35 instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. Replace what is inside readCelsius() with the code for your sensor. The rest stays the same."}},{"@type":"Question","name":"Can I connect the motor straight to a pin?","acceptedAnswer":{"@type":"Answer","text":"No. An Arduino pin can give a few hundredths of an amp and a motor needs far more. That is what the MOSFET is for."}},{"@type":"Question","name":"Does it work with a 12 V computer fan?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a 12 V supply in place of the AA pack. Connect the minus of that supply to GND and never connect its plus to a pin of the Arduino."}}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=d14eed64a4"><link rel="stylesheet" href="/projects.css?v=8b5ffb93b5">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino temperature sensor that controls a fan</h1><p class="lead">The warmer it gets, the faster the fan spins. A switch turns it off.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/arduino-temperature-sensor-controlled-fan.webp" alt="A MOSFET on a breadboard driving a small DC motor, with an Arduino Uno behind it" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>Read the temperature</h3><p>The thermistor changes its resistance with heat. Together with a 10 kΩ resistor it gives A1 a voltage, and the sketch turns that into degrees.</p></div><div><h3>Set the speed</h3><p>The fan starts just above 25 °C and reaches full speed at 40 °C. PWM on pin 9 sets every speed in between.</p></div><div><h3>Protect the Uno</h3><p>The motor runs on its own batteries and a MOSFET switches it. The diode catches the voltage spike when the motor turns off.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/breadboard-400-holes.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/thermistor-10-kohm-3950.webp" alt="" width="420" height="420" loading="lazy"><span>Thermistor, 10 kΩ NTC</span></li><li><img src="/img/parts/slide-switch-spdt.webp" alt="" width="420" height="420" loading="lazy"><span>Slide switch</span></li><li><img src="/img/parts/n-channel-mosfet-irlz44n.webp" alt="" width="420" height="420" loading="lazy"><span>MOSFET, IRLZ44N</span></li><li><img src="/img/parts/rectifier-diode-1n4007.webp" alt="" width="420" height="420" loading="lazy"><span>Diode, 1N4007</span></li><li><img src="/img/parts/dc-motor-130.webp" alt="" width="420" height="420" loading="lazy"><span>DC motor (the fan)</span></li><li><img src="/img/parts/aa-battery-pack-4xaa.webp" alt="" width="420" height="420" loading="lazy"><span>4x AA battery pack</span></li><li><img src="/img/parts/resistor.webp" alt="" width="420" height="420" loading="lazy"><span>Resistor, 100 Ω</span></li><li><img src="/img/parts/resistor.webp" alt="" width="420" height="420" loading="lazy"><span>Resistor, 10 kΩ</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/arduino-temperature-sensor-controlled-fan-wiring.webp" alt="Wiring: Arduino temperature sensor that controls a fan" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">Thermistor</th><td>One side</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">Thermistor</span></th><td>Other side</td><td>A1</td></tr>
+<tr class="first"><th scope="row">10 kΩ resistor</th><td>One end</td><td>A1</td></tr>
+<tr><th scope="row"><span class="again">10 kΩ resistor</span></th><td>Other end</td><td>GND</td></tr>
+<tr class="first"><th scope="row">Slide switch</th><td>Middle pin</td><td>D4</td></tr>
+<tr><th scope="row"><span class="again">Slide switch</span></th><td>Outer pin</td><td>GND</td></tr>
+<tr class="first"><th scope="row">MOSFET</th><td>Gate</td><td>D9, through 100 Ω</td></tr>
+<tr><th scope="row"><span class="again">MOSFET</span></th><td>Drain</td><td>Motor -</td></tr>
+<tr><th scope="row"><span class="again">MOSFET</span></th><td>Source</td><td>GND</td></tr>
+<tr class="first"><th scope="row">Diode</th><td>Stripe</td><td>AA pack +</td></tr>
+<tr><th scope="row"><span class="again">Diode</span></th><td>Other end</td><td>Motor -</td></tr>
+<tr class="first"><th scope="row">Motor</th><td>+</td><td>AA pack +</td></tr>
+<tr class="first"><th scope="row">AA pack</th><td>-</td><td>GND</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// Temperature-Controlled Fan</span>
+<span class="c">// The warmer it gets, the faster the fan spins.</span>
+<span class="c">//</span>
+<span class="c">// Board:   Arduino Uno</span>
+<span class="c">// Wiring:  Thermistor  5V -&gt; 10k NTC -&gt; A1, A1 -&gt; 10k -&gt; GND</span>
+<span class="c">//          Switch      D4 -&gt; switch -&gt; GND</span>
+<span class="c">//          Fan         AA pack + -&gt; motor -&gt; IRLZ44N drain, source -&gt; GND</span>
+<span class="c">//                      D9 -&gt; 100 ohm -&gt; gate</span>
+<span class="c">//          Diode       1N4007 across the motor, stripe to AA pack +</span>
+<span class="c">// Try it:  change the thermistor's temperature or flip the switch.</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> THERMISTOR_PIN = A1;
+<span class="k">const</span> <span class="k">int</span> SWITCH_PIN = <span class="n">4</span>;
+<span class="k">const</span> <span class="k">int</span> FAN_PIN = <span class="n">9</span>;
+
+<span class="k">const</span> <span class="k">float</span> FAN_START_C = <span class="n">25.0</span>;
+<span class="k">const</span> <span class="k">float</span> FAN_FULL_C = <span class="n">40.0</span>;
+<span class="k">const</span> <span class="k">int</span> MIN_SPEED = <span class="n">60</span>;  <span class="c">// slowest speed that still starts the motor</span>
+<span class="k">const</span> <span class="k">int</span> MAX_SPEED = <span class="n">255</span>;
+
+<span class="c">// Thermistor: 10k at 25 C, beta 3950</span>
+<span class="k">float</span> <span class="f">readCelsius</span>() {
+  <span class="k">float</span> reading = <span class="f">constrain</span>(<span class="f">analogRead</span>(THERMISTOR_PIN), <span class="n">1</span>, <span class="n">1022</span>);
+  <span class="k">float</span> ohms = <span class="n">10000.0</span> * (<span class="n">1023.0</span> - reading) / reading;
+  <span class="k">float</span> kelvin = <span class="n">1.0</span> / (<span class="n">1.0</span> / <span class="n">298.15</span> + <span class="f">log</span>(ohms / <span class="n">10000.0</span>) / <span class="n">3950.0</span>);
+  <span class="k">return</span> kelvin - <span class="n">273.15</span>;
+}
+
+<span class="k">int</span> <span class="f">fanSpeed</span>(<span class="k">float</span> celsius) {
+  <span class="k">if</span> (celsius &lt;= FAN_START_C) <span class="k">return</span> <span class="n">0</span>;
+  <span class="k">float</span> share = (celsius - FAN_START_C) / (FAN_FULL_C - FAN_START_C);
+  <span class="k">return</span> <span class="f">constrain</span>((<span class="k">int</span>)(share * MAX_SPEED), MIN_SPEED, MAX_SPEED);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  <span class="f">pinMode</span>(SWITCH_PIN, <span class="k">INPUT_PULLUP</span>);
+  <span class="f">pinMode</span>(FAN_PIN, <span class="k">OUTPUT</span>);
+  Serial.<span class="f">println</span>(<span class="s">&quot;Temperature fan ready&quot;</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">float</span> celsius = <span class="f">readCelsius</span>();
+  <span class="k">bool</span> enabled = <span class="f">digitalRead</span>(SWITCH_PIN) == <span class="k">LOW</span>;
+  <span class="k">int</span> speed = enabled ? <span class="f">fanSpeed</span>(celsius) : <span class="n">0</span>;
+  <span class="f">analogWrite</span>(FAN_PIN, speed);
+
+  Serial.<span class="f">print</span>(<span class="s">&quot;Temperature: &quot;</span>);
+  Serial.<span class="f">print</span>(celsius, <span class="n">1</span>);
+  Serial.<span class="f">print</span>(<span class="s">&quot; C  Switch: &quot;</span>);
+  Serial.<span class="f">print</span>(enabled ? <span class="s">&quot;on&quot;</span> : <span class="s">&quot;off&quot;</span>);
+  Serial.<span class="f">print</span>(<span class="s">&quot;  Fan: &quot;</span>);
+  Serial.<span class="f">print</span>(speed * 100L / MAX_SPEED);
+  Serial.<span class="f">println</span>(<span class="s">&quot;%&quot;</span>);
+  <span class="f">delay</span>(<span class="n">500</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>Temperature: 31.8 C  Switch: on  Fan: 44%</code></pre></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Can I use a DHT11 or LM35 instead?</summary><p>Yes. Replace what is inside readCelsius() with the code for your sensor. The rest stays the same.</p></details><details><summary>Can I connect the motor straight to a pin?</summary><p>No. An Arduino pin can give a few hundredths of an amp and a motor needs far more. That is what the MOSFET is for.</p></details><details><summary>Does it work with a 12 V computer fan?</summary><p>Yes, with a 12 V supply in place of the AA pack. Connect the minus of that supply to GND and never connect its plus to a pin of the Arduino.</p></details></div></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>Temperature-controlled fan</b>, and press Build &amp; Run. Then select the thermistor and change its temperature.</p><p class="pj-more">More about the <a href="/arduino-simulator">Arduino Uno simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/arduino-uno-lcd-menu-potentiometer.webp" alt="A 16x2 I2C LCD showing the menu entry Fade, 4 of 5, wired to an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/arduino-8x8-rgb-led-matrix-fastled.webp" alt="An 8x8 RGB LED matrix showing coloured rings, driven by an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/arduino-pir-motion-sensor-alarm.webp" alt="An alarm on a breadboard with a PIR motion sensor, a light sensor, a buzzer and an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

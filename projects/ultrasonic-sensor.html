@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino ultrasonic sensor: HC-SR04 wiring and code - CircuitLabs</title>
+<meta name="description" content="Measure distance with an Arduino Uno and an HC-SR04 ultrasonic sensor. Four wires, short code without a library, and a free simulator to try it in.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/ultrasonic-sensor">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/ultrasonic-sensor">
+<meta property="og:title" content="Arduino ultrasonic sensor: HC-SR04 wiring and code"><meta property="og:description" content="Measure distance with an Arduino Uno and an HC-SR04 ultrasonic sensor. Four wires, short code without a library, and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino ultrasonic sensor: HC-SR04 wiring and code","description":"Measure distance with an Arduino Uno and an HC-SR04 ultrasonic sensor. Four wires, short code without a library, and a free simulator to try it in.","image":["https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp","https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04-wiring.webp"],"url":"https://circuitlabs.ca/projects/ultrasonic-sensor","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"Ultrasonic distance sensor","item":"https://circuitlabs.ca/projects/ultrasonic-sensor"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How far can an HC-SR04 measure?","acceptedAnswer":{"@type":"Answer","text":"From about 2 cm to 4 m, with something hard and flat in front of it."}},{"@type":"Question","name":"Why does it print \"out of range\"?","acceptedAnswer":{"@type":"Answer","text":"No echo came back in time. The object may be too far away, soft like a curtain, or turned at an angle. Also check that TRIG and ECHO are not swapped."}},{"@type":"Question","name":"Can I use it with an ESP32?","acceptedAnswer":{"@type":"Answer","text":"Yes, but its echo pin gives 5 V and an ESP32 pin is made for 3.3 V. The ESP32 version adds two resistors for that."}}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=d14eed64a4"><link rel="stylesheet" href="/projects.css?v=8b5ffb93b5">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino ultrasonic sensor: HC-SR04 wiring and code</h1><p class="lead">Measure distance in centimetres with four wires and no library.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp" alt="An HC-SR04 ultrasonic sensor on a breadboard, wired to an Arduino Uno" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>Send a ping</h3><p>A 10 microsecond pulse on TRIG makes the sensor send out a short burst of sound.</p></div><div><h3>Time the echo</h3><p>ECHO stays high until the sound comes back. pulseIn() measures that time in microseconds.</p></div><div><h3>Turn time into distance</h3><p>Sound needs about 58 microseconds for every centimetre, there and back. Divide by 58 and you have the distance.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/breadboard-400-holes.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/ultrasonic-distance-sensor-hc-sr04.webp" alt="" width="420" height="420" loading="lazy"><span>Ultrasonic sensor, HC-SR04</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/arduino-ultrasonic-sensor-hc-sr04-wiring.webp" alt="Wiring: Arduino ultrasonic sensor: HC-SR04 wiring and code" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">HC-SR04</th><td>VCC</td><td>5V</td></tr>
+<tr><th scope="row"><span class="again">HC-SR04</span></th><td>TRIG</td><td>D9</td></tr>
+<tr><th scope="row"><span class="again">HC-SR04</span></th><td>ECHO</td><td>D10</td></tr>
+<tr><th scope="row"><span class="again">HC-SR04</span></th><td>GND</td><td>GND</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c">// Ultrasonic Distance Sensor</span>
+<span class="c">// Measures distance by timing the echo of a sound pulse.</span>
+<span class="c">//</span>
+<span class="c">// Board:   Arduino Uno</span>
+<span class="c">// Wiring:  HC-SR04 VCC -&gt; 5V, GND -&gt; GND, TRIG -&gt; D9, ECHO -&gt; D10</span>
+<span class="c">// Try it:  select the sensor and change &quot;Found distance&quot;.</span>
+<span class="c">//</span>
+<span class="c">// CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> TRIG_PIN = <span class="n">9</span>;
+<span class="k">const</span> <span class="k">int</span> ECHO_PIN = <span class="n">10</span>;
+<span class="k">const</span> <span class="k">unsigned</span> <span class="k">long</span> TIMEOUT_US = <span class="n">30000</span>;  <span class="c">// about 5 m</span>
+<span class="k">const</span> <span class="k">float</span> US_PER_CM = <span class="n">58.0</span>;            <span class="c">// there and back at the speed of sound</span>
+
+<span class="k">unsigned</span> <span class="k">long</span> <span class="f">readEcho</span>() {
+  <span class="f">digitalWrite</span>(TRIG_PIN, <span class="k">HIGH</span>);
+  <span class="f">delayMicroseconds</span>(<span class="n">10</span>);
+  <span class="f">digitalWrite</span>(TRIG_PIN, <span class="k">LOW</span>);
+  <span class="k">return</span> <span class="f">pulseIn</span>(ECHO_PIN, <span class="k">HIGH</span>, TIMEOUT_US);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  <span class="f">pinMode</span>(TRIG_PIN, <span class="k">OUTPUT</span>);
+  <span class="f">pinMode</span>(ECHO_PIN, <span class="k">INPUT</span>);
+  <span class="f">digitalWrite</span>(TRIG_PIN, <span class="k">LOW</span>);
+  Serial.<span class="f">println</span>(<span class="s">&quot;Distance sensor ready&quot;</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">unsigned</span> <span class="k">long</span> echo = <span class="f">readEcho</span>();
+  <span class="k">if</span> (echo == <span class="n">0</span>) {
+    Serial.<span class="f">println</span>(<span class="s">&quot;distance: out of range&quot;</span>);
+  } <span class="k">else</span> {
+    Serial.<span class="f">print</span>(<span class="s">&quot;distance: &quot;</span>);
+    Serial.<span class="f">print</span>(echo / US_PER_CM, <span class="n">1</span>);
+    Serial.<span class="f">println</span>(<span class="s">&quot; cm&quot;</span>);
+  }
+  <span class="f">delay</span>(<span class="n">250</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>Distance sensor ready
+distance: 25.0 cm</code></pre></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>How far can an HC-SR04 measure?</summary><p>From about 2 cm to 4 m, with something hard and flat in front of it.</p></details><details><summary>Why does it print &quot;out of range&quot;?</summary><p>No echo came back in time. The object may be too far away, soft like a curtain, or turned at an angle. Also check that TRIG and ECHO are not swapped.</p></details><details><summary>Can I use it with an ESP32?</summary><p>Yes, but its echo pin gives 5 V and an ESP32 pin is made for 3.3 V. <a href="/projects/esp32-distance-sensor">The ESP32 version</a> adds two resistors for that.</p></details></div></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>Ultrasonic distance sensor</b>, and press Build &amp; Run. Then select the sensor and change its distance.</p><p class="pj-more">More about the <a href="/arduino-simulator">Arduino Uno simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/temperature-fan"><div class="ph"><img src="/img/projects/arduino-temperature-sensor-controlled-fan.webp" alt="A MOSFET on a breadboard driving a small DC motor, with an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Temperature-controlled fan</b><span>The warmer it gets, the faster the fan spins. A switch turns it off.</span></a>
+<a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/arduino-uno-lcd-menu-potentiometer.webp" alt="A 16x2 I2C LCD showing the menu entry Fade, 4 of 5, wired to an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/arduino-8x8-rgb-led-matrix-fastled.webp" alt="An 8x8 RGB LED matrix showing coloured rings, driven by an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

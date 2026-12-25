@@ -13,109 +13,143 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
 
-  // recorded camera moves: one video per move, and the scroll position is its playhead (so it runs backwards too). The
-  // pictures are unpacked in small groups around the playhead and blended, so it glides between two of them as well.
+  // recorded camera moves: the scroll position is the playhead (so they run backwards too). Every move comes twice. A light copy, all of
+  // it unpacked into graphics memory while the page is quiet, always has the right picture, however fast you scroll. The sharp one is
+  // unpacked in small groups around the playhead and fades in over it whenever it can keep up.
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
-  const saver = navigator.connection?.saveData === true;
-  const FS = `precision highp float; uniform sampler2D ay, au, av, by, bu, bv; uniform float mixed, cut, half_, planes; varying vec2 v;
-    vec3 pic(sampler2D y, sampler2D u, sampler2D w, vec2 p) { vec3 c = texture2D(y, p).rgb; if (planes < .5) return c; float d = texture2D(u, p).r - .50196, e = texture2D(w, p).r - .50196; return clamp(c.r + vec3(1.5748 * e, -.1873 * d - .4681 * e, 1.8556 * d), 0., 1.); }
+  const saver = navigator.connection?.saveData === true, able = !saver && !!window.VideoDecoder && !!window.WebGL2RenderingContext;
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms)), quiet = () => new Promise((r) => (window.requestIdleCallback ?? setTimeout)(r, { timeout: 400 }));
+  const FS = `#version 300 es
+    precision highp float; precision highp sampler2DArray; uniform sampler2D ay, au, av, by, bu, bv; uniform sampler2DArray qy, qu, qv; uniform float mixed, cut, half_, planes, qa, qb, qmix, qhalf, qplanes, sharp; in vec2 v; out vec4 o;
+    vec3 rgb(float y, float u, float w) { float d = u - .50196, e = w - .50196; return clamp(y + vec3(1.5748 * e, -.1873 * d - .4681 * e, 1.8556 * d), 0., 1.); }
+    vec3 pic(sampler2D y, sampler2D u, sampler2D w, vec2 p) { vec3 c = texture(y, p).rgb; return planes < .5 ? c : rgb(c.r, texture(u, p).r, texture(w, p).r); }
+    vec3 light(vec2 p, float n) { vec3 c = texture(qy, vec3(p, n)).rgb; return qplanes < .5 ? c : rgb(c.r, texture(qu, vec3(p, n)).r, texture(qv, vec3(p, n)).r); }
     float noise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+    vec2 top(float h) { return cut > .5 ? vec2(v.x, clamp(v.y * .5, 0., .5 - h)) : v; }
+    vec2 low(float h) { return vec2(v.x, max(v.y * .5, h) + .5); }
     void main() {
-      vec2 p = cut > .5 ? vec2(v.x, clamp(v.y * .5, 0., .5 - half_)) : v; vec3 c = mix(pic(ay, au, av, p), pic(by, bu, bv, p), mixed);
-      c += (noise(gl_FragCoord.xy) - .5) / 200.; float o = 1.; // a grain too fine to see, against bands in dark areas
-      if (cut > .5) { p.y = max(p.y, half_) + .5; o = clamp((mix(texture2D(ay, p).r, texture2D(by, p).r, mixed) - .03) / .94, 0., 1.); c = min(max(c, 0.), vec3(o)); }
-      gl_FragColor = vec4(c, o); }`;
-  const program = (gl) => {
+      vec3 c = vec3(0.); float a = 0.;
+      if (sharp > .001) { vec2 p = top(half_); c = mix(pic(ay, au, av, p), pic(by, bu, bv, p), mixed) * sharp; if (cut > .5) { p = low(half_); a = mix(texture(ay, p).r, texture(by, p).r, mixed) * sharp; } }
+      if (sharp < .999) { vec2 p = top(qhalf); c += mix(light(p, qa), light(p, qb), qmix) * (1. - sharp); if (cut > .5) { p = low(qhalf); a += mix(texture(qy, vec3(p, qa)).r, texture(qy, vec3(p, qb)).r, qmix) * (1. - sharp); } }
+      c += (noise(gl_FragCoord.xy) - .5) / 200.; float k = 1.; // a grain too fine to see, against bands in dark areas
+      if (cut > .5) { k = clamp((a - .03) / .94, 0., 1.); c = min(max(c, 0.), vec3(k)); }
+      o = vec4(c, k); }`;
+  const program = async (gl) => { // put together next to the page's own work where the browser can
     const P = gl.createProgram(), sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(P, x); };
-    sh(gl.VERTEX_SHADER, 'attribute vec2 q; varying vec2 v; void main() { v = vec2(q.x * .5 + .5, .5 - q.y * .5); gl_Position = vec4(q, 0., 1.); }'); sh(gl.FRAGMENT_SHADER, FS); gl.linkProgram(P); return P;
+    sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 q; out vec2 v; void main() { v = vec2(q.x * .5 + .5, .5 - q.y * .5); gl_Position = vec4(q, 0., 1.); }'); sh(gl.FRAGMENT_SHADER, FS); gl.linkProgram(P);
+    const x = gl.getExtension('KHR_parallel_shader_compile'); if (x) for (let i = 0; i < 200 && !gl.getProgramParameter(P, x.COMPLETION_STATUS_KHR); i++) await pause(16);
+    return gl.getProgramParameter(P, gl.LINK_STATUS) ? P : null;
   };
-  const awake = new Set(); let turning = false, last = 0, rush = 0, quota = 0, first = 0; // quota: pictures that may still go to the graphics chip in this screen update, for all videos together
+  const opened = async (rd) => { // the start of a file: what is in it, and the first bytes of the pictures
+    let buf = new Uint8Array(0), size = 0;
+    while (!size || buf.length < 8 + size) { const { done, value: v } = await rd.read(); if (done) throw 0; const b = new Uint8Array(buf.length + v.length); b.set(buf); b.set(v, buf.length); buf = b; if (!size && buf.length >= 8) { if (String.fromCharCode(...buf.subarray(0, 4)) !== 'CLV1') throw 0; size = new DataView(buf.buffer).getUint32(4, true); } }
+    const h = JSON.parse(new TextDecoder().decode(buf.subarray(8, 8 + size))), offs = [0]; for (const n of h.sizes) offs.push(offs.at(-1) + n);
+    let cfg = { codec: h.codec, codedWidth: h.w, codedHeight: h.h, description: Uint8Array.from(atob(h.desc), (c) => c.charCodeAt(0)) };
+    const can = (c) => VideoDecoder.isConfigSupported(c).then((x) => x.supported, () => false), soft = { ...cfg, hardwareAcceleration: 'prefer-software' };
+    if (await can(soft)) cfg = soft; else if (!(await can(cfg))) throw 0; // small groups unpack faster on the processor, and the graphics chip stays free for the page
+    return { h, offs, cfg, first: buf.subarray(8 + size), bits: new Uint8Array(offs.at(-1)) };
+  };
+  const planar = (f) => { const c = f.colorSpace; return f.format === 'I420' && c.fullRange === true && c.matrix === 'bt709'; }; // the colours these videos were made with: then nothing has to be converted on the way
+  const layout = (w, h) => { const cw = (w + 1) >> 1, ch = (h + 1) >> 1; return { size: w * h + 2 * cw * ch, planes: [[w, h, 0], [cw, ch, w * h], [cw, ch, w * h + cw * ch]] }; };
+  const awake = new Set(); let turning = false, last = 0, rush = 0, quota = 0, first = 0; // quota: sharp pictures that may still go to the graphics chip in this screen update, for all videos together
   const spin = (t) => { const dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t; let on = false; quota = dt > .025 ? 3 : dt > .012 ? 2 : 1; const all = [...awake]; first++; for (let i = 0; i < all.length; i++) if (all[(i + first) % all.length].step(dt)) on = true; if (on) requestAnimationFrame(spin); else { turning = false; last = 0; } };
   const wake = () => { if (!turning) { turning = true; requestAnimationFrame(spin); } };
   const motion = (host) => {
-    const cv = document.createElement('canvas'), tex = new Map(), spare = [], inbox = [], bufs = [], doing = new Set();
-    let asked = false, dead = false, head = null, bits = null, offs = [], got = 0, gl = null, U = {}, dec = null, cfg = null, place = 0, pos = -1, vel = 0, drawn = '';
+    const cv = document.createElement('canvas'), tex = new Map(), spare = [], inbox = [], bufs = [], doing = new Set(), kind = narrow.matches || (navigator.deviceMemory ?? 8) <= 4 ? '-s' : '';
+    let ready = null, asked = false, dead = false, full = null, Q = null, S = null, got = 0, gl = null, U = {}, dec = null, flat, cost = .004, place = 0, pos = -1, vel = 0, sharp = 0, drawn = '', at = -1, nap = 0;
     cv.setAttribute('aria-hidden', 'true'); ($('.turn', host) ?? host).append(cv);
     const quit = () => { dead = true; host.classList.remove('moving'); awake.delete(api); }; // the still stays
-    const canvas = () => {
-      cv.width = head.w; cv.height = head.cut ? head.h / 2 : head.h;
-      const o = { alpha: head.cut, antialias: false, depth: false, stencil: false }; gl = cv.getContext('webgl2', o) ?? cv.getContext('webgl', o); if (!gl) return false;
-      cv.addEventListener('webglcontextlost', quit);
-      const P = program(gl);
-      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return false;
+    const canvas = async (cut) => {
+      cv.width = full.w; cv.height = cut ? full.h / 2 : full.h; gl = cv.getContext('webgl2', { alpha: cut, antialias: false, depth: false, stencil: false }); if (!gl) return false;
+      cv.addEventListener('webglcontextlost', quit); const P = await program(gl); if (!P) return false;
       gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const q = gl.getAttribLocation(P, 'q'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['mixed', 'cut', 'half_', 'planes']) U[n] = gl.getUniformLocation(P, n);
-      ['ay', 'au', 'av', 'by', 'bu', 'bv'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(P, n), i)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.uniform1f(U.cut, head.cut ? 1 : 0); gl.uniform1f(U.half_, .5 / head.h); gl.viewport(0, 0, cv.width, cv.height); return true;
+      for (const n of ['mixed', 'cut', 'half_', 'planes', 'qa', 'qb', 'qmix', 'qhalf', 'qplanes', 'sharp']) U[n] = gl.getUniformLocation(P, n);
+      ['ay', 'au', 'av', 'by', 'bu', 'bv', 'qy', 'qu', 'qv'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(P, n), i)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.uniform1f(U.cut, cut ? 1 : 0); gl.uniform1f(U.half_, .5 / full.h); gl.viewport(0, 0, cv.width, cv.height); return true;
     };
+    const soften = (kind_) => { for (const [k, z] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(kind_, k, z); };
+
+    // ---- the light copy
+    const light = async () => {
+      const res = await fetch('img/motion/' + host.dataset.seq + kind + '-q.clv'); if (!res.ok) throw 0; const rd = res.body.getReader(), { h, offs, cfg, first: v0, bits } = await opened(rd);
+      let end = 0; for (let v = v0; ;) { bits.set(v, end); end += v.length; const r = await rd.read(); if (r.done) break; v = r.value; } if (end < bits.length) throw 0;
+      full = h.full; if (!(await canvas(h.cut))) throw 0; await quiet();
+      const { size, planes } = layout(h.w, h.h), T = gl.TEXTURE_2D_ARRAY, free = []; let qflat, made = 0, fail = null, xs = [];
+      const room = (f) => { qflat = planar(f); gl.uniform1f(U.qplanes, qflat ? 1 : 0); gl.uniform1f(U.qhalf, .5 / h.h); xs = (qflat ? planes : [planes[0]]).map(([w, hh], i) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE6 + i); gl.bindTexture(T, x); soften(T); gl.texStorage3D(T, 1, qflat ? gl.R8 : gl.RGB565, w, hh, h.n); return x; }); };
+      const put_ = async (f) => {
+        try {
+          const n = f.timestamp; if (!xs.length) room(f);
+          if (qflat) { const buf = free.pop() ?? new Uint8Array(size); await f.copyTo(buf, { layout: planes.map(([w, , at]) => ({ offset: at, stride: w })) }); planes.forEach(([w, hh, at], i) => { gl.activeTexture(gl.TEXTURE6 + i); gl.texSubImage3D(T, 0, 0, 0, n, w, hh, 1, gl.RED, gl.UNSIGNED_BYTE, buf, at); }); free.push(buf); }
+          else { gl.activeTexture(gl.TEXTURE6); gl.texSubImage3D(T, 0, 0, 0, n, h.w, h.h, 1, gl.RGB, gl.UNSIGNED_SHORT_5_6_5, f); }
+          made++;
+        } catch (e) { fail = e; } finally { f.close(); }
+      };
+      const jobs = [], d = new VideoDecoder({ output: (f) => jobs.push(put_(f)), error: (e) => { fail = e; } }); d.configure(cfg);
+      for (let n = 0; n < h.n && !fail; n++) { d.decode(new EncodedVideoChunk({ type: n ? 'delta' : 'key', timestamp: n, data: bits.subarray(offs[n], offs[n + 1]) })); while (d.decodeQueueSize > 6 && !fail) await pause(4); }
+      if (!fail) await d.flush(); await Promise.all(jobs); if (d.state !== 'closed') d.close(); if (fail || made < h.n) throw 0;
+      gl.uniform1f(U.sharp, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); Q = h; drawn = ''; if (awake.has(api)) wake(); // drawn once now, so the first time you see it costs nothing
+    };
+
+    // ---- the sharp one
     const keep = (f) => { if (dead || !awake.has(api)) f.close(); else { inbox.push({ n: f.timestamp, f }); wake(); } };
-    let flat; // true when the pictures come as planes in the colours these videos were made with: then nothing has to be converted on the way
-    const ready = (it) => { // copied out of the decoder first, away from the page's own work
-      if (it.begun) return; it.begun = true; const { w, h } = head, cw = (w + 1) >> 1, ch = (h + 1) >> 1, c = it.f.colorSpace;
-      if (flat === undefined) { flat = !!gl.texStorage2D && it.f.format === 'I420' && c.fullRange === true && c.matrix === 'bt709'; gl.uniform1f(U.planes, flat ? 1 : 0); }
-      if (!flat) { it.ok = true; return; }
-      const buf = bufs.pop() ?? new Uint8Array(w * h + 2 * cw * ch);
-      it.f.copyTo(buf, { layout: [{ offset: 0, stride: w }, { offset: w * h, stride: cw }, { offset: w * h + cw * ch, stride: cw }] }).then(() => { it.f.close(); it.buf = buf; it.ok = true; wake(); }, () => { if (inbox.includes(it)) quit(); });
+    const take = (it) => { // copied out of the decoder first, away from the page's own work
+      if (it.begun) return; it.begun = true; if (flat === undefined) { flat = planar(it.f); gl.uniform1f(U.planes, flat ? 1 : 0); } if (!flat) { it.ok = true; return; }
+      const { size, planes } = layout(full.w, full.h), buf = bufs.pop() ?? new Uint8Array(size);
+      it.f.copyTo(buf, { layout: planes.map(([w, , at]) => ({ offset: at, stride: w })) }).then(() => { it.f.close(); it.buf = buf; it.ok = true; wake(); }, () => { if (inbox.includes(it)) quit(); });
     };
-    const blank = () => (flat ? [0, 1, 2] : [0]).map((i) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, z] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, z); if (flat) gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, i ? (head.w + 1) >> 1 : head.w, i ? (head.h + 1) >> 1 : head.h); return x; });
+    const blank = () => (flat ? layout(full.w, full.h).planes : [0]).map((p) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); soften(gl.TEXTURE_2D); if (flat) gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, p[0], p[1]); return x; });
     const store = ({ n, f, buf }) => { // a finished picture goes to the graphics card, a few per screen update
       if (dead || tex.has(n)) { f.close(); if (buf) bufs.push(buf); return; }
-      gl.activeTexture(gl.TEXTURE6); const x = spare.pop() ?? blank(); let at = 0;
-      try { x.forEach((z, i) => { gl.bindTexture(gl.TEXTURE_2D, z); if (!flat) return gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f); const w = i ? (head.w + 1) >> 1 : head.w, h = i ? (head.h + 1) >> 1 : head.h; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RED, gl.UNSIGNED_BYTE, buf, at); at += w * h; }); } catch { f.close(); return quit(); }
+      gl.activeTexture(gl.TEXTURE9); const x = spare.pop() ?? blank(), { planes } = layout(full.w, full.h);
+      try { x.forEach((z, i) => { gl.bindTexture(gl.TEXTURE_2D, z); if (!flat) return gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f); const [w, h, from] = planes[i]; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RED, gl.UNSIGNED_BYTE, buf, from); }); } catch { f.close(); return quit(); }
       f.close(); if (buf) bufs.push(buf); tex.set(n, x);
     };
-    const group = (n) => Math.floor(n / head.gop), last_ = (g) => Math.min(head.n, (g + 1) * head.gop);
-    const fill = () => { // the group under the playhead, then the next one on its way, then the one behind
+    const fill = () => { // the group the playhead is about to reach, then the next one on its way, then the one behind
       if (dead || !got || !awake.has(api)) return;
-      const g = group(pos), dir = vel < -.5 ? -1 : 1, want = [g, g + dir, g - dir];
-      for (const [n, x] of tex) if (!want.includes(group(n)) && !doing.has(group(n))) { tex.delete(n); spare.push(x); }
-      if (doing.size) return;
-      const hurry = Math.abs(vel) > 48, lack = (x) => { for (let n = x * head.gop; n < last_(x); n++) if (!(hurry && n % head.gop % 2) && !tex.has(n)) return true; return false; }; // in a hurry every second picture will do
-      const todo = want.find((x) => x >= 0 && x * head.gop < head.n && last_(x) <= got && !inbox.some((it) => group(it.n) === x) && lack(x)); if (todo === undefined) return;
-      if (!dec || dec.state === 'closed') { dec = new VideoDecoder({ output: keep, error: quit }); dec.configure(cfg); }
-      doing.add(todo);
-      for (let n = todo * head.gop; n < last_(todo); n++) if (!(hurry && n % head.gop % 2)) dec.decode(new EncodedVideoChunk({ type: n % head.gop ? 'delta' : 'key', timestamp: n, data: bits.subarray(offs[n], offs[n + 1]) }));
-      const mine = dec; mine.flush().catch(() => {}).then(() => { doing.delete(todo); wake(); });
+      const { h, offs, bits } = S, speed = Math.abs(vel), hurry = speed > 48, group = (n) => Math.floor(Math.min(h.n - 1, Math.max(0, n)) / h.gop), last_ = (g) => Math.min(h.n, (g + 1) * h.gop);
+      const here = group(pos), g = speed > 1 ? group(pos + vel * (cost * h.gop + .03)) : here, dir = vel < -.5 ? -1 : 1, want = [g, g + dir, g - dir];
+      for (const [n, x] of tex) if (!want.includes(group(n)) && group(n) !== here && !doing.has(group(n))) { tex.delete(n); spare.push(x); }
+      if (doing.size || (Q && speed * cost * (hurry ? .5 : 1) > .7) || speed > 700) return; // too fast to keep up with: the light copy does it alone, and no work is wasted
+      const lack = (x) => { for (let n = x * h.gop; n < last_(x); n++) if (!(hurry && n % h.gop % 2) && !tex.has(n)) return true; return false; }; // in a hurry every second picture will do
+      const todo = want.find((x) => x >= 0 && x * h.gop < h.n && last_(x) <= got && !inbox.some((it) => group(it.n) === x) && lack(x)); if (todo === undefined) return;
+      if (!dec || dec.state === 'closed') { dec = new VideoDecoder({ output: keep, error: quit }); dec.configure(S.cfg); }
+      doing.add(todo); const t0 = performance.now(); let sent = 0;
+      for (let n = todo * h.gop; n < last_(todo); n++) if (!(hurry && n % h.gop % 2)) { sent++; dec.decode(new EncodedVideoChunk({ type: n % h.gop ? 'delta' : 'key', timestamp: n, data: bits.subarray(offs[n], offs[n + 1]) })); }
+      dec.flush().catch(() => {}).then(() => { doing.delete(todo); cost += ((performance.now() - t0) / 1000 / sent - cost) * .3; wake(); });
     };
-    const near = (n) => { let best = -1; for (const k of tex.keys()) if (best < 0 || Math.abs(k - n) < Math.abs(best - n)) best = k; return best; };
-    const paint = () => {
-      if (!tex.size) return; let i = Math.floor(pos + .02), j = Math.ceil(pos - .02); while (i > pos - 2 && !tex.has(i)) i--; while (j < pos + 2 && !tex.has(j)) j++;
-      if (!tex.has(i) || !tex.has(j)) i = j = near(pos); const f = i === j ? 0 : (pos - i) / (j - i);
-      const id = i + '/' + j + '/' + f.toFixed(3); if (id === drawn) return; drawn = id;
-      [i, j].forEach((n, k) => tex.get(n).forEach((x, m) => { gl.activeTexture(gl.TEXTURE0 + k * 3 + m); gl.bindTexture(gl.TEXTURE_2D, x); })); gl.uniform1f(U.mixed, f); gl.drawArrays(gl.TRIANGLES, 0, 3); host.classList.add('moving');
+    const paint = (dt) => {
+      let i = Math.floor(pos + .02), j = Math.ceil(pos - .02); while (i > pos - 2 && !tex.has(i)) i--; while (j < pos + 2 && !tex.has(j)) j++;
+      const have = tex.has(i) && tex.has(j); if (!have && !Q) return; const settled = have && (!Q || sharp >= 1);
+      sharp = !Q ? 1 : !have ? 0 : Math.min(1, sharp + dt / .14); const f = i === j ? 0 : (pos - i) / (j - i), id = `${pos.toFixed(3)} ${have ? i + '/' + j : ''} ${sharp.toFixed(2)}`; if (id === drawn && (settled || !have)) return; drawn = id;
+      if (have) { [i, j].forEach((n, k) => tex.get(n).forEach((x, m) => { gl.activeTexture(gl.TEXTURE0 + k * 3 + m); gl.bindTexture(gl.TEXTURE_2D, x); })); gl.uniform1f(U.mixed, f); }
+      if (Q) { const q = Math.min(Q.n - 1, pos / Q.step), a = Math.floor(q); gl.uniform1f(U.qa, a); gl.uniform1f(U.qb, Math.min(Q.n - 1, a + 1)); gl.uniform1f(U.qmix, q - a); }
+      gl.uniform1f(U.sharp, sharp); gl.drawArrays(gl.TRIANGLES, 0, 3); at = pos; host.classList.add('moving');
     };
+    const drop = () => { nap = 0; for (const x of [...tex.values(), ...spare].flat()) gl.deleteTexture(x); tex.clear(); spare.length = bufs.length = 0; if (dec && dec.state !== 'closed') dec.close(); dec = null; doing.clear(); };
     const api = {
-      load: async () => {
-        if (asked || saver || !window.VideoDecoder) return; asked = true;
+      prep: () => ready ??= !able ? Promise.resolve() : light().catch(() => { if (!full) quit(); }),
+      load: async () => { // the sharp file, once the light one is there
+        if (asked || !able) return; asked = true; await api.prep(); if (dead) return;
         try {
-          const res = await fetch('img/motion/' + host.dataset.seq + (narrow.matches ? '-s' : '') + '.clv'); if (!res.ok) return; const rd = res.body.getReader();
-          let buf = new Uint8Array(0), size = 0; const more = async () => { const { done, value } = await rd.read(); if (done) throw 0; return value; };
-          while (!size || buf.length < 8 + size) { const v = await more(), b = new Uint8Array(buf.length + v.length); b.set(buf); b.set(v, buf.length); buf = b; if (!size && buf.length >= 8) { if (String.fromCharCode(...buf.subarray(0, 4)) !== 'CLV1') return; size = new DataView(buf.buffer).getUint32(4, true); } }
-          const h = JSON.parse(new TextDecoder().decode(buf.subarray(8, 8 + size))); offs = [0]; for (const n of h.sizes) offs.push(offs.at(-1) + n);
-          cfg = { codec: h.codec, codedWidth: h.w, codedHeight: h.h, description: Uint8Array.from(atob(h.desc), (c) => c.charCodeAt(0)) };
-          const can = (c) => VideoDecoder.isConfigSupported(c).then((x) => x.supported, () => false), soft = { ...cfg, hardwareAcceleration: 'prefer-software' };
-          if (await can(soft)) cfg = soft; else if (!(await can(cfg))) return quit(); // small groups unpack faster on the processor, and the graphics chip stays free for the page
-          head = h; if (!canvas()) return quit(); bits = new Uint8Array(offs.at(-1)); let at = 0, v = buf.subarray(8 + size);
-          for (;;) { bits.set(v, at); at += v.length; while (got < head.n && offs[got + 1] <= at) got++; if (awake.has(api)) { if (pos < 0) pos = place * (head.n - 1); fill(); wake(); } if (got === head.n) break; v = await more(); }
+          const res = await fetch('img/motion/' + host.dataset.seq + kind + '.clv'); if (!res.ok) return; const rd = res.body.getReader(), s = await opened(rd); S = s; let end = 0, v = s.first;
+          for (;;) { s.bits.set(v, end); end += v.length; while (got < s.h.n && s.offs[got + 1] <= end) got++; if (awake.has(api)) wake(); if (got === s.h.n) break; const r = await rd.read(); if (r.done) break; v = r.value; }
         } catch { /* what has arrived still plays */ }
       },
-      at: (t) => { place = Math.min(1, Math.max(0, t)); if (dead) return; if (!awake.has(api)) { awake.add(api); pos = head ? place * (head.n - 1) : -1; vel = 0; } wake(); },
-      sleep: () => { if (!awake.delete(api)) return; for (const x of [...tex.values(), ...spare].flat()) gl.deleteTexture(x); tex.clear(); spare.length = bufs.length = 0; for (const it of inbox) it.f.close(); inbox.length = 0; drawn = ''; if (dec && dec.state !== 'closed') dec.close(); dec = null; doing.clear(); },
+      at: (t) => { place = Math.min(1, Math.max(0, t)); if (dead || !able) return; if (!full) api.prep(); clearTimeout(nap); nap = 0; if (!awake.has(api)) { awake.add(api); pos = full ? place * (full.n - 1) : -1; vel = 0; if (Q) paint(0); } wake(); },
+      sleep: () => { if (!awake.delete(api)) return; for (const it of inbox) it.f.close(); inbox.length = 0; sharp = 0; drawn = ''; if (gl) nap = setTimeout(drop, 3000); }, // you may be back in a moment
       step: (dt) => { // the camera has some weight: it follows the scroll on a soft spring and always comes to rest on a whole picture
-        if (dead || !got) return false; if (pos < 0) pos = place * (head.n - 1);
-        const to = Math.round(place * (head.n - 1)); if (rush || Math.abs(to - pos) > head.n * .6) { pos = to; vel = 0; }
-        const w = 11, x = pos - to, y = (vel + w * x) * dt, z = Math.exp(-w * dt); pos = to + (x + y) * z; vel = (vel - w * y) * z;
-        const rest = Math.abs(to - pos) < .015 && Math.abs(vel) < .2; if (rest) { pos = to; vel = 0; } pos = Math.min(head.n - 1, Math.max(0, pos));
+        if (dead || !full || !(Q || got)) return false; const end = full.n - 1; if (pos < 0) pos = place * end;
+        const to = Math.round(place * end); if (rush || Math.abs(to - pos) > end * .6) { pos = to; vel = 0; }
+        const w = 14, x = pos - to, y = (vel + w * x) * dt, z = Math.exp(-w * dt); pos = to + (x + y) * z; vel = (vel - w * y) * z;
+        const rest = Math.abs(to - pos) < .015 && Math.abs(vel) < .2; if (rest) { pos = to; vel = 0; } pos = Math.min(end, Math.max(0, pos));
         for (let k = 0; k < 2 && quota > 0 && inbox[0]?.ok; k++, quota--) store(inbox.shift());
-        for (const it of inbox.slice(0, 3)) ready(it);
-        if (dead) return false; fill(); paint(); return inbox.length > 0 || !rest || (drawn !== `${pos}/${pos}/0.000` && got > pos);
+        for (const it of inbox.slice(0, 3)) take(it);
+        if (dead) return false; fill(); paint(dt); return !rest || inbox.length > 0 || (got > pos && sharp < 1);
       },
-      get state() { return { pos, drawn, tex: tex.size, dead, got }; },
+      get state() { return { pos, drawn: `${at}/${at}/0`, sharp, light: !!Q, tex: tex.size, dead, got, cost }; },
     };
     return api;
   };
-
-  addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => { if (calm.matches || saver || !window.VideoDecoder) return; const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('webgl2'); if (!g) return; program(g); g.flush(); setTimeout(() => g.getExtension('WEBGL_lose_context')?.loseContext(), 3000); }));
 
   // the story: one screen, and the scroll position decides what is on it (times are in screen heights)
   const root = document.documentElement, story = $('.story'), stage = $('.stage'), hero = $('.hero-text'), heroShot = $('.hero-shot'), views = $('.views'), whole = $('.whole'), boards = $('.boards');
@@ -159,7 +193,8 @@
     // three boards slide in across the screen, turning as they go
     const b = (p - B0) / BL, gone = soft(part(p, B0 + BL - .08, B0 + BL + .22));
     put(boards, soft(part(p, B0 - .25, B0 + .1)) * (1 - gone), `translateY(${-gone * 9}vh)`);
-    if (p > V0 && turns.length) turns.forEach((m) => m.load());
+    const slowly = Math.abs(goal() - p) < .5; // the big files wait until you stop rushing
+    if (p > V0 && slowly) turns.forEach((m) => m.load());
     if (p > B0 - .3 && p < B0 + BL + .7) row.forEach((el, i) => {
       const t = slow(part(b, -.05 + i * .17, .5 + i * .17)); turns[i].at(part(b, -.05 + i * .17, .66 + i * .17));
       css(el, 'transform', narrow.matches ? `translateX(${(1 - t) * (i % 2 ? -110 : 110)}vw)` : `translateX(${(1 - t) * (1.05 * W - lefts[i] * .55)}px)`);
@@ -167,7 +202,7 @@
     }); else turns.forEach((m) => m.sleep());
     scenes.forEach((el, i) => {
       const d = (p - S0) / S - i, last = i === scenes.length - 1 && d > 0, x = last ? 0 : d;
-      if (d > -2.2) moves[i].load();
+      if (d > -2.2 && slowly) moves[i].load();
       put(el, soft(clamp(1 - (Math.abs(x) - .28) / .44)));
       if (Math.abs(d) < .75) moves[i].at((d + .66) / 1.3); else if (Math.abs(d) > 1.02) moves[i].sleep(); // the camera swings in, then drifts on
       if (Math.abs(x) > .75) return; css(el.children[0], 'transform', `scale(${1.02 + x * .03})`);
@@ -217,6 +252,16 @@
   steps.forEach((b, i) => { b.addEventListener('click', () => live ? goTo(V0 + (i + .4) * V) : choose(i)); b.addEventListener('focus', () => { if (live && b.matches(':focus-visible')) goTo(V0 + (i + .4) * V); }); });
   hero.addEventListener('focusin', (e) => { if (live && e.target.matches(':focus-visible')) goTo(0); });
   addEventListener('scroll', kick, { passive: true }); addEventListener('resize', setup); calm.addEventListener('change', setup); setup();
+  // everything the story needs is made ready once the page is up, one thing at a time, so nothing is left to do in the middle of a scroll
+  // first the big pictures: laid out once, too faint to see, so they are unpacked before you get there
+  const ahead = async () => {
+    if (saver) return;
+    if (live && now < .2) { await quiet(); stage.classList.add('warm'); await pause(900); stage.classList.remove('warm'); }
+    if (able) for (const m of [...turns, ...moves]) { await quiet(); if (live) await m.prep(); }
+    const wall = $('.belts img'); while (wall.length) { await quiet(); await Promise.all(wall.splice(0, 12).map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })); } // the parts further down
+    const box = $('#wall'); if (live && now < .2 && box) { box.parentNode.style.height = box.parentNode.offsetHeight + 'px'; box.classList.add('early'); await pause(500); box.classList.remove('early'); box.parentNode.style.height = ''; }
+  };
+  if (document.readyState === 'complete') ahead(); else addEventListener('load', ahead);
 
   const site = window.SITE;
   if (!site) return;

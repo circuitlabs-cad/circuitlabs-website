@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/projects/led-matrix">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/led-matrix">
-<meta property="og:title" content="Arduino Uno 8x8 RGB LED matrix with FastLED"><meta property="og:description" content="Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/led-matrix.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Arduino Uno 8x8 RGB LED matrix with FastLED"><meta property="og:description" content="Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-8x8-rgb-led-matrix-fastled.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino Uno 8x8 RGB LED matrix with FastLED","description":"Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in.","image":"https://circuitlabs.ca/img/projects/led-matrix.webp","url":"https://circuitlabs.ca/projects/led-matrix","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"8x8 LED matrix animations","item":"https://circuitlabs.ca/projects/led-matrix"}]}]}</script>
-<link rel="stylesheet" href="/styles.css?v=c76ca8239d"><link rel="stylesheet" href="/projects.css?v=ae8f7b1b50">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino Uno 8x8 RGB LED matrix with FastLED","description":"Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in.","image":["https://circuitlabs.ca/img/projects/arduino-8x8-rgb-led-matrix-fastled.webp","https://circuitlabs.ca/img/projects/arduino-8x8-rgb-led-matrix-fastled-wiring.webp"],"url":"https://circuitlabs.ca/projects/led-matrix","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"8x8 LED matrix animations","item":"https://circuitlabs.ca/projects/led-matrix"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can an Arduino Uno power 64 RGB LEDs?","acceptedAnswer":{"@type":"Answer","text":"Not at full brightness, which can take several amps. This sketch keeps the total at 400 mA. For more light, give the matrix its own 5 V supply and connect the two grounds."}},{"@type":"Question","name":"Does it work with a WS2812B matrix?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change SK6812 to WS2812B in the line with FastLED.addLeds. If red and green are swapped, change GRB to RGB."}},{"@type":"Question","name":"Why is my picture scrambled?","acceptedAnswer":{"@type":"Answer","text":"Some matrices run every row in the same direction instead of a zigzag. For those, let ledAt() always return y * COLS + x."}}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=d14eed64a4"><link rel="stylesheet" href="/projects.css?v=8b5ffb93b5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -26,17 +26,17 @@
 <div class="pj-top">
   <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Arduino Uno 8x8 RGB LED matrix with FastLED</h1><p class="lead">Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</p>
     <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
-  <div class="pj-hero ph"><img src="/img/projects/led-matrix.webp" alt="The 8x8 LED matrix showing coloured rings in the dark" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="pj-hero ph"><img src="/img/projects/arduino-8x8-rgb-led-matrix-fastled.webp" alt="An 8x8 RGB LED matrix showing coloured rings, driven by an Arduino Uno" width="1920" height="1080" fetchpriority="high"></div>
 </div>
 
 <section><h2>How it works</h2>
 <div class="pj-how"><div><h3>One wire for 64 LEDs</h3><p>Each LED keeps the first colour it receives and passes the rest on to the next one.</p></div><div><h3>Rows run in a zigzag</h3><p>Every second row is wired backwards. ledAt() turns an x and y position into the right LED number.</p></div><div><h3>Safe on USB power</h3><p>FastLED dims the picture whenever it would draw more than 400 mA.</p></div></div></section>
 
 <section><h2>Parts</h2>
-<ul class="pj-parts"><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/sk6812-ec20-matrix.webp" alt="" width="420" height="420" loading="lazy"><span>8x8 RGB LED matrix, SK6812</span></li></ul></section>
+<ul class="pj-parts"><li><img src="/img/parts/arduino-uno-r3.webp" alt="" width="420" height="420" loading="lazy"><span>Arduino Uno R3</span></li><li><img src="/img/parts/sk6812-8x8-rgb-led-matrix.webp" alt="" width="420" height="420" loading="lazy"><span>8x8 RGB LED matrix, SK6812</span></li></ul></section>
 
 <section><h2>Wiring</h2>
-<div class="pj-wire"><div class="ph"><img src="/img/projects/led-matrix-circuit.webp" alt="The whole circuit: 8x8 LED matrix animations" width="1920" height="1080" loading="lazy"></div>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/arduino-8x8-rgb-led-matrix-fastled-wiring.webp" alt="Wiring: Arduino Uno 8x8 RGB LED matrix with FastLED" width="1920" height="1080" loading="lazy"></div>
 <table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
 <tr class="first"><th scope="row">Matrix</th><td>5V</td><td>5V</td></tr>
 <tr><th scope="row"><span class="again">Matrix</span></th><td>GND</td><td>GND</td></tr>
@@ -145,12 +145,15 @@ Rings
 Rain
 Bounce</code></pre></section>
 
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Can an Arduino Uno power 64 RGB LEDs?</summary><p>Not at full brightness, which can take several amps. This sketch keeps the total at 400 mA. For more light, give the matrix its own 5 V supply and connect the two grounds.</p></details><details><summary>Does it work with a WS2812B matrix?</summary><p>Yes. Change SK6812 to WS2812B in the line with FastLED.addLeds. If red and green are swapped, change GRB to RGB.</p></details><details><summary>Why is my picture scrambled?</summary><p>Some matrices run every row in the same direction instead of a zigzag. For those, let ledAt() always return y * COLS + x.</p></details></div></section>
+
 <section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>8x8 LED matrix animations</b>, and press Build &amp; Run. Write your own animation: set colours with leds[ledAt(x, y)], then call FastLED.show().</p><p class="pj-more">More about the <a href="/arduino-simulator">Arduino Uno simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
 
 <section><h2>More projects</h2>
-<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
-<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a>
-<a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/plant-watering.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a></div></section>
+<div class="pj-cards three"><a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/arduino-pir-motion-sensor-alarm.webp" alt="An alarm on a breadboard with a PIR motion sensor, a light sensor, a buzzer and an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a>
+<a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/arduino-automatic-plant-watering-system.webp" alt="A relay module switching a pump motor, with a soil moisture sensor and an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a>
+<a class="pj-card" href="/projects/blink-led"><div class="ph"><img src="/img/projects/arduino-blink-led-breadboard.webp" alt="A red LED on a breadboard, wired to an Arduino Uno through a 220 ohm resistor" width="1920" height="1080" loading="lazy"></div><b>Blinking LED</b><span>The first Arduino project most people build. Blink one LED, fade another and read a knob, without using delay().</span></a></div></section>
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
