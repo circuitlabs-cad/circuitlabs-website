@@ -19,8 +19,8 @@
   // the note about Windows' warning comes first, the file after it
   const ask = $('#ask');
   dl.addEventListener('click', () => ask.showModal());
-  // counts the download (day, version, country and region; see the privacy policy), unless the browser asks not to. The file never waits for it
-  const count = () => { if (site.counter && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') try { navigator.sendBeacon(site.counter + '/count', site.version); } catch { /* not counted */ } };
+  // counts the download (see the privacy policy), unless the browser asks not to. The file never waits for it
+  const count = () => { if (site.counter && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') try { navigator.sendBeacon(site.counter + '/count', (site.version + ' ' + (window.visitId || '')).trim()); } catch { /* not counted */ } };
   go.addEventListener('click', () => { count(); ask.close(); note.textContent = 'Your download is starting. When it is done, open the file from your Downloads folder.'; });
   $('#ask-no').addEventListener('click', () => ask.close());
   ask.addEventListener('click', (e) => { if (e.target === ask) { const r = ask.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ask.close(); } });

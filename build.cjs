@@ -56,16 +56,8 @@ const page = (name, title, about, body) => `<!doctype html>
     fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|data\.js|main\.js|traces\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
   }
   require('./projects.cjs'); // the project pages, with the code and names of this version's examples
-  // every page counts its visits (see server/downloads and the privacy policy): the page and the name of the site before it, unless the browser asks not to
-  fs.writeFileSync(path.join(__dirname, 'visit.js'), !COUNTER ? '// off\n' : `// made by build.cjs
-(() => {
-  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return; // not on reload or Back
-  const page = document.currentScript.dataset.page || '/' + location.pathname.toLowerCase().replace(/\\.html$/, '').replace(/(^|\\/)index$/, '').replace(/^\\/+|\\/+$/g, '').replace(/[^a-z0-9/-]/g, '').slice(0, 60);
-  let from = ''; try { from = new URL(document.referrer).hostname.replace(/^www\\./, ''); if (from === 'circuitlabs.ca') from = '/'; } catch { /* unknown */ }
-  const send = () => { try { navigator.sendBeacon('${COUNTER}/visit', (page + ' ' + from).trim()); } catch { /* not counted */ } };
-  if (document.prerendering) document.addEventListener('prerenderingchange', send, { once: true }); else send(); // a page the browser loads ahead isn't a visit yet
-})();
-`);
+  // every page counts its visits (see server/downloads and the privacy policy), unless the browser asks not to
+  fs.writeFileSync(path.join(__dirname, 'visit.js'), !COUNTER ? '// off\n' : fs.readFileSync(path.join(__dirname, '../server/downloads/visit.js'), 'utf8').replace('__COUNTER__', COUNTER));
   for (const d of ['', 'projects']) for (const n of fs.readdirSync(path.join(__dirname, d)).filter((n) => n.endsWith('.html'))) {
     const at = path.join(__dirname, d, n), html = fs.readFileSync(at, 'utf8').replace(/<script src="\/visit\.js[^>]*><\/script>/g, '');
     if (!html.includes('</body>')) throw new Error(n + ' has no </body>');
