@@ -109,7 +109,7 @@ html:not(.live) .win { display: none; } .live .win { opacity: 0; } .live :is(.pa
 
 /* placeholders: shimmer until the picture or text is there */
 @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-.skel, .js .ph:not(.ok)::before { background: linear-gradient(100deg, rgba(255, 255, 255, .045) 30%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .045) 70%) 0 0 / 200% 100%; animation: shimmer 1.3s linear infinite; }
+.skel, .js .ph:not(.ok)::before { background: linear-gradient(100deg, rgba(255, 255, 255, .045) 30%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .045) 70%) 0 0 / 200% 100%; } .skel, .js .ph.see:not(.ok)::before { animation: shimmer 1.3s linear infinite; }
 .skel { color: transparent !important; user-select: none; border-radius: 4px; }
 .skel.line { display: inline-block; height: 14px; line-height: 14px; overflow: hidden; vertical-align: middle; } .w-s { width: 56px; } .w-btn { width: 150px; } .w-note { width: 220px; }
 .ph { position: relative; background: var(--s1); overflow: hidden; }
@@ -126,7 +126,7 @@ html:not(.live) .win { display: none; } .live .win { opacity: 0; } .live :is(.pa
 .wall { margin-top: 48px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .belts { display: grid; gap: 22px; }
 .all-btn { margin-top: 36px; text-align: center; }
-.belt { display: flex; width: max-content; animation: slide var(--dur, 120s) linear infinite; } .belt.right { animation-direction: reverse; }
+.belt { display: flex; width: max-content; animation: slide var(--dur, 120s) linear infinite; } .belt.right { animation-direction: reverse; } .js .wall:not(.near) .belt { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 .part { width: 190px; margin-right: 22px; flex: none; background: var(--s1); border: 1px solid var(--bd); border-radius: 12px; overflow: hidden; transition: border-color 160ms; } .part:hover { border-color: var(--accent); }
 .part .ph { aspect-ratio: 1 / .82; } .part img { width: 100%; height: 100%; object-fit: cover; }
