@@ -250,7 +250,7 @@ for (const s of SIMULATORS) {
 <div class="pj-how">${s.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
 ${s.views ? `
 <section><h2>The same circuit, seen three ways</h2>
-<div class="pj-cards three">${s.views.map(([f, h, t]) => `<div class="pj-card pj-view"><div class="ph"><img src="/img/app/${f}.webp" alt="${esc(h)} view of a night alarm circuit" width="2400" height="1350" loading="lazy"></div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div></section>
+<div class="pj-cards three">${s.views.map(([f, h, t]) => `<div class="pj-card pj-view"><div class="ph"><img src="/img/app/${f}.webp" alt="${esc(h)} view of a night alarm circuit" width="3200" height="1800" loading="lazy"></div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div></section>
 ` : ''}
 <section id="works"><h2>What you can simulate</h2>
 <div class="pj-can"><div><h3>Works now</h3><ul>${list(s.works)}</ul></div><div><h3>Not yet</h3><ul>${list(s.not)}</ul></div></div>
