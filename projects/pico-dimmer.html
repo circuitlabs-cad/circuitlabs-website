@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi Pico LED dimmer in MicroPython - CircuitLabs</title>
+<meta name="description" content="Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in MicroPython, with wiring, full code and a free simulator to try it in.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/projects/pico-dimmer">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/projects/pico-dimmer">
+<meta property="og:title" content="Raspberry Pi Pico LED dimmer in MicroPython"><meta property="og:description" content="Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in MicroPython, with wiring, full code and a free simulator to try it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/pico-dimmer.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Raspberry Pi Pico LED dimmer in MicroPython","description":"Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in MicroPython, with wiring, full code and a free simulator to try it in.","image":"https://circuitlabs.ca/img/projects/pico-dimmer.webp","url":"https://circuitlabs.ca/projects/pico-dimmer","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"Raspberry Pi Pico LED dimmer","item":"https://circuitlabs.ca/projects/pico-dimmer"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=f615f0c558"><link rel="stylesheet" href="/projects.css?v=ae8f7b1b50">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/projects/">Projects</a></p><h1>Raspberry Pi Pico LED dimmer in MicroPython</h1><p class="lead">A knob sets the brightness of an LED and a button jumps to full. Three basics of the Pico in one short Python program.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#code">See the code</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/pico-dimmer.webp" alt="A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>The knob gives a voltage</h3><p>Its middle pin moves between 0 and 3.3 V. ADC(26).read_u16() turns that into a number from 0 to 65535.</p></div><div><h3>PWM dims the LED</h3><p>duty_u16() takes the same range, so the reading can go straight to the LED. The pin switches 5000 times a second.</p></div><div><h3>The button uses a pull-up</h3><p>Pin.PULL_UP holds GP14 high. Pressing the button connects it to GND, so 0 means pressed.</p></div></div></section>
+
+<section><h2>Parts</h2>
+<ul class="pj-parts"><li><img src="/img/parts/bb-400.webp" alt="" width="420" height="420" loading="lazy"><span>Breadboard</span></li><li><img src="/img/parts/raspberry-pi-pico.webp" alt="" width="420" height="420" loading="lazy"><span>Raspberry Pi Pico</span></li><li><img src="/img/parts/tact-6x6.webp" alt="" width="420" height="420" loading="lazy"><span>Push button, 6x6 mm</span></li><li><img src="/img/parts/potentiometer.webp" alt="" width="420" height="420" loading="lazy"><span>Potentiometer, 10 kΩ</span></li><li><img src="/img/parts/resistor.webp" alt="" width="420" height="420" loading="lazy"><span>Resistor, 100 Ω</span></li><li><img src="/img/parts/led.webp" alt="" width="420" height="420" loading="lazy"><span>Red LED, 5 mm</span></li></ul></section>
+
+<section><h2>Wiring</h2>
+<div class="pj-wire"><div class="ph"><img src="/img/projects/pico-dimmer-circuit.webp" alt="The whole circuit: Raspberry Pi Pico LED dimmer" width="1920" height="1080" loading="lazy"></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody>
+<tr class="first"><th scope="row">Potentiometer</th><td>Left pin</td><td>GND</td></tr>
+<tr><th scope="row"><span class="again">Potentiometer</span></th><td>Middle pin</td><td>GP26</td></tr>
+<tr><th scope="row"><span class="again">Potentiometer</span></th><td>Right pin</td><td>3V3</td></tr>
+<tr class="first"><th scope="row">Button</th><td>One side</td><td>GP14</td></tr>
+<tr><th scope="row"><span class="again">Button</span></th><td>Other side</td><td>GND</td></tr>
+<tr class="first"><th scope="row">LED</th><td>Long leg</td><td>GP15, through 100 Ω</td></tr>
+<tr><th scope="row"><span class="again">LED</span></th><td>Short leg</td><td>GND</td></tr>
+</tbody></table></div></section>
+
+<section id="code"><h2>Code</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.py</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="c"># LED Dimmer</span>
+<span class="c"># A knob sets the brightness of an LED. Hold the button for full brightness.</span>
+<span class="c">#</span>
+<span class="c"># Board:   Raspberry Pi Pico (MicroPython)</span>
+<span class="c"># Wiring:  Knob    ends -&gt; 3V3 and GND, middle -&gt; GP26</span>
+<span class="c">#          Button  GP14 -&gt; button -&gt; GND</span>
+<span class="c">#          LED     GP15 -&gt; 100 ohm -&gt; LED -&gt; GND</span>
+<span class="c"># Try it:  turn the knob and watch the serial monitor.</span>
+<span class="c">#</span>
+<span class="c"># CircuitLabs example - circuitlabs.support@gmail.com</span>
+
+<span class="k">from</span> machine <span class="k">import</span> ADC, PWM, Pin
+<span class="k">import</span> time
+
+led = <span class="f">PWM</span>(<span class="f">Pin</span>(<span class="n">15</span>), freq=<span class="n">5000</span>)
+knob = <span class="f">ADC</span>(<span class="n">26</span>)
+button = <span class="f">Pin</span>(<span class="n">14</span>, Pin.IN, Pin.PULL_UP)
+on_board = <span class="f">Pin</span>(<span class="s">&quot;LED&quot;</span>, Pin.OUT)
+
+<span class="f">print</span>(<span class="s">&quot;Dimmer ready&quot;</span>)
+last = -<span class="n">1</span>
+
+<span class="k">while</span> <span class="k">True</span>:
+    level = <span class="n">65535</span> <span class="k">if</span> button.<span class="f">value</span>() == <span class="n">0</span> <span class="k">else</span> knob.<span class="f">read_u16</span>()
+    led.<span class="f">duty_u16</span>(level)
+
+    percent = <span class="f">round</span>(level * <span class="n">100</span> / <span class="n">65535</span>)
+    <span class="k">if</span> <span class="f">abs</span>(percent - last) &gt;= <span class="n">2</span>:
+        <span class="f">print</span>(<span class="s">&quot;Brightness:&quot;</span>, percent, <span class="s">&quot;%&quot;</span>)
+        on_board.<span class="f">toggle</span>()
+        last = percent
+
+    time.<span class="f">sleep_ms</span>(<span class="n">30</span>)</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<p class="pj-prints">In the serial monitor:</p><pre class="pj-serial"><code>Dimmer ready
+Brightness: 50 %</code></pre></section>
+
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>Dim an LED with a knob</b>, and press Build &amp; Run. Then turn the knob, and hold the button for full brightness.</p><p class="pj-more">More about the <a href="/raspberry-pi-pico-simulator">Raspberry Pi Pico simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+
+<section><h2>More projects</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/lcd-menu"><div class="ph"><img src="/img/projects/lcd-menu.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>LCD menu with a knob</b><span>One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.</span></a>
+<a class="pj-card" href="/projects/led-matrix"><div class="ph"><img src="/img/projects/led-matrix.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>8x8 LED matrix animations</b><span>Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a></div></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

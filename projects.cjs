@@ -1,4 +1,4 @@
-// Makes the project pages (projects/index.html and one page per project) and the three simulator pages. The code on them is read from firmware/, so it is
+// Makes the project pages (projects/index.html and one page per project) and the simulator pages. The code on them is read from firmware/, so it is
 // always the code that ships with the app. Run it after changing an example:  .tools\node\node.exe website\projects.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(__dirname, 'projects');
@@ -78,6 +78,18 @@ const PROJECTS = [
     wiring: [['LCD', 'VCC', 'VIN (5 V)'], ['LCD', 'GND', 'GND'], ['LCD', 'SDA', 'Level shifter HV1'], ['LCD', 'SCL', 'Level shifter HV2'], ['Level shifter', 'HV', 'VIN (5 V)'], ['Level shifter', 'LV', '3V3'], ['Level shifter', 'GND', 'GND'], ['Level shifter', 'LV1', 'GPIO13'], ['Level shifter', 'LV2', 'GPIO14']],
     where: 'On the display', prints: 'Hello, world!\nUptime: 6 s', tryIt: 'Then change the greeting. 16 characters fit on a line.',
   },
+  {
+    slug: 'pico-dimmer', board: 'pico', example: 'pico-dimmer', name: 'Raspberry Pi Pico LED dimmer', title: 'Raspberry Pi Pico LED dimmer in MicroPython',
+    about: 'Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in MicroPython, with wiring, full code and a free simulator to try it in.',
+    lead: 'A knob sets the brightness of an LED and a button jumps to full. Three basics of the Pico in one short Python program.',
+    pic: 'A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED',
+    how: [['The knob gives a voltage', 'Its middle pin moves between 0 and 3.3 V. ADC(26).read_u16() turns that into a number from 0 to 65535.'],
+      ['PWM dims the LED', 'duty_u16() takes the same range, so the reading can go straight to the LED. The pin switches 5000 times a second.'],
+      ['The button uses a pull-up', 'Pin.PULL_UP holds GP14 high. Pressing the button connects it to GND, so 0 means pressed.']],
+    names: { 'tact-6x6': 'Push button, 6x6 mm', potentiometer: 'Potentiometer, 10 kΩ', resistor: 'Resistor, 100 Ω', led: 'Red LED, 5 mm' },
+    wiring: [['Potentiometer', 'Left pin', 'GND'], ['Potentiometer', 'Middle pin', 'GP26'], ['Potentiometer', 'Right pin', '3V3'], ['Button', 'One side', 'GP14'], ['Button', 'Other side', 'GND'], ['LED', 'Long leg', 'GP15, through 100 Ω'], ['LED', 'Short leg', 'GND']],
+    prints: 'Dimmer ready\nBrightness: 50 %', tryIt: 'Then turn the knob, and hold the button for full brightness.',
+  },
 ];
 
 // The pages for people who look for a simulator. Every claim here must match src/libs/compat.ts and the README.
@@ -117,6 +129,23 @@ const SIMULATORS = [
     projects: 'Arduino Uno projects to start with', other: ['esp32-simulator', 'Using an ESP32 instead?', 'See the ESP32 simulator'],
   },
   {
+    slug: 'raspberry-pi-pico-simulator', board: 'pico', name: 'Raspberry Pi Pico simulator', title: 'Raspberry Pi Pico simulator for Windows',
+    about: 'Run MicroPython on a simulated Raspberry Pi Pico. A free, offline Pico simulator for Windows with a 3D breadboard, sensors, displays and motors.',
+    lead: 'Write MicroPython, wire the circuit on a 3D breadboard and run both on your own PC. No board and no account.',
+    img: '/img/projects/pico-dimmer.webp', pic: 'A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED in the simulator',
+    how: [['It runs the real MicroPython', 'The official MicroPython firmware runs on an emulated RP2040 chip. Your .py files are copied to its flash, like on a real Pico.'],
+      ['The circuit answers back', 'Pins drive a real circuit calculation. Turn a knob and read_u16() changes. Forget a resistor and the current shows it.'],
+      ['It knows what a Pico can take', 'Its pins work at 3.3 V and give 12 mA at most. The app warns you when a circuit asks for more, or when the code uses a pin the Pico does not have.']],
+    works: ['Digital pins, pull-ups and Pin.irq()', 'ADC and PWM', 'I2C and SoftI2C: LCDs, OLEDs and sensors', 'SPI output: shift registers and MAX7219 LED matrices', 'time_pulse_us(), for example with an HC-SR04', 'DHT11, DHT22 and DS18B20 temperature sensors', 'NeoPixel LEDs', 'Servos, steppers and relays', 'The serial monitor, where you can also type to the Pico'],
+    not: ['C++ on the Pico', 'Wi-Fi and Bluetooth: this is the Pico without wireless', 'The second core (_thread)', 'TFT screens, SD cards and RFID readers', 'Other versions, such as the Pico W and Pico 2'],
+    note: 'The neopixel, dht, onewire and ds18x20 modules are part of MicroPython, so they work right away. For other libraries, put their .py files next to main.py in the project folder.',
+    faq: [['Does it work offline?', 'Yes. MicroPython comes with the app, so after the download a Pico project needs no internet at all.'],
+      ['Can I use my own code?', 'Yes. Make a new project for the Raspberry Pi Pico and paste your code into main.py.'],
+      ['Which Pico is it?', 'The original Raspberry Pi Pico with the RP2040 chip, without wireless.'],
+      ['Will it behave exactly like a real Pico?', 'No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.']],
+    projects: 'Projects to start with', pick: ['pico-dimmer', 'esp32-distance-sensor', 'security-alarm'], other: ['arduino-simulator', 'Using an Arduino Uno instead?', 'See the Arduino Uno simulator'],
+  },
+  {
     slug: 'breadboard-simulator', name: 'Breadboard simulator', title: '3D breadboard simulator for Windows',
     about: 'Build circuits on a 3D breadboard and see the real voltages and currents. A free breadboard simulator for Windows, with or without an Arduino or ESP32.',
     lead: 'Plug parts into real holes, pull wires between them and watch the circuit work. Add an Arduino Uno, ESP32 or Raspberry Pi Pico when you want to run code.',
@@ -140,6 +169,11 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const KEY = /^(?:const|void|int|bool|byte|char|float|long|unsigned|static|struct|return|if|else|for|while|switch|case|break|true|false|uint8_t|uint16_t|uint32_t|int8_t|HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP)$/;
 const colour = (code) => code.replace(/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|<[\w.]+\.h>)|(#\w+)|\b(0b[01]+|0x[\da-fA-F]+|\d[\d.]*)\b|([A-Za-z_]\w*)(?=(\s*\()?)|[&<>]/g, (m, com, str, pre, num, word, call) => {
   const c = com ? 'c' : str ? 's' : pre ? 'k' : num ? 'n' : word && KEY.test(word) ? 'k' : word && call ? 'f' : '';
+  return c ? `<span class="${c}">${esc(m)}</span>` : esc(m);
+});
+const PY = /^(?:and|as|break|class|continue|def|elif|else|except|finally|for|from|global|if|import|in|is|lambda|not|or|pass|return|try|while|with|True|False|None)$/;
+const colourPy = (code) => code.replace(/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(\d[\d_.]*)\b|([A-Za-z_]\w*)(?=(\s*\()?)|[&<>]/g, (m, com, str, num, word, call) => {
+  const c = com ? 'c' : str ? 's' : num ? 'n' : word && PY.test(word) ? 'k' : word && call ? 'f' : '';
   return c ? `<span class="${c}">${esc(m)}</span>` : esc(m);
 });
 const stamp = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 10);
@@ -173,8 +207,8 @@ ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
-  <p>Arduino and ESP32 are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
 <script src="/projects.js?v=${stamp('projects.js')}" defer></script>
@@ -187,7 +221,7 @@ const ORG = { '@type': 'Organization', name: 'CircuitLabs', url: SITE + '/', ema
 
 fs.mkdirSync(out, { recursive: true });
 for (const p of PROJECTS) {
-  const dir = path.join(root, 'firmware', p.example), code = fs.readFileSync(path.join(dir, 'src', 'main.cpp'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  const dir = path.join(root, 'firmware', p.example), file = p.board === 'pico' ? 'main.py' : 'main.cpp', code = fs.readFileSync(path.join(dir, ...(p.board === 'pico' ? [] : ['src']), file), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   const { circuit, title: menuName } = JSON.parse(fs.readFileSync(path.join(dir, 'circuit.json'), 'utf8'));
   const parts = circuit.parts.map((q) => { const l = partList.get(q.spec); if (!l) throw new Error(`no picture for ${q.spec}`); return { file: l.file, name: p.ohms?.[q.label] ?? p.names[q.spec] ?? l.name }; });
   // the page names the example the way the app's Examples menu does
@@ -219,20 +253,20 @@ ${rows}
 </tbody></table></div></section>
 
 <section id="code"><h2>Code</h2>
-<div class="pj-code"><div class="pj-bar"><span>main.cpp</span>${lib ? `<span class="lib">Library: ${esc(lib)}</span>` : ''}<button type="button" id="copy">Copy</button></div>
-<pre id="src" tabindex="0"><code>${colour(code)}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
+<div class="pj-code"><div class="pj-bar"><span>${file}</span>${lib ? `<span class="lib">Library: ${esc(lib)}</span>` : ''}<button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code>${(p.board === 'pico' ? colourPy : colour)(code)}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div>
 <p class="pj-prints">${p.where ?? 'In the serial monitor'}:</p><pre class="pj-serial"><code>${esc(p.prints)}</code></pre></section>
 
-<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>${esc(inApp)}</b>, and press Build &amp; Run. ${esc(p.tryIt)}</p><p class="pj-more">${p.board === 'esp32' ? 'More about the <a href="/esp32-simulator">ESP32 simulator</a>' : 'More about the <a href="/arduino-simulator">Arduino Uno simulator</a>'}</p></div><a class="btn" href="/download">Download the free beta</a></section>
+<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>${esc(inApp)}</b>, and press Build &amp; Run. ${esc(p.tryIt)}</p><p class="pj-more">More about the ${{ esp32: '<a href="/esp32-simulator">ESP32 simulator</a>', pico: '<a href="/raspberry-pi-pico-simulator">Raspberry Pi Pico simulator</a>' }[p.board] ?? '<a href="/arduino-simulator">Arduino Uno simulator</a>'}</p></div><a class="btn" href="/download">Download the free beta</a></section>
 
 <section><h2>More projects</h2>
 <div class="pj-cards three">${[...PROJECTS].sort((a, b) => (b.board === p.board) - (a.board === p.board)).filter((q) => q !== p).slice(0, 3).map(card).join('\n')}</div></section>`,
   }));
 }
 fs.writeFileSync(path.join(out, 'index.html'), page({
-  url: '/projects/', title: 'Arduino and ESP32 projects you can build and simulate', about: 'Arduino Uno and ESP32 projects with wiring, clean code and pictures. Build them in the free CircuitLabs simulator before you buy the parts.', image: `/img/projects/${PROJECTS[0].slug}.webp`,
+  url: '/projects/', title: 'Arduino, ESP32 and Pico projects to build and simulate', about: 'Arduino Uno, ESP32 and Raspberry Pi Pico projects with wiring, clean code and pictures. Build them in the free CircuitLabs simulator before you buy the parts.', image: `/img/projects/${PROJECTS[0].slug}.webp`,
   ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/projects/${p.slug}` })) },
-  body: `<div class="pj-list"><h1>Arduino and ESP32 projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run.</p></div>
+  body: `<div class="pj-list"><h1>Arduino, ESP32 and Pico projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run.</p></div>
 <div class="pj-cards">${PROJECTS.map(card).join('\n')}</div>`,
 }));
 for (const s of SIMULATORS) {
@@ -265,4 +299,19 @@ ${s.views ? `
 <section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. ${esc(s.other[1])} <a href="/${s.other[0]}">${esc(s.other[2])}</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
   }));
 }
+fs.writeFileSync(path.join(__dirname, '404.html'), page({
+  url: '/404', title: 'Page not found', about: 'This page does not exist.', image: '/img/share.jpg', ld: ORG,
+  body: '<div class="pj-list"><h1>This page does not exist</h1><p class="lead">The link may be old or mistyped.</p><div class="actions" style="margin:28px 0 80px"><a class="btn" href="/">Go to the main page</a><a class="btn ghost" href="/projects/">See the projects</a></div></div>',
+}).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<meta property="og:[\s\S]*?summary_large_image">\n/, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n/, ''));
+
+// tools/page-dates.json remembers what every page said and since when; a page keeps its date until its own words, links or pictures change
+const DATES = path.join(root, 'tools', 'page-dates.json'), dates = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, 'utf8')) : {}, today = new Date().toLocaleDateString('en-CA');
+const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(([url, file]) => {
+  const html = fs.readFileSync(path.join(__dirname, file), 'utf8'), says = (html.match(/<title>[^<]*|<meta name="description"[^>]*/g) ?? []).join() + (html.match(/<main[\s\S]*<\/main>/) ?? [''])[0].replace(/\?v=\w+/g, '');
+  const hash = require('crypto').createHash('sha256').update(says).digest('hex').slice(0, 16), old = dates[url];
+  if (!old || old.hash !== hash) dates[url] = { hash, since: today };
+  return `  <url><loc>${SITE}${url}</loc>${dates[url].since ? `<lastmod>${dates[url].since}</lastmod>` : ''}</url>`;
+}).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(DATES, JSON.stringify(dates, null, 1) + '\n');
 console.log(`project pages ready: ${PROJECTS.length}, simulator pages: ${SIMULATORS.length}`);

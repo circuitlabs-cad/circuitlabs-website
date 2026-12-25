@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi Pico simulator for Windows - CircuitLabs</title>
+<meta name="description" content="Run MicroPython on a simulated Raspberry Pi Pico. A free, offline Pico simulator for Windows with a 3D breadboard, sensors, displays and motors.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/raspberry-pi-pico-simulator">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/raspberry-pi-pico-simulator">
+<meta property="og:title" content="Raspberry Pi Pico simulator for Windows"><meta property="og:description" content="Run MicroPython on a simulated Raspberry Pi Pico. A free, offline Pico simulator for Windows with a 3D breadboard, sensors, displays and motors."><meta property="og:image" content="https://circuitlabs.ca/img/projects/pico-dimmer.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Raspberry Pi Pico simulator for Windows","description":"Run MicroPython on a simulated Raspberry Pi Pico. A free, offline Pico simulator for Windows with a 3D breadboard, sensors, displays and motors.","url":"https://circuitlabs.ca/raspberry-pi-pico-simulator","image":"https://circuitlabs.ca/img/projects/pico-dimmer.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"circuitlabs.support@gmail.com"}}</script>
+<link rel="stylesheet" href="/styles.css?v=f615f0c558"><link rel="stylesheet" href="/projects.css?v=ae8f7b1b50">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><h1>Raspberry Pi Pico simulator for Windows</h1><p class="lead">Write MicroPython, wire the circuit on a 3D breadboard and run both on your own PC. No board and no account.</p>
+    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#works">What it can do</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
+  <div class="pj-hero ph"><img src="/img/projects/pico-dimmer.webp" alt="A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED in the simulator" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section><h2>How it works</h2>
+<div class="pj-how"><div><h3>It runs the real MicroPython</h3><p>The official MicroPython firmware runs on an emulated RP2040 chip. Your .py files are copied to its flash, like on a real Pico.</p></div><div><h3>The circuit answers back</h3><p>Pins drive a real circuit calculation. Turn a knob and read_u16() changes. Forget a resistor and the current shows it.</p></div><div><h3>It knows what a Pico can take</h3><p>Its pins work at 3.3 V and give 12 mA at most. The app warns you when a circuit asks for more, or when the code uses a pin the Pico does not have.</p></div></div></section>
+
+<section id="works"><h2>What you can simulate</h2>
+<div class="pj-can"><div><h3>Works now</h3><ul><li>Digital pins, pull-ups and Pin.irq()</li><li>ADC and PWM</li><li>I2C and SoftI2C: LCDs, OLEDs and sensors</li><li>SPI output: shift registers and MAX7219 LED matrices</li><li>time_pulse_us(), for example with an HC-SR04</li><li>DHT11, DHT22 and DS18B20 temperature sensors</li><li>NeoPixel LEDs</li><li>Servos, steppers and relays</li><li>The serial monitor, where you can also type to the Pico</li></ul></div><div><h3>Not yet</h3><ul><li>C++ on the Pico</li><li>Wi-Fi and Bluetooth: this is the Pico without wireless</li><li>The second core (_thread)</li><li>TFT screens, SD cards and RFID readers</li><li>Other versions, such as the Pico W and Pico 2</li></ul></div></div>
+<p class="pj-libs">The neopixel, dht, onewire and ds18x20 modules are part of MicroPython, so they work right away. For other libraries, put their .py files next to main.py in the project folder.</p></section>
+
+<section><h2>Projects to start with</h2>
+<div class="pj-cards three"><a class="pj-card" href="/projects/pico-dimmer"><div class="ph"><img src="/img/projects/pico-dimmer.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Raspberry Pi Pico LED dimmer</b><span>A knob sets the brightness of an LED and a button jumps to full. Three basics of the Pico in one short Python program.</span></a>
+<a class="pj-card" href="/projects/esp32-distance-sensor"><div class="ph"><img src="/img/projects/esp32-distance-sensor.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>ESP32 distance sensor</b><span>Measure distance with sound, and learn why the 5 V echo pin should not go straight to an ESP32.</span></a>
+<a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/security-alarm.webp" alt="" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.</span></a></div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Does it work offline?</summary><p>Yes. MicroPython comes with the app, so after the download a Pico project needs no internet at all.</p></details><details><summary>Can I use my own code?</summary><p>Yes. Make a new project for the Raspberry Pi Pico and paste your code into main.py.</p></details><details><summary>Which Pico is it?</summary><p>The original Raspberry Pi Pico with the RP2040 chip, without wireless.</p></details><details><summary>Will it behave exactly like a real Pico?</summary><p>No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.</p></details></div></section>
+
+<section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. Using an Arduino Uno instead? <a href="/arduino-simulator">See the Arduino Uno simulator</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://circuitlabs.ca/</loc></url>
+  <url><loc>https://circuitlabs.ca/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://circuitlabs.ca/download</loc></url>
   <url><loc>https://circuitlabs.ca/esp32-simulator</loc></url>
   <url><loc>https://circuitlabs.ca/arduino-simulator</loc></url>
+  <url><loc>https://circuitlabs.ca/raspberry-pi-pico-simulator</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://circuitlabs.ca/breadboard-simulator</loc></url>
-  <url><loc>https://circuitlabs.ca/projects/</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://circuitlabs.ca/projects/lcd-menu</loc></url>
   <url><loc>https://circuitlabs.ca/projects/led-matrix</loc></url>
   <url><loc>https://circuitlabs.ca/projects/security-alarm</loc></url>
   <url><loc>https://circuitlabs.ca/projects/plant-watering</loc></url>
   <url><loc>https://circuitlabs.ca/projects/esp32-distance-sensor</loc></url>
   <url><loc>https://circuitlabs.ca/projects/esp32-lcd</loc></url>
+  <url><loc>https://circuitlabs.ca/projects/pico-dimmer</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://circuitlabs.ca/terms.html</loc></url>
   <url><loc>https://circuitlabs.ca/privacy.html</loc></url>
 </urlset>
