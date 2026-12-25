@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CircuitLabs - 3D circuit simulator for ESP32 and Arduino Uno</title>
-<meta name="description" content="An offline 3D circuit simulator for Windows. Build on a virtual breadboard and run your own ESP32 or Arduino Uno code on it. Free beta for Windows.">
+<meta name="description" content="An offline 3D circuit simulator for Windows. Build on a virtual breadboard and run your own ESP32, Arduino Uno or Raspberry Pi Pico code on it. Free beta for Windows.">
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/">
-<meta property="og:title" content="Simulate circuits in real time for free"><meta property="og:description" content="A free 3D electronics bench for Windows, with ESP32 and Arduino Uno firmware running on it.">
+<meta property="og:title" content="Simulate circuits in real time for free"><meta property="og:description" content="A free 3D electronics bench for Windows, with ESP32, Arduino Uno and Raspberry Pi Pico code running on it.">
 <meta property="og:image" content="https://circuitlabs.ca/img/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A circuit built in CircuitLabs"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/app-icon-256.png" type="image/png" sizes="256x256">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://circuitlabs.ca/#site","name":"CircuitLabs","alternateName":"circuitlabs.ca","url":"https://circuitlabs.ca/"},{"@type":"Organization","@id":"https://circuitlabs.ca/#org","name":"CircuitLabs","url":"https://circuitlabs.ca/","logo":"https://circuitlabs.ca/brand/app-icon-256.png","email":"circuitlabs.support@gmail.com"},{"@type":"SoftwareApplication","name":"CircuitLabs","url":"https://circuitlabs.ca/","description":"An offline 3D circuit simulator for Windows that runs your own ESP32 and Arduino Uno code on a virtual breadboard.","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"0.3.10","downloadUrl":"https://circuitlabs.ca/download","image":"https://circuitlabs.ca/img/share.jpg","publisher":{"@id":"https://circuitlabs.ca/#org"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CAD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://circuitlabs.ca/#site","name":"CircuitLabs","alternateName":"circuitlabs.ca","url":"https://circuitlabs.ca/"},{"@type":"Organization","@id":"https://circuitlabs.ca/#org","name":"CircuitLabs","url":"https://circuitlabs.ca/","logo":"https://circuitlabs.ca/brand/app-icon-256.png","email":"circuitlabs.support@gmail.com"},{"@type":"SoftwareApplication","name":"CircuitLabs","url":"https://circuitlabs.ca/","description":"An offline 3D circuit simulator for Windows that runs your own ESP32, Arduino Uno and Raspberry Pi Pico code on a virtual breadboard.","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"0.3.11","downloadUrl":"https://circuitlabs.ca/download","image":"https://circuitlabs.ca/img/share.jpg","publisher":{"@id":"https://circuitlabs.ca/#org"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CAD"}}]}</script>
 <link rel="preload" as="image" href="img/cine/uno-plant-watering-b.webp">
 <link rel="stylesheet" href="styles.css?v=fd492ca7d2">
 <script>document.documentElement.classList.add('js')</script>
@@ -33,7 +33,7 @@
     <div class="hero-shot" aria-hidden="true"><img src="img/cine/uno-plant-watering-b.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
     <div class="hero-text wrap">
       <h1>Build, simulate and program real circuits.</h1>
-      <p class="lead">CircuitLabs is a 3D circuit simulator for Windows that works offline. Wire up the parts, run your own ESP32 or Arduino Uno code on them, and find the mistakes before you solder anything.</p>
+      <p class="lead">CircuitLabs is a 3D circuit simulator for Windows that works offline. Wire up the parts, run your own ESP32, Arduino Uno or Raspberry Pi Pico code on them, and find the mistakes before you solder anything.</p>
       <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#app">See the app</a></div>
       <p class="fine">Free beta. No account. Windows 10 and 11, <span style="white-space:nowrap">64-bit.</span> <a href="/download#requirements">Requirements</a></p>
     </div>
@@ -56,7 +56,7 @@
 
     <article class="scene">
       <div class="scene-pic ph"><img src="img/cine/uno-lcd-menu-c.webp" alt="Close-up of an LCD showing the menu entry Blink, 3 of 5" width="1920" height="1080"></div>
-      <div class="scene-text"><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated ESP32 or Arduino Uno. The display shows what your code sends it, and the serial monitor prints what your code prints.</p></div>
+      <div class="scene-text"><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated ESP32 or Arduino Uno. A Raspberry Pi Pico runs your Python. The display shows what your code sends it, and the serial monitor prints what your code prints.</p></div>
       <p class="fact">The text on this display was sent by the sketch.</p>
     </article>
     <article class="scene">
@@ -81,7 +81,7 @@
   <div class="parts-in">
   <div class="wrap parts-head reveal">
     <h2><span id="count">107</span> parts and counting</h2>
-    <p>Boards, sensors, displays, motors and the small stuff in between. <span class="now">95</span> are in the free beta now, with more on the way.</p>
+    <p>Boards, sensors, displays, motors and the small stuff in between. <span class="now">106</span> are in the free beta now, with more on the way.</p>
   </div>
   <div class="wall" id="wall"><div class="belts" id="belts"></div></div>
   <p class="all-btn"><button class="btn ghost" id="all" type="button" aria-expanded="false" aria-controls="wall">See every part</button></p>
@@ -101,10 +101,10 @@
     <details><summary><span>Am I limited to the parts in the app?</span></summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content opens in a later version. Until then, you can already import your own part files.</p></details>
     <details><summary>What does beta mean?</summary><p>The app works, but it is not finished. You may find bugs, and things can change between versions. Save your projects often, and tell us about problems at <a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a>.</p></details>
     <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one shown on the <a href="/download">download page</a>. If they differ, do not run it.</p></details>
-    <details><summary>Which boards can I program?</summary><p>The ESP32 DevKit V1 and the Arduino Uno R3. See what works on each: <a href="/esp32-simulator">ESP32 simulator</a> and <a href="/arduino-simulator">Arduino Uno simulator</a>.</p></details>
+    <details><summary>Which boards can I program?</summary><p>The ESP32 DevKit V1 and the Arduino Uno R3 in C++, and the Raspberry Pi Pico in Python (MicroPython). You can switch a project from one board to another, and the wires move to the matching pins. See what works: <a href="/esp32-simulator">ESP32 simulator</a> and <a href="/arduino-simulator">Arduino Uno simulator</a>.</p></details>
     <details><summary>Do I need a board to build a circuit?</summary><p>No. Batteries, resistors, LEDs, transistors and 555 timers work on their own. More about the <a href="/breadboard-simulator">breadboard simulator</a>.</p></details>
     <details><summary>Will my circuit behave exactly like this in real life?</summary><p>No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware.</p></details>
-    <details><summary>How is it different from Wokwi or Tinkercad?</summary><p>Those are mainly used in a web browser. CircuitLabs is a Windows app that works offline, with a 3D bench and a voltage and current for every part. It has two boards for now and no Wi-Fi simulation. If you need more boards, Wi-Fi, a Mac or Linux, Wokwi is the better choice today.</p></details>
+    <details><summary>How is it different from Wokwi or Tinkercad?</summary><p>Those are mainly used in a web browser. CircuitLabs is a Windows app that works offline, with a 3D bench and a voltage and current for every part. It has three boards for now and no Wi-Fi simulation. If you need more boards, Wi-Fi, a Mac or Linux, Wokwi is the better choice today.</p></details>
     <details><summary>Does it work on Mac or Linux?</summary><p>Not yet. For now, CircuitLabs is a Windows app.</p></details>
   </div>
 </section>
@@ -115,7 +115,7 @@
   <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:circuitlabs.support@gmail.com">circuitlabs.support@gmail.com</a></nav>
   <p>Arduino, ESP32, Wokwi and Tinkercad are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders and screenshots from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
-<script src="data.js?v=9bf4d74b35" defer></script>
+<script src="data.js?v=625b5c8c62" defer></script>
 <script src="traces.js?v=cd7552f92d" defer></script>
 <script src="main.js?v=c2a55a4b0e" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->

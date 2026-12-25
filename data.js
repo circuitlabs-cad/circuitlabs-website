@@ -1,12 +1,12 @@
 // made by build.cjs
 window.SITE = {
- "version": "0.3.10",
+ "version": "0.3.11",
  "shown": 107,
  "setup": {
-  "name": "CircuitLabs-0.3.10-setup.exe",
-  "sha256": "2632a5566e203025a05696ba059f66b2565374365d98656c90f1076b33c85c5b",
-  "mb": 428,
-  "url": "https://github.com/circuitlabs-cad/circuitlabs-downloads/releases/download/v0.3.10/CircuitLabs-0.3.10-setup.exe"
+  "name": "CircuitLabs-0.3.11-setup.exe",
+  "sha256": "a0de0cd66474cd7f597442bba3f47b14c504c57af433353863a5d440759c39c2",
+  "mb": 430,
+  "url": "https://github.com/circuitlabs-cad/circuitlabs-downloads/releases/download/v0.3.11/CircuitLabs-0.3.11-setup.exe"
  },
  "parts": [
   {
@@ -90,6 +90,11 @@ window.SITE = {
    "file": "ws2812b-strip-1m-60.webp"
   },
   {
+   "name": "A4988 stepper driver (Pololu-style)",
+   "category": "Motion",
+   "file": "a4988-driver.webp"
+  },
+  {
    "name": "3-axis accelerometer",
    "category": "Sensors",
    "file": "adxl345-module.webp"
@@ -165,6 +170,11 @@ window.SITE = {
    "file": "dc-motor-130.webp"
   },
   {
+   "name": "Temperature & humidity sensor",
+   "category": "Sensors",
+   "file": "dht11.webp"
+  },
+  {
    "name": "Temperature & humidity sensor (precise)",
    "category": "Sensors",
    "file": "dht22.webp"
@@ -198,6 +208,11 @@ window.SITE = {
    "name": "Digital thermometer (1-Wire)",
    "category": "Sensors",
    "file": "ds18b20.webp"
+  },
+  {
+   "name": "Waterproof temperature probe",
+   "category": "Sensors",
+   "file": "ds18b20-probe.webp"
   },
   {
    "name": "Rotary encoder EC11",
@@ -335,6 +350,16 @@ window.SITE = {
    "file": "lm35.webp"
   },
   {
+   "name": "Load cell (5 kg bar)",
+   "category": "Sensors",
+   "file": "load-cell-5kg.webp"
+  },
+  {
+   "name": "MAX7219 8x8 LED matrix module",
+   "category": "Displays",
+   "file": "max7219-8x8-module.webp"
+  },
+  {
    "name": "6-axis accelerometer + gyro",
    "category": "Sensors",
    "file": "mpu6050-gy521.webp"
@@ -370,6 +395,11 @@ window.SITE = {
    "file": "ntc-10k-3950.webp"
   },
   {
+   "name": "OLED 1.3\" 128x64 I2C (SH1106)",
+   "category": "Displays",
+   "file": "oled-sh1106-13.webp"
+  },
+  {
    "name": "OLED 0.96\" 128x64 I2C (SSD1306)",
    "category": "Displays",
    "file": "oled-ssd1306-096.webp"
@@ -395,6 +425,11 @@ window.SITE = {
    "file": "psu-mb102.webp"
   },
   {
+   "name": "Raspberry Pi Pico",
+   "category": "Boards",
+   "file": "raspberry-pi-pico.webp"
+  },
+  {
    "name": "Reed switch",
    "category": "Switches",
    "file": "reed-switch.webp"
@@ -403,6 +438,11 @@ window.SITE = {
    "name": "5 V regulator",
    "category": "Power",
    "file": "reg-lm7805.webp"
+  },
+  {
+   "name": "Relay module (2 channels, 5 V)",
+   "category": "Outputs",
+   "file": "relay-module-2ch.webp"
   },
   {
    "name": "Relay module (1 channel, 5 V)",
@@ -415,9 +455,19 @@ window.SITE = {
    "file": "rgb-5mm-cc.webp"
   },
   {
+   "name": "Precision real-time clock",
+   "category": "Modules",
+   "file": "rtc-ds3231.webp"
+  },
+  {
    "name": "7-segment display, 1 digit, common cathode",
    "category": "Displays",
    "file": "seg7-1d-cc-056.webp"
+  },
+  {
+   "name": "Servo MG996R (metal gear)",
+   "category": "Motion",
+   "file": "servo-mg996r.webp"
   },
   {
    "name": "Micro servo SG90",
@@ -443,6 +493,11 @@ window.SITE = {
    "name": "Stepper motor 28BYJ-48 (5 V)",
    "category": "Motion",
    "file": "stepper-28byj48.webp"
+  },
+  {
+   "name": "Stepper motor NEMA 17 (17HS4401)",
+   "category": "Motion",
+   "file": "stepper-nema17.webp"
   },
   {
    "name": "Tilt switch",
