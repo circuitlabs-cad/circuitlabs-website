@@ -2,6 +2,7 @@
 window.SITE = {
  "version": "0.4.0",
  "shown": 107,
+ "counter": "https://circuitlabs-downloads.circuitlabs-support.workers.dev",
  "setup": {
   "name": "CircuitLabs-0.4.0-setup.exe",
   "sha256": "024b55eddb00e2ca394add1121a23afc38c606e15b23d754ccbbbcbe0e7c6dc0",

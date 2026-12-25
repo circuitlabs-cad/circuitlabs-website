@@ -18,8 +18,6 @@ const file = (end) => {
   return { name, sha256: sum[0], mb: Math.round(fs.statSync(path.join(root, 'release', name)).size / 1e6), url: DOWNLOAD_BASE && DOWNLOAD_BASE + name };
 };
 const parts = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map(({ name, category, file }) => ({ name, category, file }));
-fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: PARTS_SHOWN, setup: file('setup.exe'), parts }, null, 1)};\n`);
-
 // update.json tells installed copies about this version. Publish it only after the files are on GitHub: people are offered the update at once
 const upd = path.join(__dirname, 'update.json'), { sign } = require(path.join(root, 'tools', 'sign-update.cjs'));
 if (RELEASES) {
@@ -45,7 +43,9 @@ const page = (name, title, about, body) => `<!doctype html>
 <main class="legal">${body.replace(/<h2>(.*?)<\/h2>/, '<h1>$1</h1>')}</main><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics --></body></html>
 `;
 (async () => {
-  const { EULA_TERMS_HTML } = await legal('eula'), { PRIVACY_HTML, PRIVACY_OFFLINE } = await legal('privacy');
+  const { EULA_TERMS_HTML } = await legal('eula'), { PRIVACY_HTML, PRIVACY_OFFLINE, COUNTER } = await legal('privacy');
+  // the download counter's address comes from the legal texts, so the page can't count without the privacy policy saying so
+  fs.writeFileSync(path.join(__dirname, 'data.js'), `// made by build.cjs\nwindow.SITE = ${JSON.stringify({ version, shown: PARTS_SHOWN, counter: COUNTER || undefined, setup: file('setup.exe'), parts }, null, 1)};\n`);
   if (PRIVACY_OFFLINE && PRIVACY_HTML !== PRIVACY_OFFLINE) throw new Error('these are the store texts, not the release ones');
   fs.writeFileSync(path.join(__dirname, 'terms.html'), page('terms', 'Terms of Service', 'The license agreement and terms of service for the CircuitLabs desktop app.', EULA_TERMS_HTML));
   fs.writeFileSync(path.join(__dirname, 'privacy.html'), page('privacy', 'Privacy Policy', 'What CircuitLabs does and does not do with your data. The app has no accounts, ads or analytics.', PRIVACY_HTML));
