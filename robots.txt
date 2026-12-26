@@ -1,14 +1,19 @@
-# Search engines are welcome. Crawlers that collect pages to train AI are not.
+# Crawlers that train AI: welcome to read the pages, slowly, without the big files.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: anthropic-ai
 User-agent: Applebot-Extended
 User-agent: CCBot
-User-agent: Bytespider
 User-agent: Meta-ExternalAgent
 User-agent: Amazonbot
 User-agent: cohere-ai
 User-agent: cohere-training-data-crawler
+Crawl-delay: 10
+Disallow: /video/
+Disallow: /img/motion/
+
+# Bulk collectors: no thanks.
+User-agent: Bytespider
 User-agent: Diffbot
 User-agent: ImagesiftBot
 User-agent: Omgilibot
@@ -17,6 +22,7 @@ User-agent: Timpibot
 User-agent: img2dataset
 Disallow: /
 
+# Search engines and everyone else.
 User-agent: *
 Allow: /
 
