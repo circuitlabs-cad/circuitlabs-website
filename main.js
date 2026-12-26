@@ -270,6 +270,7 @@
     e.preventDefault(); if (!tape.src) { tape.poster = 'img/circuitlabs-video.webp'; tape.src = e.currentTarget.href; }
     film.showModal(); tape.focus({ preventScroll: true }); tape.play().catch(() => {});
   });
+  $('a[href="#free"]').addEventListener('click', () => { $('#free').open = true; }); // the answer is open when you get there
   $('.film-x').addEventListener('click', () => film.close());
   film.addEventListener('click', (e) => { if (e.target === film) film.close(); });
   film.addEventListener('close', () => { tape.pause(); if (tape.ended) tape.currentTime = 0; });
