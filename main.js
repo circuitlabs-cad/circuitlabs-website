@@ -274,6 +274,47 @@
   film.addEventListener('click', (e) => { if (e.target === film) film.close(); });
   film.addEventListener('close', () => { tape.pause(); if (tape.ended) tape.currentTime = 0; });
 
+  // its button leans towards the mouse on springs, the letters a little further, and wobbles back when the mouse leaves
+  const play = $('#play'), mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  play.addEventListener('click', () => play.classList.add('seen'));
+  {
+    const NEAR = 110, spring = () => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }), body = spring(), lim = (v, a, b) => Math.min(b, Math.max(a, v));
+    let bits = null, box = null, mx = 0, my = 0, busy = false, away = true, then = 0;
+    const split = () => { // one piece per letter; a screen reader still hears the whole label
+      const words = play.textContent.trim(), label = document.createElement('span'); label.className = 'letters'; label.setAttribute('aria-hidden', 'true');
+      for (const ch of words) { const s = document.createElement('span'); s.textContent = ch; label.append(s); }
+      play.setAttribute('aria-label', words); play.lastChild.replaceWith(label); bits = [$('svg', play), ...label.children].map((el) => ({ el, cx: 0, cy: 0, ...spring() }));
+    };
+    const measure = () => { // where everything sits at rest
+      const r = play.getBoundingClientRect(); box = { l: r.left - body.x, r: r.right - body.x, t: r.top - body.y, b: r.bottom - body.y };
+      for (const p of bits) { const q = p.el.getBoundingClientRect(); p.cx = q.left + q.width / 2 - body.x - p.x; p.cy = q.top + q.height / 2 - body.y - p.y; }
+    };
+    const aim = () => {
+      const dx = mx - (box.l + box.r) / 2, dy = my - (box.t + box.b) / 2, far = Math.hypot(Math.max(box.l - mx, 0, mx - box.r), Math.max(box.t - my, 0, my - box.b)), pull = away ? 0 : lim(1 - far / NEAR, 0, 1);
+      body.tx = lim(dx * .2, -8, 15) * pull; body.ty = lim(dy * .4, -9, 11) * pull; // never as far as the button next to it
+      for (const p of bits) { const x = mx - p.cx, y = my - p.cy, k = pull * Math.exp(-(x * x) / 2600); p.tx = lim(x * .16, -3, 3) * k; p.ty = lim(y * .4, -7, 7) * k; }
+      return pull > 0;
+    };
+    const move = (o, k, c, h) => { o.vx += ((o.tx - o.x) * k - o.vx * c) * h; o.vy += ((o.ty - o.y) * k - o.vy * c) * h; o.x += o.vx * h; o.y += o.vy * h; return Math.abs(o.tx - o.x) + Math.abs(o.ty - o.y) + (Math.abs(o.vx) + Math.abs(o.vy)) * .05 > .06; };
+    const tick = (t) => {
+      if (!box) measure(); aim(); const n = 4, h = Math.min(.034, Math.max(.004, (t - then) / 1000)) / n; then = t; let on = false;
+      for (let i = 0; i < n; i++) { on = move(body, 210, 11, h); for (const p of bits) if (move(p, 320, 12, h)) on = true; }
+      const rest = !on && !body.tx && !body.ty, at = (o) => rest ? '' : o.x.toFixed(2) + 'px ' + o.y.toFixed(2) + 'px';
+      if (rest) for (const o of [body, ...bits]) o.x = o.y = o.vx = o.vy = 0;
+      play.style.translate = at(body); for (const p of bits) p.el.style.translate = at(p);
+      if (on) requestAnimationFrame(tick); else busy = false;
+    };
+    const go = () => { if (!busy) { busy = true; then = performance.now(); requestAnimationFrame(tick); } };
+    const leave = () => { if (!away) { away = true; if (bits) go(); } };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !mouse.matches || calm.matches) return;
+      const other = e.target.closest?.('a, button'); if ((other && other !== play) || film.open || hero.classList.contains('idle')) return leave();
+      mx = e.clientX; my = e.clientY; if (!bits) split(); if (!box) measure(); away = false; if (aim() || body.x || body.y) go();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave); play.addEventListener('click', leave);
+    addEventListener('scroll', () => { box = null; leave(); }, { passive: true }); addEventListener('resize', () => { box = null; });
+  }
+
   const site = window.SITE;
   if (!site) return;
 

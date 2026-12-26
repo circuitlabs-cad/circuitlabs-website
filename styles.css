@@ -159,7 +159,16 @@ html:not(.live) .win { display: none; } .live .win { opacity: 0; } .live :is(.pa
 .ask::backdrop { background: rgba(6, 7, 9, .66); } .ask[open] { animation: ask 220ms var(--ease); } @keyframes ask { from { opacity: 0; transform: translateY(12px); } }
 .ask h2 { font-size: 26px; margin-bottom: 14px; } .ask p { font-size: 16px; margin-top: 12px; } .ask-btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 /* the launch video */
-.play { gap: 10px; }
+.play { position: relative; gap: 10px; } .play svg { flex: none; } .letters { white-space: pre; } .letters span { display: inline-block; }
+/* a touch screen has no mouse to lean towards: a new-notification dot and a soft ring instead, until the video has been opened */
+@media (hover: none), (pointer: coarse) {
+  .play:not(.seen)::before, .play:not(.seen)::after { content: ''; position: absolute; pointer-events: none; }
+  .play:not(.seen)::before { top: -6px; right: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--s0); animation: dot 2.6s ease-in-out infinite; }
+  .play:not(.seen)::after { inset: -1px; border: 2px solid var(--accent); border-radius: 8px; opacity: 0; animation: ring 2.6s ease-out infinite; }
+  .idle .play::before, .idle .play::after { animation: none !important; }
+}
+@keyframes dot { 0%, 26%, 100% { transform: none; } 9% { transform: scale(1.4); } 17% { transform: scale(1.05); } }
+@keyframes ring { 0% { opacity: .85; transform: none; } 42%, 100% { opacity: 0; transform: scale(1.05, 1.4); } }
 .film { width: min(1240px, 100vw - 32px, (100vh - 136px) * 16 / 9); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0c0e11; box-shadow: 0 0 0 1px var(--bd2), 0 40px 120px rgba(0, 0, 0, .7); } .film video:focus-visible { outline: none; }
 .film::backdrop { background: rgba(6, 7, 9, .84); } .film[open] { animation: ask 220ms var(--ease); }
