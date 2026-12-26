@@ -258,10 +258,21 @@
     if (saver) return;
     if (live && now < .2) { await quiet(); stage.classList.add('warm'); await pause(900); stage.classList.remove('warm'); }
     if (able) for (const m of [...turns, ...moves]) { await quiet(); if (live) await m.prep(); }
-    const wall = $('.belts img'); while (wall.length) { await quiet(); await Promise.all(wall.splice(0, 12).map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })); } // the parts further down
+    const wall = $$('.belts img'); while (wall.length) { await quiet(); await Promise.all(wall.splice(0, 12).map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })); } // the parts further down
     const box = $('#wall'); if (live && now < .2 && box) { box.parentNode.style.height = box.parentNode.offsetHeight + 'px'; box.classList.add('early'); await pause(500); box.classList.remove('early'); box.parentNode.style.height = ''; }
   };
   if (document.readyState === 'complete') ahead(); else addEventListener('load', ahead);
+
+  // the launch video: nothing of it is fetched before the click
+  const film = $('#film'), tape = $('video', film);
+  $('#play').addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !film.showModal) return;
+    e.preventDefault(); if (!tape.src) { tape.poster = 'img/circuitlabs-video.webp'; tape.src = e.currentTarget.href; }
+    film.showModal(); tape.focus({ preventScroll: true }); tape.play().catch(() => {});
+  });
+  $('.film-x').addEventListener('click', () => film.close());
+  film.addEventListener('click', (e) => { if (e.target === film) film.close(); });
+  film.addEventListener('close', () => { tape.pause(); if (tape.ended) tape.currentTime = 0; });
 
   const site = window.SITE;
   if (!site) return;

@@ -158,6 +158,13 @@ html:not(.live) .win { display: none; } .live .win { opacity: 0; } .live :is(.pa
 .ask { width: min(540px, 100% - 32px); max-height: calc(100% - 32px); padding: 32px; border: 1px solid var(--glass-line); border-radius: 14px; background: rgba(24, 27, 32, .9); color: var(--t1); box-shadow: var(--glass-edge), 0 40px 120px rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); overscroll-behavior: contain; }
 .ask::backdrop { background: rgba(6, 7, 9, .66); } .ask[open] { animation: ask 220ms var(--ease); } @keyframes ask { from { opacity: 0; transform: translateY(12px); } }
 .ask h2 { font-size: 26px; margin-bottom: 14px; } .ask p { font-size: 16px; margin-top: 12px; } .ask-btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+/* the launch video */
+.play { gap: 10px; }
+.film { width: min(1240px, 100vw - 32px, (100vh - 136px) * 16 / 9); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0c0e11; box-shadow: 0 0 0 1px var(--bd2), 0 40px 120px rgba(0, 0, 0, .7); } .film video:focus-visible { outline: none; }
+.film::backdrop { background: rgba(6, 7, 9, .84); } .film[open] { animation: ask 220ms var(--ease); }
+.film-x { position: absolute; right: 0; top: -54px; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 1px solid var(--bd2); border-radius: 50%; background: rgba(35, 39, 45, .8); color: var(--t1); cursor: pointer; transition: background 120ms; } .film-x:hover { background: #2b3037; }
+html:has(.film[open]) { overflow: hidden; scrollbar-gutter: stable; }
 #dl-send { width: 100%; margin-top: 14px; }
 summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; } summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--t3); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 200ms var(--ease); } [open] > summary::after { transform: translateY(4px) rotate(225deg); } .faq summary { font-size: 18px; } summary:hover { color: var(--atext); }
