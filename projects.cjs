@@ -315,7 +315,7 @@ for (const p of PROJECTS) {
 <div class="pj-how">${p.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
 
 <section><h2>Parts</h2>
-<ul class="pj-parts">${parts.map((q) => `<li><img src="/img/parts/${q.file}" alt="" width="420" height="420" loading="lazy"><span>${esc(q.name)}</span></li>`).join('')}</ul></section>
+<ul class="pj-parts">${parts.map((q) => `<li><img src="/img/parts/${q.file}" alt="3D model of ${esc(q.name)}" width="420" height="420" loading="lazy"><span>${esc(q.name)}</span></li>`).join('')}</ul></section>
 
 <section><h2>Wiring</h2>
 <div class="pj-wire"><div class="ph"><img src="/img/projects/${p.pics}-wiring.webp" alt="Wiring: ${esc(p.title)}" width="1920" height="1080" loading="lazy"></div>
