@@ -2,13 +2,14 @@
 // preview in the private hub (server/downloads/hub.html). The posts themselves are kept by our server, so a new website never touches them.
 (() => {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const TAB = ' target="_blank" rel="noopener"'; // links to a full address open in a new tab
   // `code`, **bold**, [words](address) and plain addresses. Everything is escaped first, so a post can never add its own HTML
   const inline = (s) => esc(s).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)|(https?:\/\/(?:(?!&(?:quot|lt|gt);)[^\s])+)/g, (m, code, bold, words, to, bare) => {
     if (code !== undefined) return `<code>${code}</code>`;
     if (bold !== undefined) return `<strong>${bold}</strong>`;
-    if (words !== undefined) return `<a href="${to}">${words}</a>`;
+    if (words !== undefined) return `<a href="${to}"${to[0] === '/' ? '' : TAB}>${words}</a>`;
     const end = /[.,;:!?)]*$/.exec(bare)[0], url = bare.slice(0, bare.length - end.length);
-    return `<a href="${url}">${url}</a>${end}`;
+    return `<a href="${url}"${TAB}>${url}</a>${end}`;
   });
   // a line that is only a picture or only an address (and maybe its place) stands on its own: a picture, a video or a card
   const ALONE = /^(?:!\[([^\]]*)\]\(pic:([0-9a-f]{24}) (\d{1,4})x(\d{1,4})\)|(https?:\/\/[^\s/]+\S*))(?: (left|middle|right))?$/;
@@ -37,7 +38,7 @@
     const v = video(url), k = links?.[url] ?? {}, shot = k.pic ? `<img src="${from}/${esc(k.pic)}.webp" alt="Preview of ${esc(k.title || 'this link')}" loading="lazy">` : '';
     if (v) return fig('post-video' + (v.short ? ' short' : ''), `<a href="https://www.youtube.com/watch?v=${v.id}${v.start ? '&amp;t=' + v.start : ''}" data-video="${v.id}" data-start="${v.start}" aria-label="Play ${esc(k.title || 'video')}">${shot}<i></i></a><figcaption>${k.title ? esc(k.title) + ' · ' : ''}Plays from YouTube</figcaption>`);
     let site = url; try { site = new URL(url).hostname.replace(/^www\./, ''); } catch { /* as it is */ }
-    return fig('post-link', `<a href="${esc(url)}">${shot}<span><b>${esc(k.title || url.replace(/^https?:\/\/(www\.)?/, ''))}</b>${k.about ? `<span>${esc(k.about)}</span>` : ''}<small>${esc(site)}</small></span></a>`);
+    return fig('post-link', `<a href="${esc(url)}"${TAB}>${shot}<span><b>${esc(k.title || url.replace(/^https?:\/\/(www\.)?/, ''))}</b>${k.about ? `<span>${esc(k.about)}</span>` : ''}<small>${esc(site)}</small></span></a>`);
   };
   const piece = (block, from, links, i) => {
     if (/^```/.test(block)) return `<pre><code>${esc(block.replace(/^```.*\n?/, '').replace(/\n?```\s*$/, ''))}</code></pre>`;
