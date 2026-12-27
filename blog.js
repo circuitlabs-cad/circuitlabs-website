@@ -54,29 +54,30 @@
   };
   const body = (text, from, links) => blocks(text).map((b, i) => piece(b, from, links, i)).join('\n');
   const date = (at) => new Date(at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Toronto' });
-  const post = (p, from) => `<article class="post" id="${esc(p.slug)}"><p class="post-when">${esc(p.kind)} · <time datetime="${new Date(p.at).toISOString()}">${date(p.at)}</time></p><h2><a href="#${esc(p.slug)}">${esc(p.title)}</a></h2>\n${body(p.text, from, p.links)}</article>`;
+  // brand/logo-mark.svg in a circle; drawn here because the hub may not load files
+  const FACE = '<svg viewBox="-7 -7 38 38" width="46" height="46" aria-hidden="true"><circle cx="12" cy="12" r="18.5" fill="#0d0e11" stroke="#3a414b"/><path d="M0.47 7.83L4.61 3.81V20.18L0.47 16.03Z" fill="#6686DF"/><path d="M4.61 3.81H18.45V7.91H10.89L9.45 9.35V14.65L10.89 16.09H18.45V20.18H4.61Z" fill="#7398FD"/><path d="M11.25 9.53H18.47V14.31H11.25Z" fill="#747474"/><path d="M18.47 9.53H23.56V14.31H18.47Z" fill="#B0B0B0"/></svg>';
+  const post = (p, from) => `<article class="post" id="${esc(p.slug)}"><div class="post-by">${FACE}<div><b>CircuitLabs Team</b><span class="post-when">${esc(p.kind)} · <time datetime="${new Date(p.at).toISOString()}">${date(p.at)}</time></span></div></div><h2><a href="#${esc(p.slug)}">${esc(p.title)}</a></h2>\n${body(p.text, from, p.links)}</article>`;
   const list = (posts, from) => posts.map((p) => post(p, from)).join('\n') || '<p class="lead">No posts yet.</p>';
   const stamp = (posts) => `${posts.length}-${Math.max(0, ...posts.map((p) => p.edited))}`; // changes with every new, edited or removed post
   const BLOG = { ALONE, blocks, body, date, list, stamp };
   if (typeof module === 'object') { module.exports = BLOG; return; }
   window.BLOG = BLOG;
 
-  // the page: the newest posts from the server; without it, the copy that came with the page stays
+  // the page: grey shapes until the server has answered (blog.html adds .ready by itself after 4 seconds), then the newest posts; without the server, the copy that came with the page
   const box = document.getElementById('posts'), more = document.getElementById('older'); if (!box || !more) return;
   const FIRST = 10; let all = false;
   const asked = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; } };
   const cut = () => { const l = [...box.children], a = asked(); if (l.indexOf(a) >= FIRST) all = true; l.forEach((e, i) => { e.hidden = !all && i >= FIRST; }); more.hidden = all || l.length <= FIRST; };
+  const soft = () => { for (const i of box.querySelectorAll('.post img')) if (!i.complete) { i.classList.add('load'); i.onload = i.onerror = () => i.classList.remove('load'); } }; // a picture is a grey shape until it is there
   const go = () => { cut(); const a = asked(); if (a && box.contains(a)) a.scrollIntoView(); };
   more.onclick = () => { all = true; cut(); box.children[FIRST]?.querySelector('a')?.focus(); };
   // nothing is loaded from YouTube until someone presses play (the privacy policy says so)
   box.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[data-video]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
     const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0${+a.dataset.start ? '&start=' + a.dataset.start : ''}`;
-    f.title = a.getAttribute('aria-label').replace(/^Play /, ''); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; a.replaceWith(f); f.focus();
+    f.title = a.getAttribute('aria-label').replace(/^Play /, ''); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.className = 'load'; f.onload = () => { f.className = ''; }; a.replaceWith(f); f.focus();
   });
+  const show = (posts) => { if (posts && stamp(posts) !== box.dataset.stamp) box.innerHTML = list(posts, box.dataset.from); box.classList.add('ready'); soft(); go(); };
   addEventListener('hashchange', go); cut();
-  fetch(box.dataset.from, { cache: 'no-store' }).then((r) => r.ok ? r.json() : Promise.reject(new Error(String(r.status)))).then((posts) => {
-    if (stamp(posts) === box.dataset.stamp) return;
-    box.innerHTML = list(posts, box.dataset.from); go();
-  }).catch(() => { /* the copy stays */ });
+  fetch(box.dataset.from, { cache: 'no-store' }).then((r) => r.ok ? r.json() : Promise.reject(new Error(String(r.status)))).then(show, () => show());
 })();

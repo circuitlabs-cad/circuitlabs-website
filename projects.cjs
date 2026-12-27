@@ -383,9 +383,10 @@ ${faqSection(s.faq)}
   fs.writeFileSync(path.join(__dirname, 'blog.html'), page({
     url: '/blog', title: 'Blog: updates and devlogs', about: 'News about CircuitLabs, the free 3D circuit simulator for Windows: new versions, devlogs and notes on what comes next.', image: '/img/circuitlabs-3d-circuit-simulator.jpg',
     ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'CircuitLabs blog', url: SITE + '/blog', publisher: ORG, blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: new Date(p.at).toISOString(), dateModified: new Date(p.edited).toISOString(), url: `${SITE}/blog#${p.slug}`, author: ORG })) },
-    body: `<div class="pj-list"><h1>Blog</h1><p class="lead">New versions, devlogs and notes on what comes next.</p></div>
-<div id="posts" data-from="${from}" data-stamp="${BLOG.stamp(posts)}">${BLOG.list(posts, from)}</div><button type="button" class="btn ghost" id="older" hidden>Older posts</button>`,
-  }).replace('</body>', `<script src="/blog.js?v=${stamp('blog.js')}" defer></script>\n</body>`));
+    body: `<div class="blog"><div class="pj-list"><h1>Blog</h1><p class="lead">New versions, devlogs and notes on what comes next.</p></div>
+<script>document.documentElement.classList.add('js'); setTimeout(() => document.getElementById('posts').classList.add('ready'), 4000)</script>
+<div id="posts" data-from="${from}" data-stamp="${BLOG.stamp(posts)}">${BLOG.list(posts, from)}</div><div class="ghosts" aria-hidden="true">${'<div class="post"><div class="post-by"><i></i><div><i></i><i></i></div></div><i></i><i></i><i></i><i></i><i></i></div>'.repeat(2)}</div><button type="button" class="btn ghost" id="older" hidden>Older posts</button></div>`,
+  }).replace('</body>', `<script src="/blog.js?v=${stamp('blog.js')}" defer onerror="document.getElementById('posts').classList.add('ready')"></script>\n</body>`));
 }
 fs.writeFileSync(path.join(__dirname, '404.html'), page({
   url: '/404', title: 'Page not found', about: 'This page does not exist.', image: '/img/circuitlabs-3d-circuit-simulator.jpg', ld: ORG,
