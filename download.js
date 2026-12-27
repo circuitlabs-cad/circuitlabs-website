@@ -10,9 +10,11 @@
   const note = $('#dl-note');
   if (!/Windows/.test(navigator.userAgent)) {
     note.textContent = 'CircuitLabs runs on Windows PCs, so open this page on yours to install it.';
-    const send = $('#dl-send'), link = location.href.split('#')[0]; send.hidden = false;
+    const send = $('#dl-send'), link = 'https://circuitlabs.ca/download'; send.hidden = false;
+    // phones and tablets can't run the file, so sending the page is their only button (styles.css hides the download)
+    if (document.documentElement.classList.contains('phone')) { send.textContent = 'Send to my PC'; send.className = 'btn big-btn'; }
     send.addEventListener('click', async () => {
-      try { if (navigator.share) await navigator.share({ title: 'CircuitLabs', url: link }); else { await navigator.clipboard.writeText(link); send.textContent = 'Link copied'; } }
+      try { if (navigator.share) await navigator.share({ title: 'CircuitLabs', url: link }); else { await navigator.clipboard.writeText(link); send.textContent = 'Link copied'; note.textContent = 'Send it to yourself, then open it on your PC.'; } }
       catch (e) { if (e.name !== 'AbortError') note.textContent = 'Open this address on your PC: ' + link; }
     });
   }
