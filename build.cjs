@@ -11,7 +11,7 @@ const PARTS_SHOWN = 107;
 // the version of the terms shown on the website; terms.html is only made again when this matches src/legal/eula.ts
 const TERMS_ONLINE = '2.3';
 // the same for the privacy policy: raise it to 2.7 together with the app version that counts copies in use (electron/usage.cjs)
-const PRIVACY_ONLINE = '2.7';
+const PRIVACY_ONLINE = '2.8';
 
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const DOWNLOAD_BASE = RELEASES && `${RELEASES}/releases/download/v${version}/`;
