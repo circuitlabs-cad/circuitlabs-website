@@ -69,6 +69,14 @@ const page = (name, title, about, body) => `<!doctype html>
     });
     fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|data\.js|main\.js|traces\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
   }
+  // the blog's posts are kept by our server; the page gets a copy for search engines and for when the server can't be reached, and so does this PC
+  const copy = path.join(__dirname, '../server/downloads/blog-posts.json'), old = fs.existsSync(copy) ? JSON.parse(fs.readFileSync(copy, 'utf8')) : [];
+  try {
+    const r = await fetch(COUNTER + '/blog', { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error('status ' + r.status);
+    const posts = await r.json(), gone = old.filter((p) => !posts.some((q) => q.id === p.id));
+    if (gone.length) fs.writeFileSync(path.join(root, 'backup', `blog-posts-removed-${Date.now()}.json`), JSON.stringify(gone, null, 1)); // taken off the site since the last time
+    fs.writeFileSync(copy, JSON.stringify(posts, null, 1) + '\n'); console.log(`blog posts: ${posts.length}`);
+  } catch (e) { console.log(`NOTE: the blog posts could not be read (${e.message}). The page keeps the ${old.length} of last time and still loads new ones by itself.`); if (!fs.existsSync(copy)) fs.writeFileSync(copy, '[]\n'); }
   require('./projects.cjs'); // the project pages, with the code and names of this version's examples
   // every page counts its visits (see server/downloads and the privacy policy), unless the browser asks not to
   fs.writeFileSync(path.join(__dirname, 'visit.js'), !COUNTER ? '// off\n' : fs.readFileSync(path.join(__dirname, '../server/downloads/visit.js'), 'utf8').replace('__COUNTER__', COUNTER));

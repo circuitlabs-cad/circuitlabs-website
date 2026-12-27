@@ -254,7 +254,7 @@ const page = ({ url, title, about, image, ld, body }) => `<!doctype html>
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="stylesheet" href="/styles.css?v=${stamp('styles.css')}"><link rel="stylesheet" href="/projects.css?v=${stamp('projects.css')}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -263,7 +263,7 @@ const page = ({ url, title, about, image, ld, body }) => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -271,7 +271,7 @@ ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
   <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
@@ -376,6 +376,17 @@ ${faqSection(s.faq)}
 <section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. ${esc(s.other[1])} <a href="/${s.other[0]}">${esc(s.other[2])}</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
   }));
 }
+// the blog: the posts are written in the private hub and kept by our server. blog.js loads the newest; the copy here is for search engines
+{
+  const m = { exports: {} }; new Function('module', fs.readFileSync(path.join(__dirname, 'blog.js'), 'utf8'))(m);
+  const BLOG = m.exports, posts = JSON.parse(fs.readFileSync(path.join(root, 'server', 'downloads', 'blog-posts.json'), 'utf8')), from = /COUNTER = '(https:[^']+)'/.exec(fs.readFileSync(path.join(root, 'src', 'legal', 'common.ts'), 'utf8'))[1] + '/blog';
+  fs.writeFileSync(path.join(__dirname, 'blog.html'), page({
+    url: '/blog', title: 'Blog: updates and devlogs', about: 'News about CircuitLabs, the free 3D circuit simulator for Windows: new versions, devlogs and notes on what comes next.', image: '/img/circuitlabs-3d-circuit-simulator.jpg',
+    ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'CircuitLabs blog', url: SITE + '/blog', publisher: ORG, blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: new Date(p.at).toISOString(), dateModified: new Date(p.edited).toISOString(), url: `${SITE}/blog#${p.slug}`, author: ORG })) },
+    body: `<div class="pj-list"><h1>Blog</h1><p class="lead">New versions, devlogs and notes on what comes next.</p></div>
+<div id="posts" data-from="${from}" data-stamp="${BLOG.stamp(posts)}">${BLOG.list(posts, from)}</div><button type="button" class="btn ghost" id="older" hidden>Older posts</button>`,
+  }).replace('</body>', `<script src="/blog.js?v=${stamp('blog.js')}" defer></script>\n</body>`));
+}
 fs.writeFileSync(path.join(__dirname, '404.html'), page({
   url: '/404', title: 'Page not found', about: 'This page does not exist.', image: '/img/circuitlabs-3d-circuit-simulator.jpg', ld: ORG,
   body: '<div class="pj-list"><h1>This page does not exist</h1><p class="lead">The link may be old or mistyped.</p><div class="actions" style="margin:28px 0 80px"><a class="btn" href="/">Go to the main page</a><a class="btn ghost" href="/projects/">See the projects</a></div></div>',
@@ -383,7 +394,7 @@ fs.writeFileSync(path.join(__dirname, '404.html'), page({
 
 // tools/page-dates.json remembers what every page said and since when; a page keeps its date until its own words, links or pictures change
 const DATES = path.join(root, 'tools', 'page-dates.json'), dates = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, 'utf8')) : {}, today = new Date().toLocaleDateString('en-CA');
-const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
+const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/blog', 'blog.html'], ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${PAGES.map(([url, file]) => {
   const html = fs.readFileSync(path.join(__dirname, file), 'utf8'), says = (html.match(/<title>[^<]*|<meta name="description"[^>]*/g) ?? []).join() + (html.match(/<main[\s\S]*<\/main>/) ?? [''])[0].replace(/\?v=\w+/g, '');
   const hash = require('crypto').createHash('sha256').update(says).digest('hex').slice(0, 16), old = dates[url];
