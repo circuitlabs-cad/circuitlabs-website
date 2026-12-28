@@ -553,6 +553,13 @@
   "file": "oled-0-96-128x64-i2c-ssd1306.webp"
  },
  {
+  "id": "tft-ili9341-28",
+  "name": "TFT 2.8\" 240x320 SPI touch (ILI9341)",
+  "category": "Displays",
+  "origin": "bundle",
+  "file": "tft-2-8-240x320-spi-touch-ili9341.webp"
+ },
+ {
   "id": "opto-pc817",
   "name": "Optocoupler PC817",
   "category": "ICs",

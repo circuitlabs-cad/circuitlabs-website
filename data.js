@@ -406,6 +406,11 @@ window.SITE = {
    "file": "oled-0-96-128x64-i2c-ssd1306.webp"
   },
   {
+   "name": "TFT 2.8\" 240x320 SPI touch (ILI9341)",
+   "category": "Displays",
+   "file": "tft-2-8-240x320-spi-touch-ili9341.webp"
+  },
+  {
    "name": "Optocoupler PC817",
    "category": "ICs",
    "file": "optocoupler-pc817.webp"

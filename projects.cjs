@@ -17,13 +17,13 @@ const PROJECTS = [
     names: { potentiometer: 'Potentiometer, 10 kΩ', resistor: 'Resistor, 220 Ω', led: 'Red LED, 5 mm' },
     wiring: [['LED', 'Long leg', 'D9, through 220 Ω'], ['LED', 'Short leg', 'GND'], ['Potentiometer', 'Left pin', 'GND'], ['Potentiometer', 'Middle pin', 'A0'], ['Potentiometer', 'Right pin', '5V']],
     short: ['The shortest blink code', 'Only want to blink the LED on the board? This is all you need, and nothing has to be wired.', '#include <Arduino.h>\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);  // on\n  delay(1000);                      // wait a second\n  digitalWrite(LED_BUILTIN, LOW);   // off\n  delay(1000);\n}'],
-    prints: 'Uno ready\nKnob: 2.49 V', tryIt: 'Then turn the knob and watch the voltage, or change 500 to 100 to blink faster.',
+    prints: 'Uno ready\nKnob: 2.49 V', tryIt: 'Turn the knob and watch the voltage, or change 500 to 100 to blink faster.',
     faq: [['Why does the LED need a resistor?', 'It limits the current. Without it, the LED and the Arduino pin carry more current than they are made for. 220 Ω is a common choice at 5 V.'],
       ['My LED does not light up. Why?', 'It is probably the wrong way round. The long leg goes towards pin 9, the short leg to GND. Then check that every leg sits in the right row.']],
   },
   {
     slug: 'ultrasonic-sensor', pics: 'arduino-ultrasonic-sensor-hc-sr04', example: 'uno-distance', name: 'Ultrasonic distance sensor', title: 'Arduino ultrasonic sensor: HC-SR04 wiring and code',
-    about: 'Measure distance with an Arduino Uno and an HC-SR04 ultrasonic sensor. Four wires, short code without a library, and a free simulator to try it in.',
+    about: 'Wire an HC-SR04 to an Arduino Uno and print the distance in centimetres. Four wires, pulseIn() instead of a library, and a simulator to test it in.',
     lead: 'Measure distance in centimetres with four wires and no library.',
     pic: 'An HC-SR04 ultrasonic sensor on a breadboard, wired to an Arduino Uno',
     how: [['Send a ping', 'A 10 microsecond pulse on TRIG makes the sensor send out a short burst of sound.'],
@@ -31,14 +31,14 @@ const PROJECTS = [
       ['Turn time into distance', 'Sound needs about 58 microseconds for every centimetre, there and back. Divide by 58 and you have the distance.']],
     names: { 'hc-sr04': 'Ultrasonic sensor, HC-SR04' },
     wiring: [['HC-SR04', 'VCC', '5V'], ['HC-SR04', 'TRIG', 'D9'], ['HC-SR04', 'ECHO', 'D10'], ['HC-SR04', 'GND', 'GND']],
-    prints: 'Distance sensor ready\ndistance: 25.0 cm', tryIt: 'Then select the sensor and change its distance.',
+    prints: 'Distance sensor ready\ndistance: 25.0 cm', tryIt: 'Select the sensor, move the object closer and watch the centimetres drop.',
     faq: [['How far can an HC-SR04 measure?', 'From about 2 cm to 4 m, with something hard and flat in front of it.'],
       ['Why does it print "out of range"?', 'No echo came back in time. The object may be too far away, soft like a curtain, or turned at an angle. Also check that TRIG and ECHO are not swapped.'],
       ['Can I use it with an ESP32?', 'Yes, but its echo pin gives 5 V and an ESP32 pin is made for 3.3 V. <a href="/projects/esp32-distance-sensor">The ESP32 version</a> adds two resistors for that.']],
   },
   {
     slug: 'temperature-fan', pics: 'arduino-temperature-sensor-controlled-fan', example: 'uno-temperature-fan', name: 'Temperature-controlled fan', title: 'Arduino temperature sensor that controls a fan',
-    about: 'Read a temperature sensor with an Arduino Uno and set the speed of a fan with a MOSFET and PWM. Wiring, full code and a free simulator.',
+    about: 'Let an Arduino Uno speed up a fan as the room gets warmer, with a thermistor, a MOSFET and PWM. Wiring table and code, and why a motor needs a diode.',
     lead: 'The warmer it gets, the faster the fan spins. A switch turns it off.',
     pic: 'A MOSFET on a breadboard driving a small DC motor, with an Arduino Uno behind it',
     how: [['Read the temperature', 'The thermistor changes its resistance with heat. Together with a 10 kΩ resistor it gives A1 a voltage, and the sketch turns that into degrees.'],
@@ -46,14 +46,14 @@ const PROJECTS = [
       ['Protect the Uno', 'The motor runs on its own batteries and a MOSFET switches it. The diode catches the voltage spike when the motor turns off.']],
     names: { 'ntc-10k-3950': 'Thermistor, 10 kΩ NTC', 'slide-switch-spdt': 'Slide switch', 'nmos-irlz44n': 'MOSFET, IRLZ44N', 'diode-1n4007': 'Diode, 1N4007', 'dc-motor-130': 'DC motor (the fan)', 'battery-4xaa': '4x AA battery pack' }, ohms: { R1: 'Resistor, 100 Ω', R2: 'Resistor, 10 kΩ' },
     wiring: [['Thermistor', 'One side', '5V'], ['Thermistor', 'Other side', 'A1'], ['10 kΩ resistor', 'One end', 'A1'], ['10 kΩ resistor', 'Other end', 'GND'], ['Slide switch', 'Middle pin', 'D4'], ['Slide switch', 'Outer pin', 'GND'], ['MOSFET', 'Gate', 'D9, through 100 Ω'], ['MOSFET', 'Drain', 'Motor -'], ['MOSFET', 'Source', 'GND'], ['Diode', 'Stripe', 'AA pack +'], ['Diode', 'Other end', 'Motor -'], ['Motor', '+', 'AA pack +'], ['AA pack', '-', 'GND']],
-    prints: 'Temperature: 31.8 C  Switch: on  Fan: 44%', tryIt: 'Then select the thermistor and change its temperature.',
+    prints: 'Temperature: 31.8 C  Switch: on  Fan: 44%', tryIt: 'Heat the thermistor to 40 °C and the fan reaches full speed.',
     faq: [['Can I use a DHT11 or LM35 instead?', 'Yes. Replace what is inside readCelsius() with the code for your sensor. The rest stays the same.'],
       ['Can I connect the motor straight to a pin?', 'No. An Arduino pin can give a few hundredths of an amp and a motor needs far more. That is what the MOSFET is for.'],
       ['Does it work with a 12 V computer fan?', 'Yes, with a 12 V supply in place of the AA pack. Connect the minus of that supply to GND and never connect its plus to a pin of the Arduino.']],
   },
   {
     slug: 'lcd-menu', pics: 'arduino-uno-lcd-menu-potentiometer', example: 'uno-lcd-menu', name: 'LCD menu with a knob', title: 'Arduino Uno LCD menu with a potentiometer',
-    about: 'Build an LCD menu for the Arduino Uno and control it with one knob. Wiring, full code and a free simulator to try it in.',
+    about: 'Scroll through an LCD menu on an Arduino Uno by turning one potentiometer. I2C wiring for a 16x2 display and code you can reuse for your own menu.',
     lead: 'One knob, one 16x2 display and five ways to drive an LED. A small menu you can reuse in your own projects.',
     pic: 'A 16x2 I2C LCD showing the menu entry Fade, 4 of 5, wired to an Arduino Uno',
     how: [['Turn to browse', 'The knob gives A0 a voltage between 0 and 5 V. The sketch splits that range into five menu entries.'],
@@ -68,7 +68,7 @@ const PROJECTS = [
   },
   {
     slug: 'led-matrix', pics: 'arduino-8x8-rgb-led-matrix-fastled', example: 'uno-led-matrix', name: '8x8 LED matrix animations', title: 'Arduino Uno 8x8 RGB LED matrix with FastLED',
-    about: 'Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Wiring, full code and a free simulator to try it in.',
+    about: 'Animate 64 RGB LEDs from one Arduino Uno pin with FastLED. Three animations, the zigzag row order explained, and a current limit that keeps USB safe.',
     lead: 'Pulsing rings, falling rain and a bouncing dot on 64 RGB LEDs, all from a single data pin.',
     pic: 'An 8x8 RGB LED matrix showing coloured rings, driven by an Arduino Uno',
     how: [['One wire for 64 LEDs', 'Each LED keeps the first colour it receives and passes the rest on to the next one.'],
@@ -83,7 +83,7 @@ const PROJECTS = [
   },
   {
     slug: 'security-alarm', pics: 'arduino-pir-motion-sensor-alarm', example: 'uno-security-alarm', name: 'Night-time security alarm', title: 'Arduino Uno security alarm with a PIR motion sensor',
-    about: 'Build a night-time alarm with an Arduino Uno, a PIR motion sensor, a door switch and a buzzer. Wiring, full code and a free simulator.',
+    about: 'An Arduino Uno alarm that arms itself in the dark. How to connect a PIR motion sensor, a magnetic door switch, a light sensor and a buzzer with a transistor.',
     lead: 'It arms itself when the lights go out, then sounds a buzzer if something moves or the door opens.',
     pic: 'An alarm on a breadboard with a PIR motion sensor, a light sensor, a buzzer and an Arduino Uno',
     how: [['Darkness arms it', 'The light sensor module tells the Uno when the room is dark. In daylight the alarm stays off.'],
@@ -97,7 +97,7 @@ const PROJECTS = [
   },
   {
     slug: 'plant-watering', pics: 'arduino-automatic-plant-watering-system', example: 'uno-plant-watering', name: 'Automatic plant watering', title: 'Arduino Uno automatic plant watering system',
-    about: 'Water a plant automatically with an Arduino Uno, a soil moisture sensor and a relay. Wiring, full code and a free simulator.',
+    about: 'Water a plant automatically with an Arduino Uno, a soil moisture sensor and a relay for the pump. Includes switches to set how dry is too dry.',
     lead: 'A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.',
     pic: 'A relay module switching a pump motor, with a soil moisture sensor and an Arduino Uno behind it',
     how: [['Measure the soil', 'The drier the soil, the higher the reading on A0: about 250 when wet, 1023 when bone dry.'],
@@ -112,21 +112,21 @@ const PROJECTS = [
   },
   {
     slug: 'esp32-distance-sensor', pics: 'esp32-hc-sr04-ultrasonic-distance-sensor', board: 'esp32', example: 'distance-hcsr04', name: 'ESP32 distance sensor', title: 'ESP32 with an HC-SR04 ultrasonic distance sensor',
-    about: 'Connect an HC-SR04 to an ESP32 safely, with two resistors for its 5 V echo. Wiring, full code and a free simulator to try it in.',
+    about: 'Connect an HC-SR04 to an ESP32 safely. Its echo pin gives 5 V, so two resistors bring that down to 3.3 V. Pin list and Arduino code included.',
     lead: 'Measure distance with sound, and learn why the 5 V echo pin should not go straight to an ESP32.',
     pic: 'An HC-SR04 ultrasonic sensor on a breadboard next to an ESP32',
-    how: [['Send a ping', 'A 10 microsecond pulse on TRIG makes the sensor send out a short burst of sound.'],
-      ['Time the echo', 'ECHO stays high until the sound comes back. Divide the microseconds by 58 to get centimetres.'],
+    how: [['3.3 V is enough to start it', 'GPIO5 raises TRIG for 10 microseconds. The sensor accepts 3.3 V as a signal there, so this wire needs no resistor.'],
+      ['GPIO18 measures the answer', 'The longer ECHO stays high, the further away the object is. The serial monitor shows both the microseconds and the centimetres.'],
       ['Bring 5 V down to 3.3 V', 'The 1 kΩ and 2 kΩ resistors form a voltage divider, so GPIO18 gets two thirds of 5 V: about 3.3 V.']],
     names: { 'hc-sr04': 'Ultrasonic sensor, HC-SR04' }, ohms: { R1: 'Resistor, 1 kΩ', R2: 'Resistor, 2 kΩ' },
     wiring: [['HC-SR04', 'VCC', 'VIN (5 V)'], ['HC-SR04', 'GND', 'GND'], ['HC-SR04', 'TRIG', 'GPIO5'], ['HC-SR04', 'ECHO', 'GPIO18, through 1 kΩ'], ['2 kΩ resistor', 'One end', 'GPIO18'], ['2 kΩ resistor', 'Other end', 'GND']],
-    prints: 'Distance sensor ready\ndistance: 25.1 cm (1456 us)', tryIt: 'Then select the sensor and change its distance.',
+    prints: 'Distance sensor ready\ndistance: 25.1 cm (1456 us)', tryIt: 'Move the object from 10 cm to 1 m and compare the microseconds.',
     faq: [['Can the HC-SR04 run on 3.3 V?', 'The usual ones are made for 5 V. Some newer versions also accept 3.3 V, and those do not need the two resistors. Check the datasheet of yours.'],
-      ['How far can it measure?', 'From about 2 cm to 4 m, with something hard and flat in front of it.']],
+      ['Can I use other GPIO pins?', 'Yes, but not GPIO34, 35, 36 or 39 for TRIG: those four can only read. Change TRIG_PIN and ECHO_PIN at the top of the code to match your wires.']],
   },
   {
     slug: 'esp32-lcd', pics: 'esp32-16x2-i2c-lcd-level-shifter', board: 'esp32', example: 'lcd-hello', name: 'ESP32 with a 16x2 LCD', title: 'ESP32 with a 16x2 I2C LCD and a level shifter',
-    about: 'Connect a 5 V 16x2 I2C LCD to a 3.3 V ESP32 with a level shifter. Wiring, full code and a free simulator to try it in.',
+    about: 'Show text from an ESP32 on a 5 V 16x2 I2C LCD. How to connect the level shifter, which pins to use and how the code finds the display address.',
     lead: 'Show text on a 5 V display from a 3.3 V board. A small level shifter keeps the two apart.',
     pic: 'A blue 16x2 LCD showing Hello, world! with the ESP32 behind it',
     how: [['Two wires for the display', 'I2C needs only SDA and SCL. This project uses GPIO13 and GPIO14, set with Wire.begin().'],
@@ -134,13 +134,13 @@ const PROJECTS = [
       ['It finds the address', 'Most of these displays answer at 0x27 and some at 0x3F. The code checks 0x27 first, then switches.']],
     names: { 'freenove-lcd1602-i2c': '16x2 LCD with I2C', 'level-shifter-4ch': 'Level shifter, 4 channels' },
     wiring: [['LCD', 'VCC', 'VIN (5 V)'], ['LCD', 'GND', 'GND'], ['LCD', 'SDA', 'Level shifter HV1'], ['LCD', 'SCL', 'Level shifter HV2'], ['Level shifter', 'HV', 'VIN (5 V)'], ['Level shifter', 'LV', '3V3'], ['Level shifter', 'GND', 'GND'], ['Level shifter', 'LV1', 'GPIO13'], ['Level shifter', 'LV2', 'GPIO14']],
-    where: 'On the display', prints: 'Hello, world!\nUptime: 6 s', tryIt: 'Then change the greeting. 16 characters fit on a line.',
+    where: 'On the display', prints: 'Hello, world!\nUptime: 6 s', tryIt: 'Change the greeting. 16 characters fit on a line.',
     faq: [['Can I leave out the level shifter?', 'It often seems to work, but the display then puts 5 V on pins that are made for 3.3 V. The shifter is a cheap way to protect the ESP32.'],
-      ['Why does my LCD light up but show no text?', 'Turn the small contrast screw on the back of the display. This code finds the address by itself, so that is not the cause here.']],
+      ['Why GPIO13 and GPIO14 and not 21 and 22?', 'An ESP32 can use I2C on almost any pin. GPIO21 and GPIO22 are only the defaults. To use those, change SDA_PIN and SCL_PIN at the top of the code.']],
   },
   {
     slug: 'pico-dimmer', pics: 'raspberry-pi-pico-led-dimmer-potentiometer', board: 'pico', example: 'pico-dimmer', name: 'Raspberry Pi Pico LED dimmer', title: 'Raspberry Pi Pico LED dimmer in MicroPython',
-    about: 'Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in MicroPython, with wiring, full code and a free simulator to try it in.',
+    about: 'Dim an LED with a knob on a Raspberry Pi Pico. ADC, PWM and a button in one short MicroPython program, with every connection listed.',
     lead: 'A knob sets the brightness of an LED and a button jumps to full. Three basics of the Pico in one short Python program.',
     pic: 'A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED',
     how: [['The knob gives a voltage', 'Its middle pin moves between 0 and 3.3 V. ADC(26).read_u16() turns that into a number from 0 to 65535.'],
@@ -148,84 +148,106 @@ const PROJECTS = [
       ['The button uses a pull-up', 'Pin.PULL_UP holds GP14 high. Pressing the button connects it to GND, so 0 means pressed.']],
     names: { 'tact-6x6': 'Push button, 6x6 mm', potentiometer: 'Potentiometer, 10 kΩ', resistor: 'Resistor, 100 Ω', led: 'Red LED, 5 mm' },
     wiring: [['Potentiometer', 'Left pin', 'GND'], ['Potentiometer', 'Middle pin', 'GP26'], ['Potentiometer', 'Right pin', '3V3'], ['Button', 'One side', 'GP14'], ['Button', 'Other side', 'GND'], ['LED', 'Long leg', 'GP15, through 100 Ω'], ['LED', 'Short leg', 'GND']],
-    prints: 'Dimmer ready\nBrightness: 50 %', tryIt: 'Then turn the knob, and hold the button for full brightness.',
+    prints: 'Dimmer ready\nBrightness: 50 %', tryIt: 'Turn the knob, then hold the button for full brightness.',
     faq: [['Which Pico pins can read a knob?', 'GP26, GP27 and GP28. They are the three analog inputs on the header, ADC0 to ADC2.'],
       ['Why is the knob on 3V3 and not on VBUS?', 'The analog inputs measure up to 3.3 V. VBUS is 5 V from USB, which is too much for a Pico pin.']],
   },
 ];
 
 // The pages for people who look for a simulator. Every claim here must match src/libs/compat.ts and the README.
+// Each page has its own sections in its own order (see SECTION below). Never copy a sentence or a picture from one page to another.
 const SIMULATORS = [
   {
-    slug: 'esp32-simulator', board: 'esp32', name: 'ESP32 simulator', title: 'Offline ESP32 simulator for Windows',
-    about: 'Run your own ESP32 code on your PC without a board. A free, offline ESP32 simulator for Windows with a 3D breadboard, sensors and displays.',
-    lead: 'Write the code, wire the circuit on a 3D breadboard and run both on your own PC. No board, no account and no browser tab.',
-    img: '/img/projects/esp32-hc-sr04-ultrasonic-distance-sensor.webp', pic: 'An ESP32 on a breadboard with an ultrasonic distance sensor in the simulator',
-    how: [['It runs the compiled firmware', 'Your code is built with PlatformIO, then runs in QEMU, the emulator that Espressif maintains for the ESP32. It is not a rewritten version of your sketch.'],
-      ['The circuit answers back', 'Pins drive a real circuit calculation. Turn a knob and analogRead() changes. Forget a resistor and the current shows it.'],
-      ['It catches 3.3 V mistakes', 'ESP32 pins are not made for 5 V. The app warns you when a part puts too much voltage on one.']],
-    works: ['Digital pins and analogRead()', 'PWM with LEDC', 'I2C with Wire: LCDs, OLEDs and sensors', 'pulseIn(), for example with an HC-SR04', 'DHT11, DHT22 and DS18B20 temperature sensors', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'Servos, steppers and relays', 'The serial monitor'],
-    not: ['Wi-Fi and Bluetooth', 'TFT screens, SD cards and RFID readers', 'I2S audio','Other ESP32 versions, such as the S3 and C3'],
-    libs: 'LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, DHT sensor library, DallasTemperature, Adafruit BME280 and ArduinoJson',
+    slug: 'esp32-simulator', title: 'Offline ESP32 simulator for Windows',
+    about: 'Run compiled ESP32 firmware on your PC without a board. Offline ESP32 simulator with GPIO, PWM, I2C and TFT displays, and warnings for 3.3 V mistakes.',
+    lead: 'Test your ESP32 firmware before you own the board. CircuitLabs emulates the chip and calculates the circuit around it, down to the 3.3 V limit of every GPIO.',
+    img: '/img/sim/esp32-tft-display-ili9341.webp', pic: 'An ESP32 DevKit V1 drawing a gauge and a bar graph on a 2.8 inch ILI9341 TFT display', more: ['#limits', 'See what it checks'],
+    sections: [
+      ['steps', 'From main.cpp to a running ESP32', [['PlatformIO compiles it', 'Your code is built with the Arduino framework for the ESP32 DevKit V1, the board with 30 pins.'],
+        ['QEMU starts it', 'Espressif, the maker of the chip, maintains this emulator. It boots the same firmware file a real board would get.'],
+        ['The GPIOs meet your wires', 'analogRead() gets the voltage your circuit really puts on the pin, and digitalWrite() powers what is connected to it.']]],
+      ['show', 'It knows the limits of an ESP32', { id: 'limits', img: 'esp32-20x4-lcd-level-shifter', alt: 'A 20x4 I2C LCD connected to an ESP32 through a level shifter', head: ['If you', 'The app'],
+        rows: [['Put 5 V straight on a GPIO', 'burns out that pin and tells you why'], ['Draw too much from a pin', 'names the GPIO and the current'], ['Overload 3V3', 'shuts the regulator down at 1 A'], ['Overload USB', 'cuts the power, like a computer does'], ['Connect VIN backwards', 'tells you the supply is reversed']],
+        text: 'This 5 V display gets its signals through a level shifter, so nothing above 3.3 V reaches the ESP32.' }],
+      ['table', 'ESP32 libraries that work', { head: ['For', 'Libraries'], rows: [['Colour TFT, 2.8 inch', 'Adafruit ILI9341, with XPT2046_Touchscreen for touch'], ['LCD and OLED', 'LiquidCrystal_I2C, Adafruit SSD1306, Adafruit SH110X, U8g2'], ['RGB LEDs', 'FastLED, Adafruit NeoPixel'], ['Motors', 'ESP32Servo, AccelStepper'], ['Sensors', 'DHT sensor library, DallasTemperature, Adafruit BME280, MPU6050'], ['Data', 'ArduinoJson']],
+        text: 'TFT_eSPI and LedControl do not work on the ESP32 here. Use Adafruit ILI9341 and U8g2 instead. The app marks the ones that do not work.' }],
+      ['list', 'What is missing for now', ['Wi-Fi, Bluetooth and everything that needs them, such as MQTT', 'I2S sound', 'SD cards and RFID readers', 'The ESP32-S3, C3 and other versions']],
+      ['cards', 'ESP32 projects with code', [['esp32-distance-sensor', 'Read a 5 V sensor without hurting a GPIO.'], ['esp32-lcd', 'A level shifter between the board and its display.']]],
+      ['faq'],
+    ],
     faq: [['Is it an ESP32 emulator or a simulator?', 'Both. The ESP32 chip is emulated, so it runs the same compiled firmware as a real board. The circuit around it is simulated: every voltage and current is calculated.'],
       ['Can I test Wi-Fi projects?', 'Not yet. WiFi.begin() never connects, so test the sensors, displays and logic here and the network part on a real board.'],
-      ['Does it really work offline?', 'Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
-      ['Which ESP32 board is it?', 'The ESP32 DevKit V1 with 30 pins, using the Arduino framework.'],
-      ['Can I use my own code?', 'Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.']],
-    projects: 'ESP32 projects to start with', other: ['arduino-simulator', 'Using an Arduino Uno instead?', 'See the Arduino Uno simulator'],
+      ['Can I paste in code from the Arduino IDE?', 'Yes. Put it in main.cpp, below the #include &lt;Arduino.h&gt; line. This is a normal C++ file, so a function has to be declared above the place where you use it.'],
+      ['Does it need the internet?', 'Only to download the app, and the first time a project uses a new library. After that it builds and runs on your PC.']],
+    end: ['Try your own firmware', 'Start from an ESP32 example and swap in your code. Working with 5 V boards instead? <a href="/arduino-simulator">See the Arduino Uno simulator</a>.'],
   },
   {
-    slug: 'arduino-simulator', board: 'uno', name: 'Arduino simulator', title: 'Free offline Arduino Uno simulator for Windows',
-    about: 'A free Arduino simulator that works offline on Windows. Wire an Arduino Uno circuit on a 3D breadboard and run your own code on it, without a board.',
-    lead: 'Build an Arduino circuit on a 3D breadboard, run your own sketch on it and find the mistakes before you buy anything. Free, without an account, and it works offline.',
-    img: '/img/app/arduino-circuit-simulator-3d-view.webp', pic: 'The CircuitLabs window with an Arduino Uno alarm circuit running',
-    how: [['It runs your real sketch', 'The code is compiled for the ATmega328P and the finished program runs on an emulated chip at 16 MHz, with its own timers and registers.'],
-      ['Every wire counts', 'You connect real pins and breadboard holes. If a wire is in the wrong place, the circuit does not work, just like on your desk.'],
-      ['You can measure anything', 'Touch the probe to a pin to read its voltage, or open the logic analyzer to see the signals.']],
-    works: ['Digital pins, analogRead() and PWM', 'Timers, and code that uses the chip registers directly', 'I2C with Wire: LCDs, OLEDs and sensors', 'pulseIn(), for example with an HC-SR04', 'NeoPixel and SK6812 LEDs with FastLED or Adafruit NeoPixel', 'DHT11, DHT22 and DS18B20 temperature sensors', 'Servos, steppers, relays, DC motors and buzzers', 'Keypads and an IR remote', 'The serial monitor'],
-    not: ['TFT screens, SD cards and RFID readers', 'Other boards, such as the Nano and Mega'],
-    libs: 'LiquidCrystal_I2C, Adafruit SSD1306, FastLED, Adafruit NeoPixel, DHT sensor library, DallasTemperature, Bounce2, NewPing, Adafruit BME280 and ArduinoJson',
+    slug: 'arduino-simulator', title: 'Free offline Arduino Uno simulator for Windows',
+    about: 'A free Arduino simulator that works offline on Windows. Wire an Arduino Uno in 3D, run your own sketch on an emulated ATmega328P and measure every signal.',
+    lead: 'An Arduino Uno you cannot break. Wire it up in 3D, run your own sketch and learn what each line of code does to the circuit. Free and without an account.',
+    img: '/img/sim/arduino-uno-oled-display.webp', pic: 'An Arduino Uno drawing a smiley on a 0.96 inch OLED display', more: ['#sensors', 'What you can connect'],
+    sections: [
+      ['show', 'Try sensors before you buy them', { id: 'sensors', img: 'arduino-uno-sensors-joystick-breadboard', alt: 'A joystick, an infrared sensor and a light sensor on a breadboard, read by an Arduino Uno', head: ['Connect', 'Read or drive it with'],
+        rows: [['Buttons, knobs and joysticks', 'digitalRead() and analogRead()'], ['HC-SR04 distance sensor', 'pulseIn() or NewPing'], ['DHT11, DHT22 and DS18B20', 'their usual libraries'], ['Keypad and IR remote', 'Keypad and IRremote'], ['Servo and stepper motors', 'Servo and Stepper'], ['LCD and OLED displays', 'LiquidCrystal_I2C and Adafruit SSD1306'], ['8x8 LED matrix, MAX7219', 'LedControl']],
+        text: 'Every sensor has settings. Tilt the joystick, bring an object closer or turn down the light, and your sketch reacts.' }],
+      ['steps', 'Close to the real chip', [['16 MHz, instruction by instruction', 'Your sketch is compiled for the ATmega328P and that program runs on the emulated chip. Timers and registers such as PORTB work too.'],
+        ['2 KB of memory, like yours', 'An Uno has little RAM. After each build you see how much your sketch uses, so you notice before it runs out.'],
+        ['40 mA and no more', 'That is the maximum for one pin. Forget the resistor of an LED and you find out here, not with a dead board.']]],
+      ['list', 'Look inside while it runs', ['The serial monitor shows what Serial.print() sends', 'The logic analyzer draws the signals on the pins', 'The probe reads the voltage of any pin or wire']],
+      ['cards', 'First Arduino projects', [['blink-led', 'Start here if this is your first circuit.'], ['ultrasonic-sensor', 'Your first sensor, with four wires.'], ['lcd-menu', 'For when you know the basics.']]],
+      ['faq'],
+    ],
     faq: [['Can I learn Arduino without buying a board?', 'Yes. The app has a short tutorial and ready-made Uno examples. Open one, run it, then change the code or the wiring and see what happens.'],
-      ['Does it work offline?', 'Yes. The code is built and run on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
-      ['Can I use my own sketch?', 'Yes. Make a new project and paste your sketch into main.cpp, below the #include &lt;Arduino.h&gt; line. It is a normal C++ file, so a function has to be declared above the place where you use it.'],
-      ['Will it behave exactly like a real Uno?', 'No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.']],
-    projects: 'Arduino Uno projects to start with', pick: ['blink-led', 'ultrasonic-sensor', 'lcd-menu'], other: ['esp32-simulator', 'Using an ESP32 instead?', 'See the ESP32 simulator'],
+      ['Is this the same as the Arduino IDE?', 'No. The IDE writes code for a board you have. Here the board, the parts and the wires are simulated as well. A sketch from the IDE works after you paste it below #include &lt;Arduino.h&gt;.'],
+      ['Can I simulate a Nano or a Mega?', 'Not yet. The Uno R3 is the only Arduino board for now. A Nano uses the same chip, so most of its sketches run on the Uno too.'],
+      ['Does the 2.8 inch TFT work with an Uno?', 'Yes, with Adafruit ILI9341. Its signal pins are made for 3.3 V, so an Uno needs level shifting. SD cards and RFID readers do not work yet.']],
+    end: ['Make the first LED blink', 'The tutorial takes you from an empty desk to a running sketch. Need a faster chip? <a href="/esp32-simulator">See the ESP32 simulator</a>.'],
   },
   {
-    slug: 'raspberry-pi-pico-simulator', board: 'pico', name: 'Raspberry Pi Pico simulator', title: 'Raspberry Pi Pico simulator for Windows',
-    about: 'Run MicroPython on a simulated Raspberry Pi Pico. A free, offline Pico simulator for Windows with a 3D breadboard, sensors, displays and motors.',
-    lead: 'Write MicroPython, wire the circuit on a 3D breadboard and run both on your own PC. No board and no account.',
-    img: '/img/projects/raspberry-pi-pico-led-dimmer-potentiometer.webp', pic: 'A Raspberry Pi Pico on a breadboard with a knob, a button and a lit LED in the simulator',
-    how: [['It runs the real MicroPython', 'The official MicroPython firmware runs on an emulated RP2040 chip. Your .py files are copied to its flash, like on a real Pico.'],
-      ['The circuit answers back', 'Pins drive a real circuit calculation. Turn a knob and read_u16() changes. Forget a resistor and the current shows it.'],
-      ['It knows what a Pico can take', 'Its pins work at 3.3 V and give 12 mA at most. The app warns you when a circuit asks for more, or when the code uses a pin the Pico does not have.']],
-    works: ['Digital pins, pull-ups and Pin.irq()', 'ADC and PWM', 'I2C and SoftI2C: LCDs, OLEDs and sensors', 'SPI output: shift registers and MAX7219 LED matrices', 'time_pulse_us(), for example with an HC-SR04', 'DHT11, DHT22 and DS18B20 temperature sensors', 'NeoPixel LEDs', 'Servos, steppers and relays', 'The serial monitor, where you can also type to the Pico'],
-    not: ['C++ on the Pico', 'Wi-Fi and Bluetooth: this is the Pico without wireless', 'The second core (_thread)', 'TFT screens, SD cards and RFID readers', 'Other versions, such as the Pico W and Pico 2'],
-    note: 'The neopixel, dht, onewire and ds18x20 modules are part of MicroPython, so they work right away. For other libraries, put their .py files next to main.py in the project folder.',
-    faq: [['Does it work offline?', 'Yes. MicroPython comes with the app, so after the download a Pico project needs no internet at all.'],
-      ['Can I use my own code?', 'Yes. Make a new project for the Raspberry Pi Pico and paste your code into main.py.'],
+    slug: 'raspberry-pi-pico-simulator', title: 'Raspberry Pi Pico simulator for Windows',
+    about: 'Run MicroPython on a simulated Raspberry Pi Pico. Offline Pico simulator for Windows with the official firmware, ADC, PWM, NeoPixels and I2C displays.',
+    lead: 'Real MicroPython on a Pico that lives on your PC. Save main.py, press Run and see the pins, LEDs and motors respond.',
+    img: '/img/sim/raspberry-pi-pico-neopixel-matrix.webp', pic: 'A Raspberry Pi Pico showing a red heart on an 8x8 NeoPixel matrix', more: ['#modules', 'See the modules'],
+    sections: [
+      ['show', 'Python with nothing to compile', { img: 'micropython-code-editor-pico', alt: 'main.py open in the code editor, with the Raspberry Pi Pico and an LED matrix above it',
+        points: [['The official firmware', 'MicroPython itself runs on an emulated RP2040, the chip of the Pico.'], ['Your files on its flash', 'main.py and the modules you put next to it are copied to the board.'], ['A prompt you can type in', 'Use the serial monitor to talk to the Pico while it runs.']] }],
+      ['table', 'MicroPython modules you can use', { id: 'modules', head: ['Module', 'What it is good for'], rows: [['machine.Pin', 'Buttons with pull-ups, LEDs, relays and Pin.irq()'], ['machine.ADC', 'Knobs and light sensors on GP26, GP27 and GP28'], ['machine.PWM', 'Dimming, buzzers and servos'], ['machine.I2C and SoftI2C', 'LCDs, OLEDs and sensor boards'], ['machine.SPI', 'Shift registers, MAX7219 matrices and the 2.8 inch TFT'], ['neopixel', 'WS2812 and SK6812 LEDs'], ['dht, onewire and ds18x20', 'Temperature and humidity']],
+        text: 'Need another module? Save its .py file next to main.py.' }],
+      ['steps', 'What a Pico pin can take', [['12 mA for one pin', 'That is a lot less than an Arduino Uno gives. The app warns you when an LED or a buzzer asks for more.'],
+        ['50 mA for all of them', 'A few LEDs can be too many together, even when each one is fine. The total is checked too.'],
+        ['3.3 V, never 5 V', 'VBUS carries 5 V from USB. Use it to power parts, not as a signal.']]],
+      ['list', 'What it cannot do yet', ['C and C++ programs', 'The second core, with _thread', 'The Pico W with its Wi-Fi, and the Pico 2', 'SD cards and RFID readers']],
+      ['text', 'A first Pico project', 'Dim an LED with a knob and jump to full brightness with a button. <a href="/projects/pico-dimmer">The LED dimmer</a> uses the ADC, PWM and a pull-up in one short program.'],
+      ['faq'],
+    ],
+    faq: [['Do I need Thonny?', 'No. The editor, the Run button and the serial monitor are in the app. Your main.py is a normal file, so you can open it in Thonny later and save it to a real Pico.'],
+      ['Does it work without internet?', 'Yes. MicroPython comes with the app, so once it is installed a Pico project needs no internet at all.'],
       ['Which Pico is it?', 'The original Raspberry Pi Pico with the RP2040 chip, without wireless.'],
-      ['Will it behave exactly like a real Pico?', 'No simulator does. Real parts vary, so treat it as a way to learn and catch mistakes, and check the datasheet before you power real hardware.']],
-    projects: 'Projects to start with', pick: ['pico-dimmer', 'esp32-distance-sensor', 'security-alarm'], other: ['arduino-simulator', 'Using an Arduino Uno instead?', 'See the Arduino Uno simulator'],
+      ['Can I run CircuitPython?', 'No, only MicroPython. Many programs are easy to change: CircuitPython uses board and digitalio where MicroPython uses machine.']],
+    end: ['Write your first main.py', 'Open the Pico example and change a number. Prefer C++? <a href="/arduino-simulator">See the Arduino Uno simulator</a>.'],
   },
   {
-    slug: 'breadboard-simulator', name: 'Breadboard simulator', title: '3D breadboard simulator for Windows',
-    about: 'A free virtual breadboard for Windows. Build circuits in 3D and see the voltage and current in every part, with or without an Arduino or ESP32.',
-    lead: 'A virtual breadboard on your PC. Plug parts into real holes, pull wires between them and watch the circuit work. Add an Arduino Uno, ESP32 or Raspberry Pi Pico when you want to run code.',
-    img: '/img/cine/breadboard-simulator-led-resistor-potentiometer.webp', pic: 'A red LED, a resistor and a knob plugged into a breadboard in the simulator',
-    how: [['The holes are connected', 'Each row of five holes is joined inside, and the long rails carry power, like on a real board. A wire one hole off breaks the circuit here too.'],
-      ['Every voltage is calculated', 'The simulator solves the voltage and current through every part. Put the multimeter or the oscilloscope on any pin to see it.'],
-      ['Mistakes show up', 'Leave out the resistor or connect too much voltage and the app warns you, before it costs you a real part.']],
-    views: [['arduino-circuit-simulator-3d-view', '3D bench', 'Turn the board around and pull wires between real pins.'], ['arduino-breadboard-layout-2d', '2D editor', 'Look straight down, so every hole and wire is easy to follow.'], ['arduino-circuit-schematic', 'Schematic', 'The circuit diagram, drawn from the wiring you built.']],
-    works: ['Resistors, capacitors, diodes and LEDs', 'Transistors, MOSFETs and relays', 'Buttons, switches and potentiometers', '555 timers and shift registers', 'Batteries and breadboard power supplies', 'Sensors, displays, buzzers and motors', 'Your own code on an Arduino Uno, ESP32 or Raspberry Pi Pico'],
-    not: ['Other breadboard sizes: there is one, with 400 holes', 'Fast analog signals, such as audio', 'Mac, Linux or running in a browser'],
-    note: `The free beta has ${partList.size} parts, and you can import your own. The app also makes a list of what to buy for the real build.`,
-    faq: [['How is a breadboard connected inside?', 'Every row of five holes is one connection, and the gap in the middle keeps the two halves apart. The long rails along the edges, marked + and -, carry the power.'],
-      ['Do I need an Arduino in the circuit?', 'No. A battery, a resistor and an LED are enough. Circuits without a board start working as soon as they are wired, and a 555 timer can blink an LED by itself.'],
-      ['Can I use it to learn how a breadboard works?', 'Yes. The app has a short tutorial that builds a first circuit with you, and you can move a wire and see at once what changes.'],
-      ['Does it work offline?', 'Yes. The circuit is calculated on your PC. You need the internet to download the app, and once for each project that uses extra code libraries.'],
-      ['Will my circuit behave exactly like this in real life?', 'No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware.']],
-    projects: 'Breadboard projects to start with', pick: ['blink-led', 'temperature-fan', 'security-alarm'], other: ['arduino-simulator', 'Want to add code?', 'See the Arduino Uno simulator'],
+    slug: 'breadboard-simulator', title: '3D breadboard simulator for Windows',
+    about: 'A free virtual breadboard for Windows. Plug resistors, LEDs, transistors and a 555 timer into real holes and see the voltage and current, with no code at all.',
+    lead: 'A virtual breadboard for building circuits by hand. Bend the legs of a resistor into the holes, connect a battery and the current starts to flow. No code needed.',
+    img: '/img/cine/breadboard-simulator-led-resistor-potentiometer.webp', pic: 'A red LED, a resistor and a knob plugged into a breadboard in the simulator', more: ['#timer', 'See a full circuit'],
+    sections: [
+      ['steps', 'How a breadboard is connected', [['Rows of five', 'Holes a to e in one numbered row are joined inside, and so are f to j. Two legs in the same row are connected.'],
+        ['A gap in the middle', 'The two halves do not touch. A chip sits across the gap, so each of its legs gets a row of its own.'],
+        ['Rails along the edges', 'The long red and blue lines carry plus and minus. The rails on the two sides are separate until you join them with a wire.']]],
+      ['pair', 'A 555 timer blinks an LED by itself', { id: 'timer', pics: [['555-timer-breadboard-9v-battery', 'A 555 timer circuit on a breadboard, powered by a 9 V battery, with its LED lit', 'A battery, a 555 timer, three resistors, a capacitor and an LED.'], ['555-timer-breadboard-layout', 'The same 555 timer circuit from above, with every wire and hole visible', 'From above you can follow each wire from hole to hole.']],
+        text: 'With 10 kΩ, 68 kΩ and 10 µF it blinks about once a second. Use a smaller capacitor and it blinks faster, as it would on your desk.' }],
+      ['table', 'Parts for circuits without code', { head: ['To', 'Use'], rows: [['Limit or divide', 'Resistors and potentiometers'], ['Store and smooth', 'Ceramic and electrolytic capacitors'], ['Switch', 'Buttons, slide switches, transistors, MOSFETs and relays'], ['Steer the current', 'Diodes and Zener diodes'], ['Count and time', 'The NE555 and the 74HC595 shift register'], ['Power it', 'Batteries, a 5 V regulator or a breadboard power supply'], ['Measure it', 'The multimeter and the oscilloscope']],
+        text: 'When it works, the app can list what to buy and show the build step by step.' }],
+      ['cards', 'Bigger builds on a breadboard', [['temperature-fan', 'A MOSFET, a diode and a motor with its own batteries.'], ['security-alarm', 'Three sensors and a transistor on one board.'], ['plant-watering', 'A relay that keeps two circuits apart.']]],
+      ['faq'],
+    ],
+    faq: [['Can I build a circuit without an Arduino?', 'Yes. A battery, a resistor and an LED are enough. A circuit without a board works as soon as it is wired, without pressing Run.'],
+      ['Why does nothing happen in my circuit?', 'Check the rows first: a wire one hole off is not connected. Then check that the LED is the right way round and that both rails you use have power.'],
+      ['What happens if I leave out the resistor?', 'Too much current runs through the LED. The app warns you, and the LED can burn out. Reset it and add the resistor.'],
+      ['How big is the breadboard?', 'It has 400 holes: 30 rows and two rails on each side. That is the only size for now.'],
+      ['Is there a version for Mac or the browser?', 'No, only for Windows 10 and 11. The circuit is calculated on your own PC, so it also works offline.']],
+    end: ['Start with a battery and an LED', 'The tutorial builds a first circuit with you. Want to add code later? <a href="/arduino-simulator">See the Arduino Uno simulator</a>.'],
   },
 ];
 
@@ -280,7 +302,7 @@ ${body}
 </body>
 </html>
 `;
-const card = (p) => `<a class="pj-card" href="/projects/${p.slug}"><div class="ph"><img src="/img/projects/${p.pics}.webp" alt="${esc(p.pic)}" width="1920" height="1080" loading="lazy"></div><b>${esc(p.name)}</b><span>${esc(p.lead)}</span></a>`;
+const card = (p, says = p.lead) => `<a class="pj-card" href="/projects/${p.slug}"><div class="ph"><img src="/img/projects/${p.pics}.webp" alt="${esc(p.pic)}" width="1920" height="1080" loading="lazy"></div><b>${esc(p.name)}</b>${says ? `<span>${esc(says)}</span>` : ''}</a>`;
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 // the questions on a page, once for people and once for search engines and AI tools: always the same words
 const questions = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } })) });
@@ -334,10 +356,10 @@ ${p.short ? `
 ` : ''}${p.faq ? `
 ${faqSection(p.faq)}
 ` : ''}
-<section class="pj-try"><div><h2>Try it yourself</h2><p>Open CircuitLabs, choose <b>Examples</b>, then <b>${esc(inApp)}</b>, and press Build &amp; Run. ${esc(p.tryIt)}</p><p class="pj-more">More about the ${{ esp32: '<a href="/esp32-simulator">ESP32 simulator</a>', pico: '<a href="/raspberry-pi-pico-simulator">Raspberry Pi Pico simulator</a>' }[p.board] ?? '<a href="/arduino-simulator">Arduino Uno simulator</a>'}</p></div><a class="btn" href="/download">Download the free beta</a></section>
+<section class="pj-try"><div><h2>Try it yourself</h2><p>${esc(p.tryIt)} In the app it is under <b>Examples</b>: <b>${esc(inApp)}</b>.</p><p class="pj-more">More about the ${{ esp32: '<a href="/esp32-simulator">ESP32 simulator</a>', pico: '<a href="/raspberry-pi-pico-simulator">Raspberry Pi Pico simulator</a>' }[p.board] ?? '<a href="/arduino-simulator">Arduino Uno simulator</a>'}</p></div><a class="btn" href="/download">Download the free beta</a></section>
 
 <section><h2>More projects</h2>
-<div class="pj-cards three">${next(p).map(card).join('\n')}</div></section>`,
+<div class="pj-cards three">${next(p).map((q) => card(q, '')).join('\n')}</div></section>`,
   }));
 }
 fs.writeFileSync(path.join(out, 'index.html'), page({
@@ -345,35 +367,34 @@ fs.writeFileSync(path.join(out, 'index.html'), page({
   ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/projects/${p.slug}` })) },
   body: `<div class="pj-list"><h1>Arduino, ESP32 and Pico projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run. New to Arduino? Start with the <a href="/projects/blink-led">blinking LED</a>.</p></div>
 ${[['Arduino Uno projects', undefined], ['ESP32 projects', 'esp32'], ['Raspberry Pi Pico projects', 'pico']].map(([h, b]) => `<section class="pj-group"><h2>${h}</h2>
-<div class="pj-cards three">${PROJECTS.filter((p) => p.board === b).map(card).join('\n')}</div></section>`).join('\n')}`,
+<div class="pj-cards three">${PROJECTS.filter((p) => p.board === b).map((p) => card(p)).join('\n')}</div></section>`).join('\n')}`,
 }));
+// the building blocks of a simulator page
+const rowsOf = (head, rows) => `<table>${head ? `<thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+const simPic = (f, alt) => `<div class="ph"><img src="/img/sim/${f}.webp" alt="${esc(alt)}" width="1920" height="1080" loading="lazy"></div>`;
+const SECTION = {
+  steps: (h, items) => `<section><h2>${esc(h)}</h2>\n<div class="pj-how">${items.map(([b, x]) => `<div><h3>${esc(b)}</h3><p>${esc(x)}</p></div>`).join('')}</div></section>`,
+  show: (h, o) => `<section${o.id ? ` id="${o.id}"` : ''}><h2>${esc(h)}</h2>\n<div class="pj-show">${simPic(o.img, o.alt)}<div>${o.rows ? rowsOf(o.head, o.rows) : o.points.map(([b, x]) => `<h3>${esc(b)}</h3><p>${esc(x)}</p>`).join('')}${o.text ? `<p class="pj-note">${esc(o.text)}</p>` : ''}</div></div></section>`,
+  pair: (h, o) => `<section id="${o.id}"><h2>${esc(h)}</h2>\n<div class="pj-cards">${o.pics.map(([f, alt, x]) => `<div class="pj-card pj-view">${simPic(f, alt)}<span>${esc(x)}</span></div>`).join('')}</div><p class="pj-libs">${esc(o.text)}</p></section>`,
+  table: (h, o) => `<section class="pj-table"${o.id ? ` id="${o.id}"` : ''}><h2>${esc(h)}</h2>\n${rowsOf(o.head, o.rows)}<p class="pj-libs">${esc(o.text)}</p></section>`,
+  list: (h, items) => `<section class="pj-plain"><h2>${esc(h)}</h2>\n<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
+  text: (h, html) => `<section class="pj-plain"><h2>${esc(h)}</h2>\n<p>${html}</p></section>`,
+  cards: (h, items) => `<section><h2>${esc(h)}</h2>\n<div class="pj-cards ${items.length > 2 ? 'three' : ''}">${items.map(([k, says]) => card(PROJECTS.find((p) => p.slug === k), says)).join('\n')}</div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>`,
+};
 for (const s of SIMULATORS) {
-  const url = '/' + s.slug, mine = s.pick ? s.pick.map((k) => PROJECTS.find((p) => p.slug === k)) : PROJECTS.filter((p) => (p.board ?? 'uno') === s.board).slice(0, 3), list = (a) => a.map((t) => `<li>${esc(t)}</li>`).join('');
+  const url = '/' + s.slug;
   fs.writeFileSync(path.join(__dirname, s.slug + '.html'), page({
     url, title: s.title, about: s.about, image: s.img,
     ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', name: s.title, description: s.about, url: SITE + url, image: SITE + s.img, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': SITE + '/#app' }, publisher: ORG }, questions(s.faq)] },
     body: `<div class="pj-top">
   <div><h1>${esc(s.title)}</h1><p class="lead">${esc(s.lead)}</p>
-    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#works">What it can do</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
+    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="${s.more[0]}">${esc(s.more[1])}</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
   <div class="pj-hero ph"><img src="${s.img}" alt="${esc(s.pic)}" width="1920" height="1080" fetchpriority="high"></div>
 </div>
 
-<section><h2>How it works</h2>
-<div class="pj-how">${s.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
-${s.views ? `
-<section><h2>The same circuit, seen three ways</h2>
-<div class="pj-cards three">${s.views.map(([f, h, t]) => `<div class="pj-card pj-view"><div class="ph"><img src="/img/app/${f}.webp" alt="${esc(h)} view of a night alarm circuit" width="3200" height="1800" loading="lazy"></div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div></section>
-` : ''}
-<section id="works"><h2>What you can simulate</h2>
-<div class="pj-can"><div><h3>Works now</h3><ul>${list(s.works)}</ul></div><div><h3>Not yet</h3><ul>${list(s.not)}</ul></div></div>
-<p class="pj-libs">${s.note ? esc(s.note) : `Libraries that work include ${esc(s.libs)}. The app tells you about the ones that don't.`}</p></section>
+${s.sections.map(([kind, h, data]) => (kind === 'faq' ? faqSection(s.faq) : SECTION[kind](h, data))).join('\n\n')}
 
-<section><h2>${esc(s.projects)}</h2>
-<div class="pj-cards ${mine.length > 2 ? 'three' : ''}">${mine.map(card).join('\n')}</div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>
-
-${faqSection(s.faq)}
-
-<section class="pj-try"><div><h2>Try it on your PC</h2><p>Open an example, press Build &amp; Run and change something. ${esc(s.other[1])} <a href="/${s.other[0]}">${esc(s.other[2])}</a>.</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
+<section class="pj-try"><div><h2>${esc(s.end[0])}</h2><p>${s.end[1]}</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
   }));
 }
 // the blog: the posts are written in the private hub and kept by our server. blog.js loads the newest; the copy here is for search engines
