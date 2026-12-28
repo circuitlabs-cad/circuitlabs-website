@@ -2,7 +2,7 @@
 // always the code that ships with the app. Run it after changing an example:  .tools\node\node.exe website\projects.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(__dirname, 'projects');
-const SITE = 'https://circuitlabs.ca', MAIL = 'circuitlabs.support@gmail.com';
+const SITE = 'https://circuitlabs.ca', MAIL = 'support@circuitlabs.ca';
 const partList = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map((p) => [p.id, p]));
 
 const PROJECTS = [
