@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSD1306 0.96 inch OLED: wiring and code for Arduino and ESP32 - CircuitLabs</title>
+<meta name="description" content="Connect a 0.96 inch SSD1306 OLED to an Arduino Uno or ESP32 with four wires. I2C address, pin table and a first sketch with Adafruit SSD1306.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/parts/ssd1306-oled">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/parts/ssd1306-oled">
+<meta property="og:title" content="SSD1306 0.96 inch OLED: wiring and code for Arduino and ESP32"><meta property="og:description" content="Connect a 0.96 inch SSD1306 OLED to an Arduino Uno or ESP32 with four wires. I2C address, pin table and a first sketch with Adafruit SSD1306."><meta property="og:image" content="https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SSD1306 0.96 inch OLED: wiring and code for Arduino and ESP32","description":"Connect a 0.96 inch SSD1306 OLED to an Arduino Uno or ESP32 with four wires. I2C address, pin table and a first sketch with Adafruit SSD1306.","image":"https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp","url":"https://circuitlabs.ca/parts/ssd1306-oled","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parts","item":"https://circuitlabs.ca/parts/"},{"@type":"ListItem","position":2,"name":"SSD1306 0.96 inch OLED","item":"https://circuitlabs.ca/parts/ssd1306-oled"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>SSD1306 0.96 inch OLED</h1><p class="lead">A small, sharp 128 x 64 screen that lights up only the pixels it needs. Four wires, no backlight.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  <div class="pj-hero ph"><img src="/img/sim/arduino-uno-oled-display.webp" alt="An Arduino Uno drawing a smiley on a 0.96 inch OLED display" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+<table><tbody><tr><th scope="row">Size</th><td>128 x 64 pixels, one colour</td></tr><tr><th scope="row">Supply</th><td>3.3 to 5 V</td></tr><tr><th scope="row">I2C address</th><td>0x3C, sometimes 0x3D</td></tr><tr><th scope="row">Current</th><td>About 10 to 25 mA</td></tr></tbody></table></div><div><h2>Boards</h2>
+<table><tbody><tr><th scope="row">Arduino Uno</th><td>Straight to the pins.</td></tr><tr><th scope="row">ESP32</th><td>Straight to the pins. Power it from 3V3.</td></tr><tr><th scope="row">Raspberry Pi Pico</th><td>With machine.I2C.</td></tr></tbody></table></div></section>
+
+<section id="wiring"><h2>Pinout and wiring</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th><th scope="col">Arduino Uno</th><th scope="col">ESP32</th></tr></thead><tbody><tr><th scope="row">GND</th><td>GND</td><td>GND</td></tr><tr><th scope="row">VCC</th><td>5V</td><td>3V3</td></tr><tr><th scope="row">SCL</th><td>A5</td><td>GPIO22</td></tr><tr><th scope="row">SDA</th><td>A4</td><td>GPIO21</td></tr></tbody></table></div></section>
+
+<section id="code"><h2>Code for the Arduino Uno</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><span class="lib">Library: Adafruit SSD1306</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Wire.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Adafruit_GFX.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Adafruit_SSD1306.h&gt;</span>
+
+Adafruit_SSD1306 <span class="f">display</span>(<span class="n">128</span>, <span class="n">64</span>, &amp;Wire, -<span class="n">1</span>);
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  display.<span class="f">begin</span>(SSD1306_SWITCHCAPVCC, <span class="n">0x3C</span>);
+  display.<span class="f">clearDisplay</span>();
+  display.<span class="f">setTextSize</span>(<span class="n">2</span>);
+  display.<span class="f">setTextColor</span>(SSD1306_WHITE);
+  display.<span class="f">setCursor</span>(<span class="n">10</span>, <span class="n">24</span>);
+  display.<span class="f">print</span>(<span class="s">&quot;Hello!&quot;</span>);
+  display.<span class="f">display</span>();  <span class="c">// nothing shows until this line</span>
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div></section>
+
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>You see the real pixels on the part. The I2C address and the panel colour are settings, so you can match the module you own. U8g2 works as well.</p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Why does nothing show on the screen?</summary><p>Most often display.display() is missing, or the address is 0x3D instead of 0x3C.</p></details><details><summary>Why does it fail on an Uno with a big sketch?</summary><p>The picture takes 1 KB, half of the memory of an Uno. Keep other arrays small and put fixed text in F().</p></details></div></section>
+
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p><p class="pj-more">More about the <a href="/arduino-simulator">Arduino Uno simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

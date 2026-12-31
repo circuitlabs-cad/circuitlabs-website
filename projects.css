@@ -66,6 +66,12 @@
   .pj-try { flex-direction: column; align-items: stretch; gap: 22px; padding: 26px 22px; } .pj-top .btn { flex: 1 1 auto; }
 }
 
+/* the part pages */
+.pj-parts li:has(a) { transition: border-color 160ms; } .pj-parts li:has(a:hover) { border-color: var(--accent); } .pj-parts a { display: block; color: var(--t1); text-decoration: none; } .pj-shots { grid-template-columns: 1fr 1fr; }
+.pj-two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; } .pj-two h2 { font-size: 22px; margin-bottom: 14px; } .pj-two tbody :is(th, td), .pj-pins tbody :is(th, td) { padding: 11px 20px 11px 0; } .pj-two tbody tr + tr > *, .pj-pins tbody tr + tr > * { border-top: 1px solid var(--bd); } .pj-pins { overflow-x: auto; } .pj .pj-pins tbody td { color: var(--t1); }
+@media (max-width: 860px) { .pj-two { grid-template-columns: 1fr; gap: 44px; } }
+.pj .post h1 { font-size: clamp(27px, 3vw, 36px); line-height: 1.2; margin-bottom: 18px; }
+
 /* the simulator pages */
 .pj-show { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; } .pj-show .ph { aspect-ratio: 16 / 10; border: 1px solid var(--bd2); border-radius: 12px; } .pj-show .ph img { width: 100%; height: 100%; object-fit: cover; }
 .pj-show h3 + p { margin-bottom: 22px; font-size: 16px; } .pj-show tbody tr + tr > *, .pj-table tbody tr + tr > * { border-top: 1px solid var(--bd); } .pj-show .pj-note { margin-top: 18px; font-size: 16px; }

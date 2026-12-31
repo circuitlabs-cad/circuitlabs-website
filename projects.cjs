@@ -1,9 +1,11 @@
-// Makes the project pages (projects/index.html and one page per project) and the simulator pages. The code on them is read from firmware/, so it is
+// Makes the project pages (projects/index.html and one page per project), the part pages (their words are in parts.cjs), the simulator pages, the comparison
+// page, the blog with a page per post, llms.txt and the sitemap. The code on them is read from firmware/, so it is
 // always the code that ships with the app. Run it after changing an example:  .tools\node\node.exe website\projects.cjs
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(__dirname, 'projects');
 const SITE = 'https://circuitlabs.ca', MAIL = 'hello@circuitlabs.ca';
 const partList = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'parts', 'list.json'), 'utf8')).map((p) => [p.id, p]));
+const GUIDES = require('./parts.cjs'), guideOf = new Map(GUIDES.flatMap((g) => g.ids.map((id) => [id, g]))); // the parts that have a page
 
 const PROJECTS = [
   {
@@ -172,6 +174,7 @@ const SIMULATORS = [
       ['table', 'ESP32 libraries that work', { head: ['For', 'Libraries'], rows: [['Colour TFT, 2.8 inch', 'Adafruit ILI9341, with XPT2046_Touchscreen for touch'], ['LCD and OLED', 'LiquidCrystal_I2C, Adafruit SSD1306, Adafruit SH110X, U8g2'], ['RGB LEDs', 'FastLED, Adafruit NeoPixel'], ['Motors', 'ESP32Servo, AccelStepper'], ['Sensors', 'DHT sensor library, DallasTemperature, Adafruit BME280, MPU6050'], ['Data', 'ArduinoJson']],
         text: 'TFT_eSPI and LedControl do not work on the ESP32 here. Use Adafruit ILI9341 and U8g2 instead. The app marks the ones that do not work.' }],
       ['list', 'What is missing for now', ['Wi-Fi, Bluetooth and everything that needs them, such as MQTT', 'I2S sound', 'SD cards and RFID readers', 'The ESP32-S3, C3 and other versions']],
+      ['parts', 'Wire a part to the ESP32', ['ili9341-tft', 'ssd1306-oled', 'lcd-1602-i2c', 'hc-sr04', 'dht11', 'pir-hc-sr501']],
       ['cards', 'ESP32 projects with code', [['esp32-distance-sensor', 'Read a 5 V sensor without hurting a GPIO.'], ['esp32-lcd', 'A level shifter between the board and its display.']]],
       ['faq'],
     ],
@@ -194,6 +197,7 @@ const SIMULATORS = [
         ['2 KB of memory, like yours', 'An Uno has little RAM. After each build you see how much your sketch uses, so you notice before it runs out.'],
         ['40 mA and no more', 'That is the maximum for one pin. Forget the resistor of an LED and you find out here, not with a dead board.']]],
       ['list', 'Look inside while it runs', ['The serial monitor shows what Serial.print() sends', 'The logic analyzer draws the signals on the pins', 'The probe reads the voltage of any pin or wire']],
+      ['parts', 'Pinouts and code for the Uno', ['hc-sr04', 'sg90-servo', 'relay-module-5v', 'soil-moisture-sensor', 'ws2812b', 'dht11']],
       ['cards', 'First Arduino projects', [['blink-led', 'Start here if this is your first circuit.'], ['ultrasonic-sensor', 'Your first sensor, with four wires.'], ['lcd-menu', 'For when you know the basics.']]],
       ['faq'],
     ],
@@ -218,6 +222,7 @@ const SIMULATORS = [
         ['3.3 V, never 5 V', 'VBUS carries 5 V from USB. Use it to power parts, not as a signal.']]],
       ['list', 'What it cannot do yet', ['C and C++ programs', 'The second core, with _thread', 'The Pico W with its Wi-Fi, and the Pico 2', 'SD cards and RFID readers']],
       ['text', 'A first Pico project', 'Dim an LED with a knob and jump to full brightness with a button. <a href="/projects/pico-dimmer">The LED dimmer</a> uses the ADC, PWM and a pull-up in one short program.'],
+      ['parts', 'Parts that suit a 3.3 V Pico', ['potentiometer', 'ssd1306-oled', 'ili9341-tft', 'dht11']],
       ['faq'],
     ],
     faq: [['Do I need Thonny?', 'No. The editor, the Run button and the serial monitor are in the app. Your main.py is a normal file, so you can open it in Thonny later and save it to a real Pico.'],
@@ -239,6 +244,7 @@ const SIMULATORS = [
         text: 'With 10 kΩ, 68 kΩ and 10 µF it blinks about once a second. Use a smaller capacitor and it blinks faster, as it would on your desk.' }],
       ['table', 'Parts for circuits without code', { head: ['To', 'Use'], rows: [['Limit or divide', 'Resistors and potentiometers'], ['Store and smooth', 'Ceramic and electrolytic capacitors'], ['Switch', 'Buttons, slide switches, transistors, MOSFETs and relays'], ['Steer the current', 'Diodes and Zener diodes'], ['Count and time', 'The NE555 and the 74HC595 shift register'], ['Power it', 'Batteries, a 5 V regulator or a breadboard power supply'], ['Measure it', 'The multimeter and the oscilloscope']],
         text: 'When it works, the app can list what to buy and show the build step by step.' }],
+      ['parts', 'Good parts to start with', ['ne555-timer', 'potentiometer']],
       ['cards', 'Bigger builds on a breadboard', [['temperature-fan', 'A MOSFET, a diode and a motor with its own batteries.'], ['security-alarm', 'Three sensors and a transistor on one board.'], ['plant-watering', 'A relay that keeps two circuits apart.']]],
       ['faq'],
     ],
@@ -264,7 +270,7 @@ const colourPy = (code) => code.replace(/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\
 });
 const stamp = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 10);
 
-const page = ({ url, title, about, image, ld, body }) => `<!doctype html>
+const page = ({ url, title, about, image, ld, body, marks = 'Arduino, ESP32 and Raspberry Pi' }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -274,7 +280,7 @@ const page = ({ url, title, about, image, ld, body }) => `<!doctype html>
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="${SITE}${url}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}${image}">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="stylesheet" href="/styles.css?v=${stamp('styles.css')}"><link rel="stylesheet" href="/projects.css?v=${stamp('projects.css')}">
@@ -285,7 +291,7 @@ const page = ({ url, title, about, image, ld, body }) => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -293,8 +299,8 @@ ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
-  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <p>${marks} are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
 <script src="/projects.js?v=${stamp('projects.js')}" defer></script>
@@ -310,13 +316,17 @@ const faqSection = (faq) => `<section class="pj-faq"><h2>Questions</h2>
 <div>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 const ORG = { '@type': 'Organization', name: 'CircuitLabs', url: SITE + '/', email: MAIL };
 
+// a part's picture and name; it is a link when the part has a page
+const tile = (q) => { const g = guideOf.get(q.id), inside = `<img src="/img/parts/${q.file}" alt="3D model of ${esc(q.name)}" width="420" height="420" loading="lazy"><span>${esc(q.name)}</span>`; return `<li>${g ? `<a href="/parts/${g.slug}">${inside}</a>` : inside}</li>`; };
+const guideTile = (slug) => { const g = GUIDES.find((x) => x.slug === slug); return tile({ id: g.ids[0], file: partList.get(g.ids[0]).file, name: g.name }); };
+
 // the next ones for the same board, then the other boards, so every project is linked from a few others
 const next = (p) => { const i = PROJECTS.indexOf(p), after = [...PROJECTS.slice(i + 1), ...PROJECTS.slice(0, i)]; return [...after.filter((q) => q.board === p.board), ...after.filter((q) => q.board !== p.board)].slice(0, 3); };
 fs.mkdirSync(out, { recursive: true });
 for (const p of PROJECTS) {
   const dir = path.join(root, 'firmware', p.example), file = p.board === 'pico' ? 'main.py' : 'main.cpp', code = fs.readFileSync(path.join(dir, ...(p.board === 'pico' ? [] : ['src']), file), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   const { circuit, title: menuName } = JSON.parse(fs.readFileSync(path.join(dir, 'circuit.json'), 'utf8'));
-  const parts = circuit.parts.map((q) => { const l = partList.get(q.spec); if (!l) throw new Error(`no picture for ${q.spec}`); return { file: l.file, name: p.ohms?.[q.label] ?? p.names[q.spec] ?? l.name }; });
+  const parts = circuit.parts.map((q) => { const l = partList.get(q.spec); if (!l) throw new Error(`no picture for ${q.spec}`); return { id: q.spec, file: l.file, name: p.ohms?.[q.label] ?? p.names[q.spec] ?? l.name }; });
   // the page names the example the way the app's Examples menu does
   const inApp = menuName.split(' · ')[1], url = `/projects/${p.slug}`, img = `/img/projects/${p.pics}.webp`;
   const lib = (fs.readFileSync(path.join(dir, 'platformio.ini'), 'utf8').match(/lib_deps\s*=\s*([\s\S]*)/)?.[1] ?? '').match(/\/\s*([\w ]+?)\s*@/)?.[1];
@@ -337,7 +347,7 @@ for (const p of PROJECTS) {
 <div class="pj-how">${p.how.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
 
 <section><h2>Parts</h2>
-<ul class="pj-parts">${parts.map((q) => `<li><img src="/img/parts/${q.file}" alt="3D model of ${esc(q.name)}" width="420" height="420" loading="lazy"><span>${esc(q.name)}</span></li>`).join('')}</ul></section>
+<ul class="pj-parts">${parts.map(tile).join('')}</ul></section>
 
 <section><h2>Wiring</h2>
 <div class="pj-wire"><div class="ph"><img src="/img/projects/${p.pics}-wiring.webp" alt="Wiring: ${esc(p.title)}" width="1920" height="1080" loading="lazy"></div>
@@ -379,6 +389,7 @@ const SECTION = {
   table: (h, o) => `<section class="pj-table"${o.id ? ` id="${o.id}"` : ''}><h2>${esc(h)}</h2>\n${rowsOf(o.head, o.rows)}<p class="pj-libs">${esc(o.text)}</p></section>`,
   list: (h, items) => `<section class="pj-plain"><h2>${esc(h)}</h2>\n<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
   text: (h, html) => `<section class="pj-plain"><h2>${esc(h)}</h2>\n<p>${html}</p></section>`,
+  parts: (h, slugs) => `<section><h2>${esc(h)}</h2>\n<ul class="pj-parts">${slugs.map(guideTile).join('')}</ul><p class="pj-libs"><a href="/parts/">See all parts</a></p></section>`,
   cards: (h, items) => `<section><h2>${esc(h)}</h2>\n<div class="pj-cards ${items.length > 2 ? 'three' : ''}">${items.map(([k, says]) => card(PROJECTS.find((p) => p.slug === k), says)).join('\n')}</div><p class="pj-libs"><a href="/projects/">See all projects</a></p></section>`,
 };
 for (const s of SIMULATORS) {
@@ -397,26 +408,112 @@ ${s.sections.map(([kind, h, data]) => (kind === 'faq' ? faqSection(s.faq) : SECT
 <section class="pj-try"><div><h2>${esc(s.end[0])}</h2><p>${s.end[1]}</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
   }));
 }
+// the part pages
+const crumbs = (...at) => ({ '@type': 'BreadcrumbList', itemListElement: at.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) }), BLOG_PAGES = [];
+{
+  const dir = path.join(__dirname, 'parts'), all = [...partList.values()]; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  for (const g of GUIDES) for (const id of g.ids) if (!partList.has(id)) throw new Error(`parts.cjs: ${id} is not a part`);
+  for (const g of GUIDES) {
+    const url = '/parts/' + g.slug, shots = g.ids.slice(0, 4).map((id) => partList.get(id)), img = g.pic?.[0] ?? '/img/parts/' + shots[0].file, near = g.projects.map((s) => { const p = PROJECTS.find((q) => q.slug === s); if (!p) throw new Error('no project ' + s); return p; });
+    fs.writeFileSync(path.join(dir, g.slug + '.html'), page({
+      url, title: g.title, about: g.about, image: img,
+      ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'TechArticle', headline: g.title, description: g.about, image: SITE + img, url: SITE + url, author: ORG, publisher: ORG }, crumbs(['Parts', '/parts/'], [g.name, url])] },
+      body: `<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>${esc(g.name)}</h1><p class="lead">${esc(g.lead)}</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  ${g.pic ? `<div class="pj-hero ph"><img src="${img}" alt="${esc(g.pic[1])}" width="1920" height="1080" fetchpriority="high"></div>` : `<ul class="pj-parts pj-shots">${shots.map((p) => `<li><img src="/img/parts/${p.file}" alt="3D model of ${esc(p.name)}" width="420" height="420"><span>${esc(p.name)}</span></li>`).join('')}</ul>`}
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+${rowsOf(null, g.facts)}</div><div><h2>Boards</h2>
+${rowsOf(null, g.boards)}</div></section>
+
+<section id="wiring"><h2>${g.code ? 'Pinout and wiring' : 'Pinout and circuit'}</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th>${g.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${g.wiring.map(([pin, ...to]) => `<tr><th scope="row">${esc(pin)}</th>${to.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+${g.code ? `
+<section id="code"><h2>Code for the ${g.code.board === 'esp32' ? 'ESP32' : 'Arduino Uno'}</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span>${g.code.lib ? `<span class="lib">Library: ${esc(g.code.lib)}</span>` : ''}<button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code>${colour(g.code.text)}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div></section>
+` : ''}
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>${esc(g.app)}</p></section>
+
+${faqSection(g.faq)}
+${near.length ? `
+<section><h2>${near.length > 1 ? 'Projects' : 'A project'} to try next</h2>
+<div class="pj-cards ${near.length > 2 ? 'three' : ''}">${near.map((p) => card(p)).join('\n')}</div></section>
+` : ''}
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p>${g.also ? `<p class="pj-more">More about the <a href="${g.also[0]}">${esc(g.also[1])}</a></p>` : ''}</div><a class="btn" href="/download">Download the free beta</a></section>`,
+    }));
+  }
+  const kinds = [...new Set(all.map((p) => p.category))];
+  fs.writeFileSync(path.join(dir, 'index.html'), page({
+    url: '/parts/', title: 'Parts list: sensors, displays, motors and chips', about: `All ${all.length} parts in the free CircuitLabs simulator, from the HC-SR04 and SSD1306 to servos and the 555 timer. With pinouts, wiring and code for the popular ones.`, image: '/img/circuitlabs-3d-circuit-simulator.jpg',
+    ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'ItemList', name: 'Parts with wiring and code', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `${SITE}/parts/${g.slug}` })) }, crumbs(['Parts', '/parts/'])] },
+    body: `<div class="pj-list"><h1>Parts in CircuitLabs</h1><p class="lead">${all.length} parts to build with, all in the free beta. Pick one below for its pinout, wiring and a short sketch.</p></div>
+<section class="pj-group"><h2>With wiring and code</h2>
+<ul class="pj-parts">${GUIDES.map((g) => guideTile(g.slug)).join('')}</ul></section>
+${kinds.map((k) => `<section class="pj-group"><h2>${esc(k)}</h2>
+<ul class="pj-parts">${all.filter((p) => p.category === k).map(tile).join('')}</ul></section>`).join('\n')}`,
+  }));
+}
+// other simulators, honestly. Say nothing about them that the question on the main page doesn't say, unless it was checked
+{
+  const url = '/alternatives', title = 'Offline Wokwi and Tinkercad alternative for Windows', about = 'CircuitLabs is a free Windows app for simulating Arduino, ESP32 and Pico circuits offline. See when to use it, and when Wokwi or Tinkercad suits you better.', img = '/img/circuitlabs-3d-circuit-simulator.jpg';
+  const faq = [['Can I use my sketch from Wokwi or Tinkercad?', 'Your Arduino code, yes. Paste it into main.cpp, below the #include &lt;Arduino.h&gt; line. The wiring does not come along, so you build that again on the 3D bench.'], ['Is CircuitLabs free?', 'Yes. The beta is free and needs no account. The plan is that the app stays free after it, with small optional extras.'], ['Does it work without internet?', 'Yes. You need it to download the app, and the first time a project uses a new library.']];
+  fs.writeFileSync(path.join(__dirname, 'alternatives.html'), page({
+    url, title, about, image: img, marks: 'Arduino, ESP32, Raspberry Pi, Wokwi and Tinkercad',
+    ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: about, url: SITE + url, image: SITE + img, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': SITE + '/#app' }, publisher: ORG },
+    body: `<div class="pj-top">
+  <div><h1>An offline alternative to Wokwi and Tinkercad</h1><p class="lead">Those two are mainly used in a web browser. CircuitLabs is an app for Windows that keeps working without internet. Here is when each one makes sense.</p>
+    <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost" href="#choose">Which one to use</a></div><p class="fine">Free beta. Windows 10 and 11, 64-bit.</p></div>
+  <div class="pj-hero ph"><img src="/img/app/arduino-circuit-simulator-3d-view.webp" alt="An Arduino circuit on the 3D bench in CircuitLabs" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+${SECTION.table('Which one to use', { id: 'choose', head: ['You want', 'Use'], rows: [['To work without internet', 'CircuitLabs'], ['A 3D bench where you plug parts into real holes', 'CircuitLabs'], ['The voltage and current of every part', 'CircuitLabs'], ['To simulate Wi-Fi', 'Wokwi'], ['A board other than the Uno, ESP32 DevKit V1 or Pico', 'Wokwi'], ['A Mac or Linux', 'Wokwi'], ['Nothing to install', 'Wokwi or Tinkercad']], text: 'You can also use both: test the wiring and the currents here, and the Wi-Fi part there.' })}
+
+${SECTION.steps('What you get here', [['Parts that can burn out', 'Forget a resistor or put 5 V on a 3.3 V pin and the app tells you what went wrong. Nothing real breaks.'], ['Your own code', 'C++ for the Arduino Uno and ESP32, MicroPython for the Raspberry Pi Pico. It runs on an emulated chip.'], ['Your files stay with you', 'Projects are saved on your PC. There is no account.']])}
+
+${SECTION.list('What CircuitLabs cannot do yet', ['Wi-Fi, Bluetooth and anything that needs them', 'Boards other than the three above', 'Mac, Linux, phones and the browser', 'SD cards and RFID readers'])}
+
+${faqSection(faq)}
+
+<section class="pj-try"><div><h2>See if it fits you</h2><p>Look at the <a href="/parts/">parts</a> and the <a href="/projects/">projects</a> first, or start with the <a href="/esp32-simulator">ESP32</a>, <a href="/arduino-simulator">Arduino</a> or <a href="/raspberry-pi-pico-simulator">Pico</a> page.</p></div><a class="btn" href="/download">Download the free beta</a></section>`,
+  }));
+}
 // the blog: the posts are written in the private hub and kept by our server. blog.js loads the newest; the copy here is for search engines
 {
   const m = { exports: {} }; new Function('module', fs.readFileSync(path.join(__dirname, 'blog.js'), 'utf8'))(m);
   const BLOG = m.exports, posts = JSON.parse(fs.readFileSync(path.join(root, 'server', 'downloads', 'blog-posts.json'), 'utf8')), from = /COUNTER = '(https:[^']+)'/.exec(fs.readFileSync(path.join(root, 'src', 'legal', 'common.ts'), 'utf8'))[1] + '/blog';
-  fs.writeFileSync(path.join(__dirname, 'blog.html'), page({
+  const own = posts.map((p) => p.slug).filter((s) => /^[a-z0-9-]+$/.test(s)), dir = path.join(__dirname, 'blog'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  const js = (html) => html.replace('</body>', `<script src="/blog.js?v=${stamp('blog.js')}" defer onerror="document.getElementById('posts').classList.add('ready')"></script>\n</body>`);
+  const ldOf = (p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: new Date(p.at).toISOString(), dateModified: new Date(p.edited).toISOString(), url: `${SITE}/blog/${p.slug}`, author: ORG, publisher: ORG });
+  // the start of the post without its marks and addresses, for search results
+  const start = (t) => { const s = t.replace(/`{3}[\s\S]*?`{3}/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/[*`#]/g, '').replace(/\s+/g, ' ').trim(); return s.length > 155 ? s.slice(0, 152).replace(/\s+\S*$/, '') + '...' : s; };
+  for (const p of posts.filter((x) => own.includes(x.slug))) fs.writeFileSync(path.join(dir, p.slug + '.html'), js(page({
+    url: '/blog/' + p.slug, title: p.title, about: start(p.text) || p.title, image: '/img/circuitlabs-3d-circuit-simulator.jpg',
+    ld: { '@context': 'https://schema.org', '@graph': [{ ...ldOf(p), description: start(p.text), image: SITE + '/img/circuitlabs-3d-circuit-simulator.jpg' }, crumbs(['Blog', '/blog'], [p.title, '/blog/' + p.slug])] },
+    body: `<div class="blog"><p class="crumb"><a href="/blog">Blog</a></p>
+<div id="posts" class="ready" data-one="${p.slug}" data-from="${from}" data-stamp="${BLOG.stamp([p])}">${BLOG.list([p], from, own, true)}</div><p><a href="/blog">All posts</a></p></div>`,
+  })));
+  fs.writeFileSync(path.join(__dirname, 'blog.html'), js(page({
     url: '/blog', title: 'Blog: updates and devlogs', about: 'News about CircuitLabs, the free 3D circuit simulator for Windows: new versions, devlogs and notes on what comes next.', image: '/img/circuitlabs-3d-circuit-simulator.jpg',
-    ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'CircuitLabs blog', url: SITE + '/blog', publisher: ORG, blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: new Date(p.at).toISOString(), dateModified: new Date(p.edited).toISOString(), url: `${SITE}/blog#${p.slug}`, author: ORG })) },
+    ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'CircuitLabs blog', url: SITE + '/blog', publisher: ORG, blogPost: posts.slice(0, 20).map(ldOf) },
     body: `<div class="blog"><div class="pj-list"><h1>Blog</h1><p class="lead">New versions, devlogs and notes on what comes next.</p></div>
 <script>document.documentElement.classList.add('js'); setTimeout(() => document.getElementById('posts').classList.add('ready'), 4000)</script>
-<div id="posts" data-from="${from}" data-stamp="${BLOG.stamp(posts)}">${BLOG.list(posts, from)}</div><div class="ghosts" aria-hidden="true">${'<div class="post"><div class="post-by"><i></i><div><i></i><i></i></div></div><i></i><i></i><i></i><i></i><i></i></div>'.repeat(2)}</div><button type="button" class="btn ghost" id="older" hidden>Older posts</button></div>`,
-  }).replace('</body>', `<script src="/blog.js?v=${stamp('blog.js')}" defer onerror="document.getElementById('posts').classList.add('ready')"></script>\n</body>`));
+<div id="posts" data-from="${from}" data-stamp="${BLOG.stamp(posts)}" data-pages="${own.join(' ')}">${BLOG.list(posts, from, own)}</div><div class="ghosts" aria-hidden="true">${'<div class="post"><div class="post-by"><i></i><div><i></i><i></i></div></div><i></i><i></i><i></i><i></i><i></i></div>'.repeat(2)}</div><button type="button" class="btn ghost" id="older" hidden>Older posts</button></div>`,
+  })));
+  fs.copyFileSync(path.join(__dirname, 'blog.html'), path.join(dir, 'index.html')); // /blog/ shows the blog too; its canonical address stays /blog
+  BLOG_PAGES.push(...own.map((s) => ['/blog/' + s, `blog/${s}.html`]));
 }
 fs.writeFileSync(path.join(__dirname, '404.html'), page({
   url: '/404', title: 'Page not found', about: 'This page does not exist.', image: '/img/circuitlabs-3d-circuit-simulator.jpg', ld: ORG,
   body: '<div class="pj-list"><h1>This page does not exist</h1><p class="lead">The link may be old or mistyped.</p><div class="actions" style="margin:28px 0 80px"><a class="btn" href="/">Go to the main page</a><a class="btn ghost" href="/projects/">See the projects</a></div></div>',
-}).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<meta property="og:[\s\S]*?summary_large_image">\n/, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n/, ''));
+}).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<meta property="og:[\s\S]*?<meta name="twitter:image"[^>]*>\n/, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n/, ''));
 
 // tools/page-dates.json remembers what every page said and since when; a page keeps its date until its own words, links or pictures change
 const DATES = path.join(root, 'tools', 'page-dates.json'), dates = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, 'utf8')) : {}, today = new Date().toLocaleDateString('en-CA');
-const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/blog', 'blog.html'], ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
+const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/alternatives', 'alternatives.html'], ['/blog', 'blog.html'], ...BLOG_PAGES, ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/parts/', 'parts/index.html'], ...GUIDES.map((g) => ['/parts/' + g.slug, 'parts/' + g.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${PAGES.map(([url, file]) => {
   const html = fs.readFileSync(path.join(__dirname, file), 'utf8'), says = (html.match(/<title>[^<]*|<meta name="description"[^>]*/g) ?? []).join() + (html.match(/<main[\s\S]*<\/main>/) ?? [''])[0].replace(/\?v=\w+/g, '');
   const hash = require('crypto').createHash('sha256').update(says).digest('hex').slice(0, 16), old = dates[url];
@@ -425,4 +522,29 @@ fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encod
   return `  <url><loc>${SITE}${url}</loc>${dates[url].since ? `<lastmod>${dates[url].since}</lastmod>` : ''}${pics.map((i) => `<image:image><image:loc>${SITE}/${i}</image:loc></image:image>`).join('')}</url>`;
 }).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(DATES, JSON.stringify(dates, null, 1) + '\n');
-console.log(`project pages ready: ${PROJECTS.length}, simulator pages: ${SIMULATORS.length}`);
+// a short guide to the site for AI tools
+fs.writeFileSync(path.join(__dirname, 'llms.txt'), `# CircuitLabs
+
+> A free, offline 3D circuit simulator for Windows 10 and 11. It runs your own Arduino Uno and ESP32 code (C++) and Raspberry Pi Pico code (MicroPython) on emulated chips, and calculates the voltage and current of every part. Public beta, no account.
+
+Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. There is no Mac, Linux or browser version. CircuitLabs is not related to CircuitLab.
+
+## Start
+- [Download](${SITE}/download)
+${SIMULATORS.map((s) => `- [${s.title}](${SITE}/${s.slug})`).join('\n')}
+- [Compared with Wokwi and Tinkercad](${SITE}/alternatives)
+
+## Projects with wiring and code
+${PROJECTS.map((p) => `- [${p.title}](${SITE}/projects/${p.slug})`).join('\n')}
+
+## Parts with pinout, wiring and code
+- [All parts](${SITE}/parts/)
+${GUIDES.map((g) => `- [${g.name}](${SITE}/parts/${g.slug})`).join('\n')}
+`);
+// every page counts its visits; build.cjs makes visit.js
+for (const d of ['', 'projects', 'parts', 'blog']) for (const n of fs.readdirSync(path.join(__dirname, d)).filter((x) => x.endsWith('.html'))) {
+  const at = path.join(__dirname, d, n), html = fs.readFileSync(at, 'utf8').replace(/<script src="\/visit\.js[^>]*><\/script>/g, '');
+  if (!html.includes('</body>')) throw new Error(n + ' has no </body>');
+  fs.writeFileSync(at, html.replace('</body>', () => `<script src="/visit.js?v=${stamp('visit.js')}"${n === '404.html' ? ' data-page="/404"' : ''} defer></script></body>`));
+}
+console.log(`project pages ready: ${PROJECTS.length}, part pages: ${GUIDES.length}, simulator pages: ${SIMULATORS.length}, blog posts: ${BLOG_PAGES.length}`);

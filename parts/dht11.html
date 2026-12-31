@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DHT11 and DHT22 temperature sensors: wiring and code - CircuitLabs</title>
+<meta name="description" content="Read temperature and humidity with a DHT11 or DHT22 on an Arduino Uno or ESP32. Pinout, the pull-up resistor it needs and a short sketch.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/parts/dht11">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/parts/dht11">
+<meta property="og:title" content="DHT11 and DHT22 temperature sensors: wiring and code"><meta property="og:description" content="Read temperature and humidity with a DHT11 or DHT22 on an Arduino Uno or ESP32. Pinout, the pull-up resistor it needs and a short sketch."><meta property="og:image" content="https://circuitlabs.ca/img/parts/temperature-and-humidity-sensor-dht11.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/parts/temperature-and-humidity-sensor-dht11.webp">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"DHT11 and DHT22 temperature sensors: wiring and code","description":"Read temperature and humidity with a DHT11 or DHT22 on an Arduino Uno or ESP32. Pinout, the pull-up resistor it needs and a short sketch.","image":"https://circuitlabs.ca/img/parts/temperature-and-humidity-sensor-dht11.webp","url":"https://circuitlabs.ca/parts/dht11","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parts","item":"https://circuitlabs.ca/parts/"},{"@type":"ListItem","position":2,"name":"DHT11 and DHT22","item":"https://circuitlabs.ca/parts/dht11"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>DHT11 and DHT22</h1><p class="lead">Temperature and humidity over a single wire. The blue DHT11 is the simple one, the white DHT22 is more precise.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  <ul class="pj-parts pj-shots"><li><img src="/img/parts/temperature-and-humidity-sensor-dht11.webp" alt="3D model of Temperature &amp; humidity sensor" width="420" height="420"><span>Temperature &amp; humidity sensor</span></li><li><img src="/img/parts/temperature-and-humidity-sensor-dht22.webp" alt="3D model of Temperature &amp; humidity sensor (precise)" width="420" height="420"><span>Temperature &amp; humidity sensor (precise)</span></li></ul>
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+<table><tbody><tr><th scope="row">DHT11</th><td>-20 to 60 °C, ±2 °C</td></tr><tr><th scope="row">DHT22</th><td>-40 to 80 °C, ±0.5 °C</td></tr><tr><th scope="row">Supply</th><td>3.3 to 5.5 V</td></tr><tr><th scope="row">Speed</th><td>One reading every 2 seconds</td></tr></tbody></table></div><div><h2>Boards</h2>
+<table><tbody><tr><th scope="row">Arduino Uno</th><td>With the DHT sensor library.</td></tr><tr><th scope="row">ESP32</th><td>With the same library. Power the sensor from 3V3.</td></tr><tr><th scope="row">Raspberry Pi Pico</th><td>With the dht module in MicroPython.</td></tr></tbody></table></div></section>
+
+<section id="wiring"><h2>Pinout and wiring</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th><th scope="col">Arduino Uno</th><th scope="col">ESP32</th></tr></thead><tbody><tr><th scope="row">VCC (1)</th><td>5V</td><td>3V3</td></tr><tr><th scope="row">DATA (2)</th><td>D2, with 4.7 kΩ to 5V</td><td>GPIO4, with 4.7 kΩ to 3V3</td></tr><tr><th scope="row">Pin 3</th><td>Leave empty</td><td>Leave empty</td></tr><tr><th scope="row">GND (4)</th><td>GND</td><td>GND</td></tr></tbody></table></div></section>
+
+<section id="code"><h2>Code for the Arduino Uno</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><span class="lib">Library: DHT sensor library</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;DHT.h&gt;</span>
+
+DHT <span class="f">dht</span>(<span class="n">2</span>, DHT11);  <span class="c">// use DHT22 for the white one</span>
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  dht.<span class="f">begin</span>();
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">delay</span>(<span class="n">2000</span>);  <span class="c">// it can't be read faster</span>
+  <span class="k">float</span> t = dht.<span class="f">readTemperature</span>();
+  <span class="k">float</span> h = dht.<span class="f">readHumidity</span>();
+  <span class="k">if</span> (<span class="f">isnan</span>(t) || <span class="f">isnan</span>(h)) {
+    Serial.<span class="f">println</span>(<span class="s">&quot;no answer from the sensor&quot;</span>);
+    <span class="k">return</span>;
+  }
+  Serial.<span class="f">print</span>(t);
+  Serial.<span class="f">print</span>(<span class="s">&quot; C, &quot;</span>);
+  Serial.<span class="f">print</span>(h);
+  Serial.<span class="f">println</span>(<span class="s">&quot; %&quot;</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div></section>
+
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>Set the temperature and humidity with two sliders, so you can test a heat alarm without heating anything.</p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Why do I get nan?</summary><p>The sensor did not answer. Check the pull-up resistor on DATA, and wait 2 seconds between readings.</p></details><details><summary>DHT11 or DHT22?</summary><p>Take the DHT22 when you need freezing cold or half a degree. For a room, a DHT11 is enough.</p></details></div></section>
+
+<section><h2>A project to try next</h2>
+<div class="pj-cards "><a class="pj-card" href="/projects/temperature-fan"><div class="ph"><img src="/img/projects/arduino-temperature-sensor-controlled-fan.webp" alt="A MOSFET on a breadboard driving a small DC motor, with an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Temperature-controlled fan</b><span>The warmer it gets, the faster the fan spins. A switch turns it off.</span></a></div></section>
+
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

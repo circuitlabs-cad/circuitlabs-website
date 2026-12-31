@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 V relay module with Arduino: wiring and code - CircuitLabs</title>
+<meta name="description" content="Switch a pump or a motor with a 5 V relay module and an Arduino Uno. What COM, NO and NC mean, a wiring table and a short sketch.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/parts/relay-module-5v">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/parts/relay-module-5v">
+<meta property="og:title" content="5 V relay module with Arduino: wiring and code"><meta property="og:description" content="Switch a pump or a motor with a 5 V relay module and an Arduino Uno. What COM, NO and NC mean, a wiring table and a short sketch."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"5 V relay module with Arduino: wiring and code","description":"Switch a pump or a motor with a 5 V relay module and an Arduino Uno. What COM, NO and NC mean, a wiring table and a short sketch.","image":"https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp","url":"https://circuitlabs.ca/parts/relay-module-5v","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parts","item":"https://circuitlabs.ca/parts/"},{"@type":"ListItem","position":2,"name":"5 V relay module","item":"https://circuitlabs.ca/parts/relay-module-5v"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>5 V relay module</h1><p class="lead">A switch that your code can press. It keeps the Arduino apart from the motor, pump or lamp on the other side.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/arduino-automatic-plant-watering-system.webp" alt="A 5 V relay module switching a small pump, with an Arduino Uno" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+<table><tbody><tr><th scope="row">Supply</th><td>5 V, about 70 mA when on</td></tr><tr><th scope="row">Contacts</th><td>Up to 10 A at 30 V DC</td></tr><tr><th scope="row">COM and NO</th><td>Connected when the relay is on</td></tr><tr><th scope="row">COM and NC</th><td>Connected when the relay is off</td></tr></tbody></table></div><div><h2>Boards</h2>
+<table><tbody><tr><th scope="row">Arduino Uno</th><td>IN goes straight to a pin.</td></tr></tbody></table></div></section>
+
+<section id="wiring"><h2>Pinout and wiring</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th><th scope="col">Arduino Uno</th></tr></thead><tbody><tr><th scope="row">VCC (DC+)</th><td>5V</td></tr><tr><th scope="row">GND (DC-)</th><td>GND</td></tr><tr><th scope="row">IN</th><td>D7</td></tr><tr><th scope="row">COM</th><td>Battery +</td></tr><tr><th scope="row">NO</th><td>Motor or pump +</td></tr><tr><th scope="row">NC</th><td>Leave empty</td></tr></tbody></table></div></section>
+
+<section id="code"><h2>Code for the Arduino Uno</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> RELAY = <span class="n">7</span>;
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">digitalWrite</span>(RELAY, <span class="k">HIGH</span>);  <span class="c">// off: this module turns on with LOW</span>
+  <span class="f">pinMode</span>(RELAY, <span class="k">OUTPUT</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(RELAY, <span class="k">LOW</span>);   <span class="c">// on</span>
+  <span class="f">delay</span>(<span class="n">2000</span>);
+  <span class="f">digitalWrite</span>(RELAY, <span class="k">HIGH</span>);  <span class="c">// off</span>
+  <span class="f">delay</span>(<span class="n">2000</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div></section>
+
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>The contacts are real switches in the circuit, so you see the current start and stop on the other side. A jumper setting changes it from on-with-LOW to on-with-HIGH.</p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>Why is my relay on when it should be off?</summary><p>Most of these modules turn on with LOW. Swap HIGH and LOW in your code, or move the jumper if yours has one.</p></details><details><summary>Can I switch mains voltage with it?</summary><p>Do not do that without proper training and a closed box. Practise with batteries.</p></details></div></section>
+
+<section><h2>A project to try next</h2>
+<div class="pj-cards "><a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/arduino-automatic-plant-watering-system.webp" alt="A relay module switching a pump motor, with a soil moisture sensor and an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a></div></section>
+
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

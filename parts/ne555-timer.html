@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NE555 timer: astable circuit, pinout and formula - CircuitLabs</title>
+<meta name="description" content="Blink an LED with a 555 timer and no code. NE555 pinout, the astable wiring and the formula, with a circuit you can try in a free simulator.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/parts/ne555-timer">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/parts/ne555-timer">
+<meta property="og:title" content="NE555 timer: astable circuit, pinout and formula"><meta property="og:description" content="Blink an LED with a 555 timer and no code. NE555 pinout, the astable wiring and the formula, with a circuit you can try in a free simulator."><meta property="og:image" content="https://circuitlabs.ca/img/sim/555-timer-breadboard-9v-battery.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/sim/555-timer-breadboard-9v-battery.webp">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"NE555 timer: astable circuit, pinout and formula","description":"Blink an LED with a 555 timer and no code. NE555 pinout, the astable wiring and the formula, with a circuit you can try in a free simulator.","image":"https://circuitlabs.ca/img/sim/555-timer-breadboard-9v-battery.webp","url":"https://circuitlabs.ca/parts/ne555-timer","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parts","item":"https://circuitlabs.ca/parts/"},{"@type":"ListItem","position":2,"name":"NE555 timer","item":"https://circuitlabs.ca/parts/ne555-timer"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>NE555 timer</h1><p class="lead">A chip that keeps time with two resistors and a capacitor. It can blink an LED, make a tone or wait a few seconds, all without code.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  <div class="pj-hero ph"><img src="/img/sim/555-timer-breadboard-9v-battery.webp" alt="A 555 timer circuit on a breadboard with its LED lit, powered by a 9 V battery" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+<table><tbody><tr><th scope="row">Supply</th><td>4.5 to 16 V</td></tr><tr><th scope="row">Output</th><td>Up to 200 mA</td></tr><tr><th scope="row">Blink rate</th><td>1.44 ÷ ((R1 + 2 x R2) x C)</td></tr><tr><th scope="row">One pulse</th><td>1.1 x R x C seconds</td></tr></tbody></table></div><div><h2>Boards</h2>
+<table><tbody><tr><th scope="row">No board needed</th><td>It works with a battery on its own.</td></tr></tbody></table></div></section>
+
+<section id="wiring"><h2>Pinout and circuit</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th><th scope="col">Connect to</th></tr></thead><tbody><tr><th scope="row">1 GND</th><td>Battery -</td></tr><tr><th scope="row">2 TRIG</th><td>Pin 6</td></tr><tr><th scope="row">3 OUT</th><td>LED, with a resistor to GND</td></tr><tr><th scope="row">4 RESET</th><td>Battery +</td></tr><tr><th scope="row">5 CTRL</th><td>Leave empty, or 10 nF to GND</td></tr><tr><th scope="row">6 THRES</th><td>R2 (68 kΩ) to pin 7, and C (10 µF) to GND</td></tr><tr><th scope="row">7 DISCH</th><td>R1 (10 kΩ) to battery +</td></tr><tr><th scope="row">8 VCC</th><td>Battery +</td></tr></tbody></table></div></section>
+
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>With 10 kΩ, 68 kΩ and 10 µF it blinks about once a second, in real time. Change a value and count again.</p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>How do I make it blink faster?</summary><p>Use a smaller capacitor or a smaller R2. Half the capacitor is twice the speed.</p></details><details><summary>Why does the LED stay on?</summary><p>Check that pins 2 and 6 are joined, and that the capacitor goes from there to GND.</p></details></div></section>
+
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p><p class="pj-more">More about the <a href="/breadboard-simulator">breadboard simulator</a></p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

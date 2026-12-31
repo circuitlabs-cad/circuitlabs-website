@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/breadboard-simulator">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/breadboard-simulator">
-<meta property="og:title" content="3D breadboard simulator for Windows"><meta property="og:description" content="A free virtual breadboard for Windows. Plug resistors, LEDs, transistors and a 555 timer into real holes and see the voltage and current, with no code at all."><meta property="og:image" content="https://circuitlabs.ca/img/cine/breadboard-simulator-led-resistor-potentiometer.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="3D breadboard simulator for Windows"><meta property="og:description" content="A free virtual breadboard for Windows. Plug resistors, LEDs, transistors and a 555 timer into real holes and see the voltage and current, with no code at all."><meta property="og:image" content="https://circuitlabs.ca/img/cine/breadboard-simulator-led-resistor-potentiometer.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/cine/breadboard-simulator-led-resistor-potentiometer.webp">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"3D breadboard simulator for Windows","description":"A free virtual breadboard for Windows. Plug resistors, LEDs, transistors and a 555 timer into real holes and see the voltage and current, with no code at all.","url":"https://circuitlabs.ca/breadboard-simulator","image":"https://circuitlabs.ca/img/cine/breadboard-simulator-led-resistor-potentiometer.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"about":{"@id":"https://circuitlabs.ca/#app"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I build a circuit without an Arduino?","acceptedAnswer":{"@type":"Answer","text":"Yes. A battery, a resistor and an LED are enough. A circuit without a board works as soon as it is wired, without pressing Run."}},{"@type":"Question","name":"Why does nothing happen in my circuit?","acceptedAnswer":{"@type":"Answer","text":"Check the rows first: a wire one hole off is not connected. Then check that the LED is the right way round and that both rails you use have power."}},{"@type":"Question","name":"What happens if I leave out the resistor?","acceptedAnswer":{"@type":"Answer","text":"Too much current runs through the LED. The app warns you, and the LED can burn out. Reset it and add the resistor."}},{"@type":"Question","name":"How big is the breadboard?","acceptedAnswer":{"@type":"Answer","text":"It has 400 holes: 30 rows and two rails on each side. That is the only size for now."}},{"@type":"Question","name":"Is there a version for Mac or the browser?","acceptedAnswer":{"@type":"Answer","text":"No, only for Windows 10 and 11. The circuit is calculated on your own PC, so it also works offline."}}]}]}</script>
-<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=455fb9ea85">
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -38,6 +38,9 @@
 <section class="pj-table"><h2>Parts for circuits without code</h2>
 <table><thead><tr><th scope="col">To</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">Limit or divide</th><td>Resistors and potentiometers</td></tr><tr><th scope="row">Store and smooth</th><td>Ceramic and electrolytic capacitors</td></tr><tr><th scope="row">Switch</th><td>Buttons, slide switches, transistors, MOSFETs and relays</td></tr><tr><th scope="row">Steer the current</th><td>Diodes and Zener diodes</td></tr><tr><th scope="row">Count and time</th><td>The NE555 and the 74HC595 shift register</td></tr><tr><th scope="row">Power it</th><td>Batteries, a 5 V regulator or a breadboard power supply</td></tr><tr><th scope="row">Measure it</th><td>The multimeter and the oscilloscope</td></tr></tbody></table><p class="pj-libs">When it works, the app can list what to buy and show the build step by step.</p></section>
 
+<section><h2>Good parts to start with</h2>
+<ul class="pj-parts"><li><a href="/parts/ne555-timer"><img src="/img/parts/555-timer-ne555.webp" alt="3D model of NE555 timer" width="420" height="420" loading="lazy"><span>NE555 timer</span></a></li><li><a href="/parts/potentiometer"><img src="/img/parts/potentiometer.webp" alt="3D model of Potentiometer" width="420" height="420" loading="lazy"><span>Potentiometer</span></a></li></ul><p class="pj-libs"><a href="/parts/">See all parts</a></p></section>
+
 <section><h2>Bigger builds on a breadboard</h2>
 <div class="pj-cards three"><a class="pj-card" href="/projects/temperature-fan"><div class="ph"><img src="/img/projects/arduino-temperature-sensor-controlled-fan.webp" alt="A MOSFET on a breadboard driving a small DC motor, with an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Temperature-controlled fan</b><span>A MOSFET, a diode and a motor with its own batteries.</span></a>
 <a class="pj-card" href="/projects/security-alarm"><div class="ph"><img src="/img/projects/arduino-pir-motion-sensor-alarm.webp" alt="An alarm on a breadboard with a PIR motion sensor, a light sensor, a buzzer and an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>Night-time security alarm</b><span>Three sensors and a transistor on one board.</span></a>
@@ -50,7 +53,7 @@
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
   <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>

@@ -1,0 +1,40 @@
+# CircuitLabs
+
+> A free, offline 3D circuit simulator for Windows 10 and 11. It runs your own Arduino Uno and ESP32 code (C++) and Raspberry Pi Pico code (MicroPython) on emulated chips, and calculates the voltage and current of every part. Public beta, no account.
+
+Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. There is no Mac, Linux or browser version. CircuitLabs is not related to CircuitLab.
+
+## Start
+- [Download](https://circuitlabs.ca/download)
+- [Offline ESP32 simulator for Windows](https://circuitlabs.ca/esp32-simulator)
+- [Free offline Arduino Uno simulator for Windows](https://circuitlabs.ca/arduino-simulator)
+- [Raspberry Pi Pico simulator for Windows](https://circuitlabs.ca/raspberry-pi-pico-simulator)
+- [3D breadboard simulator for Windows](https://circuitlabs.ca/breadboard-simulator)
+- [Compared with Wokwi and Tinkercad](https://circuitlabs.ca/alternatives)
+
+## Projects with wiring and code
+- [Arduino blink: flash and fade an LED](https://circuitlabs.ca/projects/blink-led)
+- [Arduino ultrasonic sensor: HC-SR04 wiring and code](https://circuitlabs.ca/projects/ultrasonic-sensor)
+- [Arduino temperature sensor that controls a fan](https://circuitlabs.ca/projects/temperature-fan)
+- [Arduino Uno LCD menu with a potentiometer](https://circuitlabs.ca/projects/lcd-menu)
+- [Arduino Uno 8x8 RGB LED matrix with FastLED](https://circuitlabs.ca/projects/led-matrix)
+- [Arduino Uno security alarm with a PIR motion sensor](https://circuitlabs.ca/projects/security-alarm)
+- [Arduino Uno automatic plant watering system](https://circuitlabs.ca/projects/plant-watering)
+- [ESP32 with an HC-SR04 ultrasonic distance sensor](https://circuitlabs.ca/projects/esp32-distance-sensor)
+- [ESP32 with a 16x2 I2C LCD and a level shifter](https://circuitlabs.ca/projects/esp32-lcd)
+- [Raspberry Pi Pico LED dimmer in MicroPython](https://circuitlabs.ca/projects/pico-dimmer)
+
+## Parts with pinout, wiring and code
+- [All parts](https://circuitlabs.ca/parts/)
+- [HC-SR04 ultrasonic sensor](https://circuitlabs.ca/parts/hc-sr04)
+- [ILI9341 2.8 inch TFT](https://circuitlabs.ca/parts/ili9341-tft)
+- [16x2 LCD with I2C](https://circuitlabs.ca/parts/lcd-1602-i2c)
+- [SSD1306 0.96 inch OLED](https://circuitlabs.ca/parts/ssd1306-oled)
+- [WS2812B LED strip and rings](https://circuitlabs.ca/parts/ws2812b)
+- [DHT11 and DHT22](https://circuitlabs.ca/parts/dht11)
+- [SG90 servo](https://circuitlabs.ca/parts/sg90-servo)
+- [5 V relay module](https://circuitlabs.ca/parts/relay-module-5v)
+- [NE555 timer](https://circuitlabs.ca/parts/ne555-timer)
+- [Potentiometer](https://circuitlabs.ca/parts/potentiometer)
+- [Soil moisture sensor](https://circuitlabs.ca/parts/soil-moisture-sensor)
+- [HC-SR501 PIR motion sensor](https://circuitlabs.ca/parts/pir-hc-sr501)

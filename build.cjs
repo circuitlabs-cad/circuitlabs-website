@@ -41,7 +41,7 @@ const legal = async (f) => {
 const page = (name, title, about, body) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} - CircuitLabs</title>
 <meta name="description" content="${about}"><link rel="canonical" href="https://circuitlabs.ca/${name}.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/${name}.html"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/${name}.html"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg">
 <link rel="icon" href="brand/app-icon-256.png" type="image/png" sizes="256x256"><link rel="stylesheet" href="styles.css"></head>
 <body class="doc"><header class="nav"><a class="logo" href="/"><img src="brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a><a class="nav-link" href="/">Back to the main page</a></header>
 <main class="legal">${body.replace(/<h2>(.*?)<\/h2>/, '<h1>$1</h1>')}</main><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics --></body></html>
@@ -77,13 +77,8 @@ const page = (name, title, about, body) => `<!doctype html>
     if (gone.length) fs.writeFileSync(path.join(root, 'backup', `blog-posts-removed-${Date.now()}.json`), JSON.stringify(gone, null, 1)); // taken off the site since the last time
     fs.writeFileSync(copy, JSON.stringify(posts, null, 1) + '\n'); console.log(`blog posts: ${posts.length}`);
   } catch (e) { console.log(`NOTE: the blog posts could not be read (${e.message}). The page keeps the ${old.length} of last time and still loads new ones by itself.`); if (!fs.existsSync(copy)) fs.writeFileSync(copy, '[]\n'); }
-  require('./projects.cjs'); // the project pages, with the code and names of this version's examples
-  // every page counts its visits (see server/downloads and the privacy policy), unless the browser asks not to
+  // every page counts its visits (see server/downloads and the privacy policy), unless the browser asks not to; projects.cjs puts it in the pages
   fs.writeFileSync(path.join(__dirname, 'visit.js'), !COUNTER ? '// off\n' : fs.readFileSync(path.join(__dirname, '../server/downloads/visit.js'), 'utf8').replace('__COUNTER__', COUNTER));
-  for (const d of ['', 'projects']) for (const n of fs.readdirSync(path.join(__dirname, d)).filter((n) => n.endsWith('.html'))) {
-    const at = path.join(__dirname, d, n), html = fs.readFileSync(at, 'utf8').replace(/<script src="\/visit\.js[^>]*><\/script>/g, '');
-    if (!html.includes('</body>')) throw new Error(n + ' has no </body>');
-    fs.writeFileSync(at, html.replace('</body>', () => `<script src="/visit.js?v=${stamp('visit.js')}"${n === '404.html' ? ' data-page="/404"' : ''} defer></script></body>`));
-  }
+  require('./projects.cjs'); // the project, part, simulator and blog pages, with the code and names of this version's examples
   console.log(`website ready: ${version}, ${parts.length} parts, download link ${DOWNLOAD_BASE || 'NOT SET'}`);
 })();

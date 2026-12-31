@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/raspberry-pi-pico-simulator">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/raspberry-pi-pico-simulator">
-<meta property="og:title" content="Raspberry Pi Pico simulator for Windows"><meta property="og:description" content="Run MicroPython on a simulated Raspberry Pi Pico. Offline Pico simulator for Windows with the official firmware, ADC, PWM, NeoPixels and I2C displays."><meta property="og:image" content="https://circuitlabs.ca/img/sim/raspberry-pi-pico-neopixel-matrix.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Raspberry Pi Pico simulator for Windows"><meta property="og:description" content="Run MicroPython on a simulated Raspberry Pi Pico. Offline Pico simulator for Windows with the official firmware, ADC, PWM, NeoPixels and I2C displays."><meta property="og:image" content="https://circuitlabs.ca/img/sim/raspberry-pi-pico-neopixel-matrix.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/sim/raspberry-pi-pico-neopixel-matrix.webp">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Raspberry Pi Pico simulator for Windows","description":"Run MicroPython on a simulated Raspberry Pi Pico. Offline Pico simulator for Windows with the official firmware, ADC, PWM, NeoPixels and I2C displays.","url":"https://circuitlabs.ca/raspberry-pi-pico-simulator","image":"https://circuitlabs.ca/img/sim/raspberry-pi-pico-neopixel-matrix.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"about":{"@id":"https://circuitlabs.ca/#app"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need Thonny?","acceptedAnswer":{"@type":"Answer","text":"No. The editor, the Run button and the serial monitor are in the app. Your main.py is a normal file, so you can open it in Thonny later and save it to a real Pico."}},{"@type":"Question","name":"Does it work without internet?","acceptedAnswer":{"@type":"Answer","text":"Yes. MicroPython comes with the app, so once it is installed a Pico project needs no internet at all."}},{"@type":"Question","name":"Which Pico is it?","acceptedAnswer":{"@type":"Answer","text":"The original Raspberry Pi Pico with the RP2040 chip, without wireless."}},{"@type":"Question","name":"Can I run CircuitPython?","acceptedAnswer":{"@type":"Answer","text":"No, only MicroPython. Many programs are easy to change: CircuitPython uses board and digitalio where MicroPython uses machine."}}]}]}</script>
-<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=455fb9ea85">
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -44,6 +44,9 @@
 <section class="pj-plain"><h2>A first Pico project</h2>
 <p>Dim an LED with a knob and jump to full brightness with a button. <a href="/projects/pico-dimmer">The LED dimmer</a> uses the ADC, PWM and a pull-up in one short program.</p></section>
 
+<section><h2>Parts that suit a 3.3 V Pico</h2>
+<ul class="pj-parts"><li><a href="/parts/potentiometer"><img src="/img/parts/potentiometer.webp" alt="3D model of Potentiometer" width="420" height="420" loading="lazy"><span>Potentiometer</span></a></li><li><a href="/parts/ssd1306-oled"><img src="/img/parts/oled-0-96-128x64-i2c-ssd1306.webp" alt="3D model of SSD1306 0.96 inch OLED" width="420" height="420" loading="lazy"><span>SSD1306 0.96 inch OLED</span></a></li><li><a href="/parts/ili9341-tft"><img src="/img/parts/tft-2-8-240x320-spi-touch-ili9341.webp" alt="3D model of ILI9341 2.8 inch TFT" width="420" height="420" loading="lazy"><span>ILI9341 2.8 inch TFT</span></a></li><li><a href="/parts/dht11"><img src="/img/parts/temperature-and-humidity-sensor-dht11.webp" alt="3D model of DHT11 and DHT22" width="420" height="420" loading="lazy"><span>DHT11 and DHT22</span></a></li></ul><p class="pj-libs"><a href="/parts/">See all parts</a></p></section>
+
 <section class="pj-faq"><h2>Questions</h2>
 <div><details><summary>Do I need Thonny?</summary><p>No. The editor, the Run button and the serial monitor are in the app. Your main.py is a normal file, so you can open it in Thonny later and save it to a real Pico.</p></details><details><summary>Does it work without internet?</summary><p>Yes. MicroPython comes with the app, so once it is installed a Pico project needs no internet at all.</p></details><details><summary>Which Pico is it?</summary><p>The original Raspberry Pi Pico with the RP2040 chip, without wireless.</p></details><details><summary>Can I run CircuitPython?</summary><p>No, only MicroPython. Many programs are easy to change: CircuitPython uses board and digitalio where MicroPython uses machine.</p></details></div></section>
 
@@ -51,7 +54,7 @@
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
   <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>

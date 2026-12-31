@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soil moisture sensor with Arduino: wiring and code - CircuitLabs</title>
+<meta name="description" content="Read a soil moisture sensor (YL-69 with LM393) with an Arduino Uno. What AO and DO do, a wiring table and a sketch that prints wet or dry.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/parts/soil-moisture-sensor">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/parts/soil-moisture-sensor">
+<meta property="og:title" content="Soil moisture sensor with Arduino: wiring and code"><meta property="og:description" content="Read a soil moisture sensor (YL-69 with LM393) with an Arduino Uno. What AO and DO do, a wiring table and a sketch that prints wet or dry."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp">
+<link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Soil moisture sensor with Arduino: wiring and code","description":"Read a soil moisture sensor (YL-69 with LM393) with an Arduino Uno. What AO and DO do, a wiring table and a sketch that prints wet or dry.","image":"https://circuitlabs.ca/img/projects/arduino-automatic-plant-watering-system.webp","url":"https://circuitlabs.ca/parts/soil-moisture-sensor","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Parts","item":"https://circuitlabs.ca/parts/"},{"@type":"ListItem","position":2,"name":"Soil moisture sensor","item":"https://circuitlabs.ca/parts/soil-moisture-sensor"}]}]}</script>
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="pj">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+<main id="main" class="wrap">
+<div class="pj-top">
+  <div><p class="crumb"><a href="/parts/">Parts</a></p><h1>Soil moisture sensor</h1><p class="lead">Two metal legs that you push into the soil. Wet soil conducts better, and that is what the sensor measures.</p>
+    <div class="actions"><a class="btn" href="/download">Try it in CircuitLabs</a><a class="btn ghost" href="#wiring">See the wiring</a></div></div>
+  <div class="pj-hero ph"><img src="/img/projects/arduino-automatic-plant-watering-system.webp" alt="An automatic plant watering circuit with a soil sensor and an Arduino Uno" width="1920" height="1080" fetchpriority="high"></div>
+</div>
+
+<section class="pj-two"><div><h2>At a glance</h2>
+<table><tbody><tr><th scope="row">Supply</th><td>3.3 to 5 V</td></tr><tr><th scope="row">AO</th><td>High when dry, lower when wet</td></tr><tr><th scope="row">DO</th><td>LOW when wetter than the knob setting</td></tr><tr><th scope="row">Type</th><td>YL-69 probe with an LM393 board</td></tr></tbody></table></div><div><h2>Boards</h2>
+<table><tbody><tr><th scope="row">Arduino Uno</th><td>AO to an analog pin.</td></tr><tr><th scope="row">ESP32</th><td>Power it from 3V3, so AO stays below 3.3 V.</td></tr></tbody></table></div></section>
+
+<section id="wiring"><h2>Pinout and wiring</h2>
+<div class="pj-pins"><table><thead><tr><th scope="col">Pin</th><th scope="col">Arduino Uno</th><th scope="col">ESP32</th></tr></thead><tbody><tr><th scope="row">VCC</th><td>D8</td><td>GPIO25</td></tr><tr><th scope="row">GND</th><td>GND</td><td>GND</td></tr><tr><th scope="row">AO</th><td>A0</td><td>GPIO34</td></tr><tr><th scope="row">DO</th><td>Leave empty</td><td>Leave empty</td></tr></tbody></table></div></section>
+
+<section id="code"><h2>Code for the Arduino Uno</h2>
+<div class="pj-code"><div class="pj-bar"><span>main.cpp</span><button type="button" id="copy">Copy</button></div>
+<pre id="src" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;Arduino.h&gt;</span>
+
+<span class="k">const</span> <span class="k">int</span> POWER = <span class="n">8</span>;  <span class="c">// only on while reading, so the probe lasts longer</span>
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+  <span class="f">pinMode</span>(POWER, <span class="k">OUTPUT</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(POWER, <span class="k">HIGH</span>);
+  <span class="f">delay</span>(<span class="n">20</span>);
+  <span class="k">int</span> raw = <span class="f">analogRead</span>(A0);  <span class="c">// high = dry, low = wet</span>
+  <span class="f">digitalWrite</span>(POWER, <span class="k">LOW</span>);
+
+  Serial.<span class="f">print</span>(raw);
+  Serial.<span class="f">println</span>(raw &gt; <span class="n">600</span> ? <span class="s">&quot;  dry&quot;</span> : <span class="s">&quot;  wet&quot;</span>);
+  <span class="f">delay</span>(<span class="n">1000</span>);
+}</code></pre><button type="button" class="more-code" id="more" hidden>Show all the code</button></div></section>
+
+<section class="pj-plain"><h2>In the simulator</h2>
+<p>Set the moisture from 0 to 100 % with a slider and see when your pump would start.</p></section>
+
+<section class="pj-faq"><h2>Questions</h2>
+<div><details><summary>What number means dry?</summary><p>It depends on your soil. Read it once in dry soil and once just after watering, and take a number in between.</p></details><details><summary>Why does the probe rust?</summary><p>Current through wet soil eats the metal. Power the sensor only while you read it, as in the sketch above.</p></details></div></section>
+
+<section><h2>A project to try next</h2>
+<div class="pj-cards "><a class="pj-card" href="/projects/plant-watering"><div class="ph"><img src="/img/projects/arduino-automatic-plant-watering-system.webp" alt="A relay module switching a pump motor, with a soil moisture sensor and an Arduino Uno behind it" width="1920" height="1080" loading="lazy"></div><b>Automatic plant watering</b><span>A soil sensor checks the plant every second and switches on a pump when the soil gets too dry.</span></a></div></section>
+
+<section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p></div><a class="btn" href="/download">Download the free beta</a></section>
+</main>
+<footer><div class="wrap">
+  <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="/traces.js?v=cd7552f92d" defer></script>
+<script src="/projects.js?v=71524751a2" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script></body>
+</html>

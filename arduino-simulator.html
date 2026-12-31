@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#0c0e11">
 <link rel="canonical" href="https://circuitlabs.ca/arduino-simulator">
 <meta property="og:type" content="article"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/arduino-simulator">
-<meta property="og:title" content="Free offline Arduino Uno simulator for Windows"><meta property="og:description" content="A free Arduino simulator that works offline on Windows. Wire an Arduino Uno in 3D, run your own sketch on an emulated ATmega328P and measure every signal."><meta property="og:image" content="https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free offline Arduino Uno simulator for Windows"><meta property="og:description" content="A free Arduino simulator that works offline on Windows. Wire an Arduino Uno in 3D, run your own sketch on an emulated ATmega328P and measure every signal."><meta property="og:image" content="https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Free offline Arduino Uno simulator for Windows","description":"A free Arduino simulator that works offline on Windows. Wire an Arduino Uno in 3D, run your own sketch on an emulated ATmega328P and measure every signal.","url":"https://circuitlabs.ca/arduino-simulator","image":"https://circuitlabs.ca/img/sim/arduino-uno-oled-display.webp","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"about":{"@id":"https://circuitlabs.ca/#app"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I learn Arduino without buying a board?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app has a short tutorial and ready-made Uno examples. Open one, run it, then change the code or the wiring and see what happens."}},{"@type":"Question","name":"Is this the same as the Arduino IDE?","acceptedAnswer":{"@type":"Answer","text":"No. The IDE writes code for a board you have. Here the board, the parts and the wires are simulated as well. A sketch from the IDE works after you paste it below #include \u003cArduino.h>."}},{"@type":"Question","name":"Can I simulate a Nano or a Mega?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The Uno R3 is the only Arduino board for now. A Nano uses the same chip, so most of its sketches run on the Uno too."}},{"@type":"Question","name":"Does the 2.8 inch TFT work with an Uno?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Adafruit ILI9341. Its signal pins are made for 3.3 V, so an Uno needs level shifting. SD cards and RFID readers do not work yet."}}]}]}</script>
-<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=455fb9ea85">
+<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/#parts">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -38,6 +38,9 @@
 <section class="pj-plain"><h2>Look inside while it runs</h2>
 <ul><li>The serial monitor shows what Serial.print() sends</li><li>The logic analyzer draws the signals on the pins</li><li>The probe reads the voltage of any pin or wire</li></ul></section>
 
+<section><h2>Pinouts and code for the Uno</h2>
+<ul class="pj-parts"><li><a href="/parts/hc-sr04"><img src="/img/parts/ultrasonic-distance-sensor-hc-sr04.webp" alt="3D model of HC-SR04 ultrasonic sensor" width="420" height="420" loading="lazy"><span>HC-SR04 ultrasonic sensor</span></a></li><li><a href="/parts/sg90-servo"><img src="/img/parts/micro-servo-sg90.webp" alt="3D model of SG90 servo" width="420" height="420" loading="lazy"><span>SG90 servo</span></a></li><li><a href="/parts/relay-module-5v"><img src="/img/parts/relay-module-5v.webp" alt="3D model of 5 V relay module" width="420" height="420" loading="lazy"><span>5 V relay module</span></a></li><li><a href="/parts/soil-moisture-sensor"><img src="/img/parts/soil-moisture-sensor.webp" alt="3D model of Soil moisture sensor" width="420" height="420" loading="lazy"><span>Soil moisture sensor</span></a></li><li><a href="/parts/ws2812b"><img src="/img/parts/ws2812b-strip-1-m-60-leds.webp" alt="3D model of WS2812B LED strip and rings" width="420" height="420" loading="lazy"><span>WS2812B LED strip and rings</span></a></li><li><a href="/parts/dht11"><img src="/img/parts/temperature-and-humidity-sensor-dht11.webp" alt="3D model of DHT11 and DHT22" width="420" height="420" loading="lazy"><span>DHT11 and DHT22</span></a></li></ul><p class="pj-libs"><a href="/parts/">See all parts</a></p></section>
+
 <section><h2>First Arduino projects</h2>
 <div class="pj-cards three"><a class="pj-card" href="/projects/blink-led"><div class="ph"><img src="/img/projects/arduino-blink-led-breadboard.webp" alt="A red LED on a breadboard, wired to an Arduino Uno through a 220 ohm resistor" width="1920" height="1080" loading="lazy"></div><b>Blinking LED</b><span>Start here if this is your first circuit.</span></a>
 <a class="pj-card" href="/projects/ultrasonic-sensor"><div class="ph"><img src="/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp" alt="An HC-SR04 ultrasonic sensor on a breadboard, wired to an Arduino Uno" width="1920" height="1080" loading="lazy"></div><b>Ultrasonic distance sensor</b><span>Your first sensor, with four wires.</span></a>
@@ -50,7 +53,7 @@
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
   <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>
