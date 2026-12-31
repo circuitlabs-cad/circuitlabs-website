@@ -9,9 +9,9 @@ const RELEASES = 'https://github.com/circuitlabs-cad/circuitlabs-downloads';
 // the headline number on the main page; the line under it says how many are really in this version
 const PARTS_SHOWN = 107;
 // the version of the terms shown on the website; terms.html is only made again when this matches src/legal/eula.ts
-const TERMS_ONLINE = '2.3';
+const TERMS_ONLINE = '2.4';
 // the same for the privacy policy: raise it to 2.7 together with the app version that counts copies in use (electron/usage.cjs)
-const PRIVACY_ONLINE = '2.9';
+const PRIVACY_ONLINE = '3.0';
 
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const DOWNLOAD_BASE = RELEASES && `${RELEASES}/releases/download/v${version}/`;
