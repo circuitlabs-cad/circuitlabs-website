@@ -11,7 +11,7 @@
 <meta property="og:title" content="Arduino ultrasonic sensor: HC-SR04 wiring and code"><meta property="og:description" content="Wire an HC-SR04 to an Arduino Uno and print the distance in centimetres. Four wires, pulseIn() instead of a library, and a simulator to test it in."><meta property="og:image" content="https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arduino ultrasonic sensor: HC-SR04 wiring and code","description":"Wire an HC-SR04 to an Arduino Uno and print the distance in centimetres. Four wires, pulseIn() instead of a library, and a simulator to test it in.","image":["https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04.webp","https://circuitlabs.ca/img/projects/arduino-ultrasonic-sensor-hc-sr04-wiring.webp"],"url":"https://circuitlabs.ca/projects/ultrasonic-sensor","author":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Projects","item":"https://circuitlabs.ca/projects/"},{"@type":"ListItem","position":2,"name":"Ultrasonic distance sensor","item":"https://circuitlabs.ca/projects/ultrasonic-sensor"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How far can an HC-SR04 measure?","acceptedAnswer":{"@type":"Answer","text":"From about 2 cm to 4 m, with something hard and flat in front of it."}},{"@type":"Question","name":"Why does it print \"out of range\"?","acceptedAnswer":{"@type":"Answer","text":"No echo came back in time. The object may be too far away, soft like a curtain, or turned at an angle. Also check that TRIG and ECHO are not swapped."}},{"@type":"Question","name":"Can I use it with an ESP32?","acceptedAnswer":{"@type":"Answer","text":"Yes, but its echo pin gives 5 V and an ESP32 pin is made for 3.3 V. The ESP32 version adds two resistors for that."}}]}]}</script>
-<link rel="stylesheet" href="/styles.css?v=6841d48f3f"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<link rel="stylesheet" href="/styles.css?v=c2a9b113db"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/pricing">Pricing</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
   <a class="btn small" href="/download">Download</a>
 </header>
 <main id="main" class="wrap">
@@ -103,7 +103,7 @@ distance: 25.0 cm</code></pre></section>
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
   <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>

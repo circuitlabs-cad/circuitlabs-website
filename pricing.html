@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- When payments are online: change data-payments="soon" to "live". That swaps "Coming soon" for the buy buttons. Nothing else to edit. -->
+<html lang="en" data-payments="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing - CircuitLabs</title>
+<meta name="description" content="The CircuitLabs 3D circuit simulator is free. Add all 382 electronics and coding lessons for US$29 once, or with Pro for US$6 a month.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="canonical" href="https://circuitlabs.ca/pricing">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CircuitLabs"><meta property="og:url" content="https://circuitlabs.ca/pricing">
+<meta property="og:title" content="CircuitLabs pricing"><meta property="og:description" content="The simulator is free. Add the lessons once, or subscribe.">
+<meta property="og:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg">
+<link rel="icon" href="brand/app-icon-256.png" type="image/png" sizes="256x256">
+<link rel="stylesheet" href="styles.css?v=c2a9b113db">
+<link rel="stylesheet" href="pricing.css?v=504be8c62a">
+</head>
+<body class="price-page">
+<canvas id="traces" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/pricing">Pricing</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <a class="btn small" href="/download">Download</a>
+</header>
+
+<main id="main">
+<section class="wrap p-head">
+  <h1>The simulator is free.<br>Pay only to learn more.</h1>
+  <p>Build and run circuits at no cost. Add the lessons when you want them.</p>
+</section>
+
+<section class="wrap tiers" aria-label="Plans">
+
+  <article class="tier t-free">
+    <svg class="emblem" viewBox="0 0 64 24" aria-hidden="true">
+      <path class="c-side" d="M0.47 7.83L4.61 3.81V20.18L0.47 16.03Z"/><path class="c-face" d="M4.61 3.81H18.45V7.91H10.89L9.45 9.35V14.65L10.89 16.09H18.45V20.18H4.61Z"/>
+      <g class="plug"><path class="pin" d="M11.25 9.53h7.22v4.78h-7.22z"/><path class="grip" d="M18.47 9.53h5.09v4.78h-5.09z"/></g>
+    </svg>
+    <h2>Free</h2>
+    <div class="cost"><p class="price">$0</p><p class="per">No card needed</p></div>
+    <ul>
+      <li>The 3D simulator</li>
+      <li>Arduino Uno, ESP32 and Raspberry Pi Pico</li>
+      <li>Every part and tool it has today</li>
+      <li>Write, build and run your own code</li>
+      <li class="when-live">12 starter lessons on the web</li>
+    </ul>
+    <a class="btn ghost" href="/download">Download for Windows</a>
+  </article>
+
+  <article class="tier t-lessons">
+    <svg class="emblem" viewBox="0 0 64 24" aria-hidden="true">
+      <path class="c-side" d="M0.47 7.83L4.61 3.81V20.18L0.47 16.03Z"/><path class="c-face" d="M4.61 3.81H18.45V7.91H10.89L9.45 9.35V14.65L10.89 16.09H18.45V20.18H4.61Z"/>
+      <g class="plug"><path class="pin" d="M11.25 9.53h7.22v4.78h-7.22z"/><path class="grip" d="M18.47 9.53h5.09v4.78h-5.09z"/></g>
+    </svg>
+    <h2>Lessons</h2>
+    <div class="cost"><p class="price">$29</p><p class="per">US dollars, paid once</p></div>
+    <ul>
+      <li>Everything in Free</li>
+      <li>All 382 electronics and coding lessons</li>
+      <li>On the web and in the PC app</li>
+      <li>No subscription</li>
+    </ul>
+    <a class="btn when-live" href="https://app.circuitlabs.ca/account">Get the lessons</a>
+    <span class="btn when-soon" aria-disabled="true">Coming soon</span>
+  </article>
+
+  <article class="tier t-pro">
+    <svg class="emblem" viewBox="0 0 64 24" aria-hidden="true">
+      <path class="wire" d="M23.5 11.92H34L39 6.9H64"/><path class="current" pathLength="100" d="M23.5 11.92H34L39 6.9H64"/>
+      <path class="c-side" d="M0.47 7.83L4.61 3.81V20.18L0.47 16.03Z"/><path class="c-face" d="M4.61 3.81H18.45V7.91H10.89L9.45 9.35V14.65L10.89 16.09H18.45V20.18H4.61Z"/>
+      <g class="plug"><path class="pin" d="M11.25 9.53h7.22v4.78h-7.22z"/><path class="grip" d="M18.47 9.53h5.09v4.78h-5.09z"/></g>
+    </svg>
+    <div class="t-name"><h2>Pro</h2>
+      <fieldset class="bill"><legend>Pay for Pro</legend>
+        <label><input type="radio" name="bill" value="month" checked><span>Monthly</span></label>
+        <label><input type="radio" name="bill" value="year"><span>Yearly</span></label>
+      </fieldset>
+    </div>
+    <div class="cost by-month"><p class="price">$6</p><p class="per">US dollars a month</p></div>
+    <div class="cost by-year"><p class="price">$48</p><p class="per">US dollars a year. Saves $24.</p></div>
+    <ul>
+      <li>Everything in Free</li>
+      <li>All 382 lessons while you subscribe</li>
+      <li>On the web and in the PC app</li>
+      <li>Cancel on your account page</li>
+    </ul>
+    <a class="btn when-live" href="https://app.circuitlabs.ca/account">Get Pro</a>
+    <span class="btn when-soon" aria-disabled="true">Coming soon</span>
+  </article>
+</section>
+
+<section class="wrap school">
+  <div><h2>Teaching a class?</h2><p>Classroom and school plans are in the works. Tell us what your class needs and we will write back.</p></div>
+  <a class="btn ghost" href="mailto:hello@circuitlabs.ca?subject=CircuitLabs%20for%20my%20school">Email us</a>
+</section>
+
+<section class="faq wrap" id="questions">
+  <h2>Before you pay</h2>
+  <div>
+    <details open><summary>Should I get Lessons or Pro?</summary><p>Both open the same 382 lessons. Lessons costs less if you will use them for five months or longer. Pro costs less if you only need them for a month or two.</p></details>
+    <details><summary>Will the simulator stay free?</summary><p>That is the plan. CircuitLabs is in beta now, and we intend to keep the simulator free afterwards and earn from optional extras such as the lessons.</p></details>
+    <details><summary>What happens when I cancel Pro?</summary><p>It keeps working until the end of the time you paid for. After that the paid lessons close, and you still have everything in Free.</p></details>
+    <details><summary>How many devices can I use?</summary><p>Your account is for you alone. It works in up to 3 browsers at a time, and in the PC app on up to 2 computers.</p></details>
+    <details><summary>How do I pay?</summary><p>By card, on a page run by Stripe. We never see your full card number. Prices are in US dollars, so your bank may convert them.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span class="logo"><img src="brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
+  <p>Arduino, ESP32 and Raspberry Pi are trademarks of their owners. CircuitLabs is not affiliated with them.<br>&copy; 2027 CircuitLabs. All rights reserved.</p>
+</div></footer>
+<script src="traces.js?v=cd7552f92d" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/visit.js?v=f002addec3" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* The pricing page only; everything shared is in styles.css.
+   Each plan wears the CircuitLabs mark in a different state: unplugged (Free), plugged in (Lessons), powered (Pro). */
+[data-payments=soon] .when-live, [data-payments=live] .when-soon { display: none; }
+
+.p-head { padding-top: 148px; text-align: center; }
+.p-head h1 { font-size: clamp(34px, 4.8vw, 60px); }
+.p-head p { margin-top: 20px; font-size: 19px; }
+
+.tiers { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 20px; }
+.tier { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; min-width: 0; padding: 32px; border: 1px solid var(--bd); border-radius: 16px; background: var(--s1); overflow: hidden; }
+.tier h2 { font-size: 24px; line-height: 38px; }
+.t-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.price { margin-top: 10px; color: var(--t1); font: 600 60px/1.1 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; letter-spacing: -.04em; }
+.per { margin-top: 6px; font-size: 16px; }
+.tier ul { margin: 26px 0 32px; padding: 24px 0 0; border-top: 1px solid var(--bd); list-style: none; display: grid; gap: 12px; align-content: start; }
+.tier li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; color: var(--t1); }
+.tier li::before { content: ''; position: absolute; left: 3px; top: 5px; width: 6px; height: 11px; border: solid var(--atext); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.tier .btn { width: 100%; }
+
+/* the mark; its wide box lets Pro's wire run out through the card's edge */
+.emblem { display: block; width: calc(100% + 32px); max-width: none; height: auto; margin-bottom: 26px; overflow: visible; }
+.c-side { fill: #6686df; } .c-face { fill: #7398fd; } .pin { fill: #747474; } .grip { fill: #b0b0b0; }
+.t-free .c-side { fill: #353b44; } .t-free .c-face { fill: #4a525e; } .t-free .pin { fill: #5c6069; } .t-free .grip { fill: #878c95; }
+.t-free .plug { transform: translateX(13px); }
+.t-lessons .plug, .t-pro .plug { animation: plug-in 700ms 250ms var(--ease) backwards; }
+@keyframes plug-in { from { transform: translateX(13px); } }
+.t-pro { border-color: rgba(140, 195, 255, .6); box-shadow: 0 0 22px rgba(125, 190, 255, .2), 0 0 90px rgba(110, 180, 255, .16); }
+.t-pro .c-side { fill: #7fa0ff; } .t-pro .c-face { fill: #a9c3ff; }
+.wire, .current { fill: none; stroke-linejoin: round; } .wire { stroke: #3d5fae; stroke-width: 1.3; }
+.current { stroke: #dbe7ff; stroke-width: 1.3; stroke-dasharray: 14 86; animation: current 2.6s linear infinite; }
+@keyframes current { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
+
+/* monthly or yearly */
+.bill { margin: 0; padding: 3px; border: 1px solid var(--bd2); border-radius: 8px; display: flex; background: var(--s0); }
+.bill legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bill label { position: relative; cursor: pointer; } .bill input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bill span { display: block; padding: 0 11px; border-radius: 5px; font-size: 14px; line-height: 30px; color: var(--t2); }
+.bill :checked + span { background: var(--s3); color: var(--t1); } .bill :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t-pro:has([value=month]:checked) .by-year, .t-pro:has([value=year]:checked) .by-month { display: none; }
+
+.school { margin-top: 20px; padding: 30px 32px; border: 1px solid var(--bd); border-radius: 16px; background: var(--s1); display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.school h2 { font-size: 24px; } .school p { margin-top: 8px; } .school .btn { flex: none; }
+
+@media (max-width: 1020px) {
+  .tiers { grid-template-columns: minmax(0, 520px); grid-template-rows: none; justify-content: center; row-gap: 16px; }
+  .tier { grid-row: auto; grid-template-rows: none; }
+  .emblem { width: min(290px, 100%); } .t-pro .emblem { width: calc(100% + 32px); max-width: 490px; }
+  .school { max-width: 520px; flex-direction: column; align-items: stretch; gap: 20px; }
+}
+@media (max-width: 860px) {
+  .p-head { padding-top: 112px; } .p-head p { font-size: 17px; margin-top: 14px; } .tiers { margin-top: 36px; }
+  .tier, .school { padding: 24px; } .price { font-size: 52px; }
+}

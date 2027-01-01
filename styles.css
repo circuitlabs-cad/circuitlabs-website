@@ -36,6 +36,7 @@ code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: .88em; }
 .nav { position: fixed; z-index: 20; top: 14px; left: 50%; translate: -50% 0; width: min(1200px, 100% - 32px); height: 58px; padding: 0 10px 0 18px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .nav nav { display: flex; gap: 4px; }
 .nav-link { color: #dde1e8; text-decoration: none; font-size: 15px; padding: 8px 14px; border-radius: 6px; transition: color 120ms, background 120ms; } .nav-link:hover { color: var(--t1); background: rgba(255, 255, 255, .1); }
+.nav-link { white-space: nowrap; } @media (max-width: 980px) { .nav nav { gap: 0; } .nav nav .nav-link { padding-inline: 9px; } }
 .nav .logo { color: #cdd3dc; }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--t2); text-decoration: none; font-size: 18px; letter-spacing: -.01em; } .logo b { color: var(--t1); font-weight: 600; }
 
