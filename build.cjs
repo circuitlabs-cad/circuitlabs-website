@@ -69,7 +69,7 @@ const page = (name, title, about, body) => `<!doctype html>
       ld['@graph'] = [...ld['@graph'].filter((n) => n['@type'] !== 'FAQPage'), { '@type': 'FAQPage', '@id': 'https://circuitlabs.ca/#faq', mainEntity: all }];
       return a + JSON.stringify(ld) + b;
     });
-    fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|pricing\.css|data\.js|main\.js|traces\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
+    fs.writeFileSync(at, html.replace(/(href|src)="(styles\.css|pricing\.css|data\.js|main\.js|traces\.js|local-price\.js|download\.js)(?:\?v=\w+)?"/g, (_, k, n) => `${k}="${n}?v=${stamp(n)}"`));
   }
   // the blog's posts are kept by our server; the page gets a copy for search engines and for when the server can't be reached, and so does this PC
   const copy = path.join(__dirname, '../server/downloads/blog-posts.json'), old = fs.existsSync(copy) ? JSON.parse(fs.readFileSync(copy, 'utf8')) : [];
