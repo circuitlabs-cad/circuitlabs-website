@@ -291,16 +291,16 @@ const page = ({ url, title, about, image, ld, body, marks = 'Arduino, ESP32 and 
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
-  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
-  <a class="btn small" href="/download">Download</a>
+  <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/pricing">Pricing</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
+  <div class="nav-go"><a class="btn small ghost" href="https://app.circuitlabs.ca"><span>CircuitLabs&nbsp;</span>Web</a><a class="btn small" href="/download">Download</a></div>
 </header>
 <main id="main" class="wrap">
 ${body}
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
-  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
-  <p>${marks} are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+  <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:${MAIL}">${MAIL}</a></nav>
+  <p>${marks} are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; ${new Date().getFullYear()} CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=${stamp('traces.js')}" defer></script>
 <script src="/projects.js?v=${stamp('projects.js')}" defer></script>
@@ -460,7 +460,7 @@ ${kinds.map((k) => `<section class="pj-group"><h2>${esc(k)}</h2>
 // other simulators, honestly. Say nothing about them that the question on the main page doesn't say, unless it was checked
 {
   const url = '/alternatives', title = 'Offline Wokwi and Tinkercad alternative for Windows', about = 'CircuitLabs is a free Windows app for simulating Arduino, ESP32 and Pico circuits offline. See when to use it, and when Wokwi or Tinkercad suits you better.', img = '/img/circuitlabs-3d-circuit-simulator.jpg';
-  const faq = [['Can I use my sketch from Wokwi or Tinkercad?', 'Your Arduino code, yes. Paste it into main.cpp, below the #include &lt;Arduino.h&gt; line. The wiring does not come along, so you build that again on the 3D bench.'], ['Is CircuitLabs free?', 'Yes. The beta is free and needs no account. The plan is that the app stays free after it, with small optional extras.'], ['Does it work without internet?', 'Yes. You need it to download the app, and the first time a project uses a new library.']];
+  const faq = [['Can I use my sketch from Wokwi or Tinkercad?', 'Your Arduino code, yes. Paste it into main.cpp, below the #include &lt;Arduino.h&gt; line. The wiring does not come along, so you build that again on the 3D bench.'], ['Is CircuitLabs free?', 'Yes. The app is free and needs no account. The plan is that it stays free after the beta, with <a href="/pricing">small optional extras</a>.'], ['Does it work without internet?', 'Yes. You need it to download the app, and the first time a project uses a new library.']];
   fs.writeFileSync(path.join(__dirname, 'alternatives.html'), page({
     url, title, about, image: img, marks: 'Arduino, ESP32, Raspberry Pi, Wokwi and Tinkercad',
     ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: about, url: SITE + url, image: SITE + img, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': SITE + '/#app' }, publisher: ORG },
@@ -470,11 +470,11 @@ ${kinds.map((k) => `<section class="pj-group"><h2>${esc(k)}</h2>
   <div class="pj-hero ph"><img src="/img/app/arduino-circuit-simulator-3d-view.webp" alt="An Arduino circuit on the 3D bench in CircuitLabs" width="1920" height="1080" fetchpriority="high"></div>
 </div>
 
-${SECTION.table('Which one to use', { id: 'choose', head: ['You want', 'Use'], rows: [['To work without internet', 'CircuitLabs'], ['A 3D bench where you plug parts into real holes', 'CircuitLabs'], ['The voltage and current of every part', 'CircuitLabs'], ['To simulate Wi-Fi', 'Wokwi'], ['A board other than the Uno, ESP32 DevKit V1 or Pico', 'Wokwi'], ['A Mac or Linux', 'Wokwi'], ['Nothing to install', 'Wokwi or Tinkercad']], text: 'You can also use both: test the wiring and the currents here, and the Wi-Fi part there.' })}
+${SECTION.table('Which one to use', { id: 'choose', head: ['You want', 'Use'], rows: [['To work without internet', 'CircuitLabs'], ['A 3D bench where you plug parts into real holes', 'CircuitLabs'], ['The voltage and current of every part', 'CircuitLabs'], ['To simulate Wi-Fi', 'Wokwi'], ['A board other than the Uno, ESP32 DevKit V1 or Pico', 'Wokwi'], ['A Mac or Linux', 'Wokwi, or CircuitLabs Web in a browser'], ['Nothing to install', 'Wokwi, Tinkercad or CircuitLabs Web']], text: 'You can also use both: test the wiring and the currents here, and the Wi-Fi part there.' })}
 
-${SECTION.steps('What you get here', [['Parts that can burn out', 'Forget a resistor or put 5 V on a 3.3 V pin and the app tells you what went wrong. Nothing real breaks.'], ['Your own code', 'C++ for the Arduino Uno and ESP32, MicroPython for the Raspberry Pi Pico. It runs on an emulated chip.'], ['Your files stay with you', 'Projects are saved on your PC. There is no account.']])}
+${SECTION.steps('What you get here', [['Parts that can burn out', 'Forget a resistor or put 5 V on a 3.3 V pin and the app tells you what went wrong. Nothing real breaks.'], ['Your own code', 'C++ for the Arduino Uno and ESP32, MicroPython for the Raspberry Pi Pico. It runs on an emulated chip.'], ['Your files stay with you', 'The app saves projects on your PC and needs no account.']])}
 
-${SECTION.list('What CircuitLabs cannot do yet', ['Wi-Fi, Bluetooth and anything that needs them', 'Boards other than the three above', 'Mac, Linux, phones and the browser', 'SD cards and RFID readers'])}
+${SECTION.list('What CircuitLabs cannot do yet', ['Wi-Fi, Bluetooth and anything that needs them', 'Boards other than the three above', 'An app for Mac, Linux or phones', 'SD cards and RFID readers'])}
 
 ${faqSection(faq)}
 
@@ -513,7 +513,7 @@ fs.writeFileSync(path.join(__dirname, '404.html'), page({
 
 // tools/page-dates.json remembers what every page said and since when; a page keeps its date until its own words, links or pictures change
 const DATES = path.join(root, 'tools', 'page-dates.json'), dates = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, 'utf8')) : {}, today = new Date().toLocaleDateString('en-CA');
-const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/alternatives', 'alternatives.html'], ['/blog', 'blog.html'], ...BLOG_PAGES, ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/parts/', 'parts/index.html'], ...GUIDES.map((g) => ['/parts/' + g.slug, 'parts/' + g.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
+const PAGES = [['/', 'index.html'], ['/download', 'download.html'], ['/pricing', 'pricing.html'], ...SIMULATORS.map((s) => ['/' + s.slug, s.slug + '.html']), ['/alternatives', 'alternatives.html'], ['/blog', 'blog.html'], ...BLOG_PAGES, ['/projects/', 'projects/index.html'], ...PROJECTS.map((p) => ['/projects/' + p.slug, 'projects/' + p.slug + '.html']), ['/parts/', 'parts/index.html'], ...GUIDES.map((g) => ['/parts/' + g.slug, 'parts/' + g.slug + '.html']), ['/terms.html', 'terms.html'], ['/privacy.html', 'privacy.html']];
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${PAGES.map(([url, file]) => {
   const html = fs.readFileSync(path.join(__dirname, file), 'utf8'), says = (html.match(/<title>[^<]*|<meta name="description"[^>]*/g) ?? []).join() + (html.match(/<main[\s\S]*<\/main>/) ?? [''])[0].replace(/\?v=\w+/g, '');
   const hash = require('crypto').createHash('sha256').update(says).digest('hex').slice(0, 16), old = dates[url];
@@ -527,10 +527,11 @@ fs.writeFileSync(path.join(__dirname, 'llms.txt'), `# CircuitLabs
 
 > A free, offline 3D circuit simulator for Windows 10 and 11. It runs your own Arduino Uno and ESP32 code (C++) and Raspberry Pi Pico code (MicroPython) on emulated chips, and calculates the voltage and current of every part. Public beta, no account.
 
-Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. There is no Mac, Linux or browser version. CircuitLabs is not related to CircuitLab.
+Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. The app is for Windows; CircuitLabs Web (https://app.circuitlabs.ca) is a new version that runs in a browser, with a Google sign-in. The simulator is free; a course of 382 lessons is an optional paid extra. CircuitLabs is not related to CircuitLab.
 
 ## Start
 - [Download](${SITE}/download)
+- [Pricing](${SITE}/pricing)
 ${SIMULATORS.map((s) => `- [${s.title}](${SITE}/${s.slug})`).join('\n')}
 - [Compared with Wokwi and Tinkercad](${SITE}/alternatives)
 

@@ -11,7 +11,7 @@
 <meta property="og:title" content="Offline Wokwi and Tinkercad alternative for Windows"><meta property="og:description" content="CircuitLabs is a free Windows app for simulating Arduino, ESP32 and Pico circuits offline. See when to use it, and when Wokwi or Tinkercad suits you better."><meta property="og:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg">
 <link rel="icon" href="/brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Offline Wokwi and Tinkercad alternative for Windows","description":"CircuitLabs is a free Windows app for simulating Arduino, ESP32 and Pico circuits offline. See when to use it, and when Wokwi or Tinkercad suits you better.","url":"https://circuitlabs.ca/alternatives","image":"https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg","isPartOf":{"@id":"https://circuitlabs.ca/#site"},"about":{"@id":"https://circuitlabs.ca/#app"},"publisher":{"@type":"Organization","name":"CircuitLabs","url":"https://circuitlabs.ca/","email":"hello@circuitlabs.ca"}}</script>
-<link rel="stylesheet" href="/styles.css?v=c2a9b113db"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
+<link rel="stylesheet" href="/styles.css?v=dd779d24e2"><link rel="stylesheet" href="/projects.css?v=7f866d5e4d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pj">
@@ -20,7 +20,7 @@
 <header class="nav">
   <a class="logo" href="/" aria-label="CircuitLabs, main page"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="26" height="26"><span><b>Circuit</b>Labs</span></a>
   <nav aria-label="Page"><a class="nav-link" href="/#app">The app</a><a class="nav-link" href="/projects/">Projects</a><a class="nav-link" href="/blog">Blog</a><a class="nav-link" href="/parts/">Parts</a><a class="nav-link" href="/pricing">Pricing</a><a class="nav-link" href="/#questions">Q&amp;A</a></nav>
-  <a class="btn small" href="/download">Download</a>
+  <div class="nav-go"><a class="btn small ghost" href="https://app.circuitlabs.ca"><span>CircuitLabs&nbsp;</span>Web</a><a class="btn small" href="/download">Download</a></div>
 </header>
 <main id="main" class="wrap">
 <div class="pj-top">
@@ -30,23 +30,23 @@
 </div>
 
 <section class="pj-table" id="choose"><h2>Which one to use</h2>
-<table><thead><tr><th scope="col">You want</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">To work without internet</th><td>CircuitLabs</td></tr><tr><th scope="row">A 3D bench where you plug parts into real holes</th><td>CircuitLabs</td></tr><tr><th scope="row">The voltage and current of every part</th><td>CircuitLabs</td></tr><tr><th scope="row">To simulate Wi-Fi</th><td>Wokwi</td></tr><tr><th scope="row">A board other than the Uno, ESP32 DevKit V1 or Pico</th><td>Wokwi</td></tr><tr><th scope="row">A Mac or Linux</th><td>Wokwi</td></tr><tr><th scope="row">Nothing to install</th><td>Wokwi or Tinkercad</td></tr></tbody></table><p class="pj-libs">You can also use both: test the wiring and the currents here, and the Wi-Fi part there.</p></section>
+<table><thead><tr><th scope="col">You want</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">To work without internet</th><td>CircuitLabs</td></tr><tr><th scope="row">A 3D bench where you plug parts into real holes</th><td>CircuitLabs</td></tr><tr><th scope="row">The voltage and current of every part</th><td>CircuitLabs</td></tr><tr><th scope="row">To simulate Wi-Fi</th><td>Wokwi</td></tr><tr><th scope="row">A board other than the Uno, ESP32 DevKit V1 or Pico</th><td>Wokwi</td></tr><tr><th scope="row">A Mac or Linux</th><td>Wokwi, or CircuitLabs Web in a browser</td></tr><tr><th scope="row">Nothing to install</th><td>Wokwi, Tinkercad or CircuitLabs Web</td></tr></tbody></table><p class="pj-libs">You can also use both: test the wiring and the currents here, and the Wi-Fi part there.</p></section>
 
 <section><h2>What you get here</h2>
-<div class="pj-how"><div><h3>Parts that can burn out</h3><p>Forget a resistor or put 5 V on a 3.3 V pin and the app tells you what went wrong. Nothing real breaks.</p></div><div><h3>Your own code</h3><p>C++ for the Arduino Uno and ESP32, MicroPython for the Raspberry Pi Pico. It runs on an emulated chip.</p></div><div><h3>Your files stay with you</h3><p>Projects are saved on your PC. There is no account.</p></div></div></section>
+<div class="pj-how"><div><h3>Parts that can burn out</h3><p>Forget a resistor or put 5 V on a 3.3 V pin and the app tells you what went wrong. Nothing real breaks.</p></div><div><h3>Your own code</h3><p>C++ for the Arduino Uno and ESP32, MicroPython for the Raspberry Pi Pico. It runs on an emulated chip.</p></div><div><h3>Your files stay with you</h3><p>The app saves projects on your PC and needs no account.</p></div></div></section>
 
 <section class="pj-plain"><h2>What CircuitLabs cannot do yet</h2>
-<ul><li>Wi-Fi, Bluetooth and anything that needs them</li><li>Boards other than the three above</li><li>Mac, Linux, phones and the browser</li><li>SD cards and RFID readers</li></ul></section>
+<ul><li>Wi-Fi, Bluetooth and anything that needs them</li><li>Boards other than the three above</li><li>An app for Mac, Linux or phones</li><li>SD cards and RFID readers</li></ul></section>
 
 <section class="pj-faq"><h2>Questions</h2>
-<div><details><summary>Can I use my sketch from Wokwi or Tinkercad?</summary><p>Your Arduino code, yes. Paste it into main.cpp, below the #include &lt;Arduino.h&gt; line. The wiring does not come along, so you build that again on the 3D bench.</p></details><details><summary>Is CircuitLabs free?</summary><p>Yes. The beta is free and needs no account. The plan is that the app stays free after it, with small optional extras.</p></details><details><summary>Does it work without internet?</summary><p>Yes. You need it to download the app, and the first time a project uses a new library.</p></details></div></section>
+<div><details><summary>Can I use my sketch from Wokwi or Tinkercad?</summary><p>Your Arduino code, yes. Paste it into main.cpp, below the #include &lt;Arduino.h&gt; line. The wiring does not come along, so you build that again on the 3D bench.</p></details><details><summary>Is CircuitLabs free?</summary><p>Yes. The app is free and needs no account. The plan is that it stays free after the beta, with <a href="/pricing">small optional extras</a>.</p></details><details><summary>Does it work without internet?</summary><p>Yes. You need it to download the app, and the first time a project uses a new library.</p></details></div></section>
 
 <section class="pj-try"><div><h2>See if it fits you</h2><p>Look at the <a href="/parts/">parts</a> and the <a href="/projects/">projects</a> first, or start with the <a href="/esp32-simulator">ESP32</a>, <a href="/arduino-simulator">Arduino</a> or <a href="/raspberry-pi-pico-simulator">Pico</a> page.</p></div><a class="btn" href="/download">Download the free beta</a></section>
 </main>
 <footer><div class="wrap">
   <span class="logo"><img src="/brand/logo-mark.svg" alt="CircuitLabs logo" width="22" height="22"><span><b>Circuit</b>Labs</span></span>
   <nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/parts/">Parts</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/esp32-simulator">ESP32 simulator</a><a href="/arduino-simulator">Arduino simulator</a><a href="/raspberry-pi-pico-simulator">Pico simulator</a><a href="/breadboard-simulator">Breadboard simulator</a><a href="/alternatives">Compare simulators</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a></nav>
-  <p>Arduino, ESP32, Raspberry Pi, Wokwi and Tinkercad are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2026 CircuitLabs. All rights reserved.</p>
+  <p>Arduino, ESP32, Raspberry Pi, Wokwi and Tinkercad are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders from the app.<br>&copy; 2027 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="/traces.js?v=cd7552f92d" defer></script>
 <script src="/projects.js?v=71524751a2" defer></script>

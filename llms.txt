@@ -2,10 +2,11 @@
 
 > A free, offline 3D circuit simulator for Windows 10 and 11. It runs your own Arduino Uno and ESP32 code (C++) and Raspberry Pi Pico code (MicroPython) on emulated chips, and calculates the voltage and current of every part. Public beta, no account.
 
-Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. There is no Mac, Linux or browser version. CircuitLabs is not related to CircuitLab.
+Not simulated yet: Wi-Fi, Bluetooth, SD cards, RFID readers, and boards other than the ESP32 DevKit V1, Arduino Uno R3 and Raspberry Pi Pico. The app is for Windows; CircuitLabs Web (https://app.circuitlabs.ca) is a new version that runs in a browser, with a Google sign-in. The simulator is free; a course of 382 lessons is an optional paid extra. CircuitLabs is not related to CircuitLab.
 
 ## Start
 - [Download](https://circuitlabs.ca/download)
+- [Pricing](https://circuitlabs.ca/pricing)
 - [Offline ESP32 simulator for Windows](https://circuitlabs.ca/esp32-simulator)
 - [Free offline Arduino Uno simulator for Windows](https://circuitlabs.ca/arduino-simulator)
 - [Raspberry Pi Pico simulator for Windows](https://circuitlabs.ca/raspberry-pi-pico-simulator)
