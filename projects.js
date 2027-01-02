@@ -17,3 +17,15 @@ if (src && src.scrollHeight > 760) {
   // someone selecting or tabbing into the code wants all of it
   src.addEventListener('focus', open, { once: true });
 }
+
+// the parts page: shows only the parts whose name has every word that is typed
+const find = document.getElementById('find');
+if (find) {
+  find.parentElement.hidden = false; const kinds = [...document.querySelectorAll('.pj-kind')].map((el) => ({ el, tiles: [...el.querySelectorAll('li')].map((li) => ({ li, name: li.textContent.toLowerCase() })) }));
+  const show = () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false; document.querySelector('.jump').hidden = words.length > 0;
+    for (const k of kinds) { let n = 0; for (const t of k.tiles) { const on = words.every((w) => t.name.includes(w)); t.li.hidden = !on; n += on; } k.el.hidden = !n; any ||= n > 0; }
+    document.getElementById('none').hidden = any;
+  };
+  find.addEventListener('input', show); show();
+}

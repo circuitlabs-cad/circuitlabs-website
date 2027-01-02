@@ -319,7 +319,7 @@
   const site = window.SITE;
   if (!site) return;
 
-  // every part, in three rows that slide in alternating directions (they rest while they are off the screen)
+  // every part, in three rows that slide in alternating directions (they rest only while they are off the screen, never under the mouse)
   new IntersectionObserver((es) => $('#wall').classList.toggle('near', es.at(-1).isIntersecting), { rootMargin: '20% 0px' }).observe($('#wall'));
   const card = (p) => {
     const el = document.createElement('div'); el.className = 'part'; el.title = p.name;
@@ -328,8 +328,8 @@
     const name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
     ph.append(img); el.append(ph, name); watch(ph); return el;
   };
-  $('#count').textContent = site.shown; $('.now').textContent = site.parts.length;
-  const all = $('#all'); all.addEventListener('click', () => { const on = $('#wall').classList.toggle('open'); all.textContent = on ? 'Show less' : 'See every part'; all.setAttribute('aria-expanded', on); if (!on) $('#parts').scrollIntoView({ block: 'start' }); });
+  $('#count').textContent = site.shown;
+  const all = $('#all'); all.addEventListener('click', () => { const on = $('#wall').classList.toggle('open'); $('span', all).textContent = on ? 'Show less' : 'See every part'; all.setAttribute('aria-expanded', on); if (!on) $('#parts').scrollIntoView({ block: 'start' }); });
   const belts = $('#belts'), rows = [[], [], []];
   site.parts.forEach((p, i) => rows[i % 3].push(p));
   rows.forEach((row, i) => {

@@ -13,7 +13,7 @@
 <link rel="icon" href="brand/app-icon-256.png" type="image/png" sizes="256x256">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://circuitlabs.ca/#site","name":"CircuitLabs","alternateName":"circuitlabs.ca","url":"https://circuitlabs.ca/"},{"@type":"Organization","@id":"https://circuitlabs.ca/#org","name":"CircuitLabs","url":"https://circuitlabs.ca/","logo":"https://circuitlabs.ca/brand/app-icon-256.png","email":"hello@circuitlabs.ca"},{"@type":"SoftwareApplication","@id":"https://circuitlabs.ca/#app","name":"CircuitLabs","url":"https://circuitlabs.ca/","description":"An offline 3D circuit simulator for Windows that runs your own ESP32, Arduino Uno and Raspberry Pi Pico code on a virtual breadboard.","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11","featureList":["3D breadboard and wiring","Arduino Uno R3, ESP32 DevKit V1 and Raspberry Pi Pico","Runs C++ and MicroPython code","Voltage and current simulation","Schematic view","Multimeter, oscilloscope and logic analyzer","Works offline"],"screenshot":"https://circuitlabs.ca/img/app/arduino-circuit-simulator-3d-view.webp","softwareVersion":"0.4.6","downloadUrl":"https://circuitlabs.ca/download","image":"https://circuitlabs.ca/img/circuitlabs-3d-circuit-simulator.jpg","publisher":{"@id":"https://circuitlabs.ca/#org"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CAD"}},{"@type":"VideoObject","@id":"https://circuitlabs.ca/#video","name":"CircuitLabs: a 3D circuit simulator for Arduino, ESP32 and Pico","description":"A 39 second look at CircuitLabs: build an Arduino circuit in 3D, write the code, simulate it, and make your mistakes before they cost you a part.","thumbnailUrl":"https://circuitlabs.ca/img/circuitlabs-video.webp","contentUrl":"https://circuitlabs.ca/video/circuitlabs-3d-circuit-simulator.mp4","uploadDate":"2026-12-25T12:00:00-05:00","duration":"PT39S","publisher":{"@id":"https://circuitlabs.ca/#org"}},{"@type":"FAQPage","@id":"https://circuitlabs.ca/#faq","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The simulator is free and the parts shown on this page are included. The Windows app does not ask for an account. The web version has you sign in with Google."}},{"@type":"Question","name":"Am I limited to the parts in the app?","acceptedAnswer":{"@type":"Answer","text":"No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content will be free to use and opens in a later version. Until then, you can already import your own part files."}},{"@type":"Question","name":"What does beta mean?","acceptedAnswer":{"@type":"Answer","text":"The app works, but it is not finished. You may find bugs, and things can change between versions. Save your projects often, and tell us about problems at hello@circuitlabs.ca."}},{"@type":"Question","name":"Windows shows a warning when I open the installer. Why?","acceptedAnswer":{"@type":"Answer","text":"The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one shown on the download page. If they differ, do not run it."}},{"@type":"Question","name":"Which boards can I program?","acceptedAnswer":{"@type":"Answer","text":"The ESP32 DevKit V1 and the Arduino Uno R3 in C++, and the Raspberry Pi Pico in Python (MicroPython). You can switch a project from one board to another, and the wires move to the matching pins. See what works: ESP32 simulator, Arduino Uno simulator and Raspberry Pi Pico simulator."}},{"@type":"Question","name":"Do I need a board to build a circuit?","acceptedAnswer":{"@type":"Answer","text":"No. Batteries, resistors, LEDs, transistors and 555 timers work on their own. More about the breadboard simulator."}},{"@type":"Question","name":"Will my circuit behave exactly like this in real life?","acceptedAnswer":{"@type":"Answer","text":"No. A simulation is an approximation and real parts vary. Use it to learn and to catch mistakes, and check the datasheet before you power real hardware."}},{"@type":"Question","name":"How is it different from Wokwi or Tinkercad?","acceptedAnswer":{"@type":"Answer","text":"Those are mainly used in a web browser. CircuitLabs is first of all a Windows app that works offline, with a 3D bench and a voltage and current for every part. It has three boards for now and no Wi-Fi simulation. If you need more boards or Wi-Fi, Wokwi is the better choice today."}},{"@type":"Question","name":"Does it work on Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"The app is for Windows. On other computers you can use CircuitLabs Web in a browser, with a Google account. It is new, and so far we have only tested it in Edge on Windows."}}]}]}</script>
 <link rel="preload" as="image" href="img/cine/3d-circuit-simulator-arduino-breadboard.webp">
-<link rel="stylesheet" href="styles.css?v=fb77ac246d">
+<link rel="stylesheet" href="styles.css?v=493171e9fe">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,9 +33,9 @@
     <div class="hero-shot"><img src="img/cine/3d-circuit-simulator-arduino-breadboard.webp" alt="A 3D breadboard circuit in the simulator: an Arduino Uno, a relay, a soil sensor, a motor and batteries" width="1920" height="1080" fetchpriority="high"></div>
     <div class="hero-text wrap">
       <h1>Build, simulate and program real circuits.</h1>
-      <p class="lead">CircuitLabs is a 3D circuit simulator for Windows that works offline. Wire up the parts, run your own ESP32, Arduino Uno or Raspberry Pi Pico code on them, and find the mistakes before you solder anything.</p>
+      <p class="lead">A 3D circuit simulator that runs your own Arduino, ESP32 and Pico code.</p>
       <div class="actions"><a class="btn" href="/download">Download the beta</a><a class="btn ghost play" id="play" href="/video/circuitlabs-3d-circuit-simulator.mp4"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 1.6v10.8a.8.8 0 0 0 1.2.7l9-5.4a.8.8 0 0 0 0-1.4l-9-5.4A.8.8 0 0 0 1 1.6z" fill="currentColor"/></svg>Watch the video</a></div>
-      <p class="fine">Free beta for Windows 10 and 11, no account needed. <a href="/download#requirements">Requirements</a><br>Or <a href="#download">sign up and use it in your browser</a>.</p>
+      <p class="fine">Free for Windows, or <a href="#download">in your browser</a>.</p>
     </div>
 
     <div class="whole">
@@ -66,27 +66,27 @@
     <div class="boards">
       <h2>Pick your board</h2>
       <div class="row"><div class="board" data-seq="uno"><div class="turn"><img decoding="async" src="img/motion/arduino-uno-r3-3d-model.webp" alt="3D model of an Arduino Uno R3" width="1200" height="900" loading="lazy"></div><div class="tag"><b>Arduino Uno R3</b><span>C++</span></div></div><div class="board" data-seq="esp32"><div class="turn"><img decoding="async" src="img/motion/esp32-devkit-v1-3d-model.webp" alt="3D model of an ESP32 DevKit V1" width="1200" height="900" loading="lazy"></div><div class="tag"><b>ESP32 DevKit V1</b><span>C++</span></div></div><div class="board" data-seq="pico"><div class="turn"><img decoding="async" src="img/motion/raspberry-pi-pico-3d-model.webp" alt="3D model of a Raspberry Pi Pico" width="1200" height="900" loading="lazy"></div><div class="tag"><b>Raspberry Pi Pico</b><span>Python</span></div></div></div>
-      <p>Switch a project to another board and the wires move to the matching pins.</p>
+      <p>Or choose from a wider selection of <a href="#parts">107 parts</a> in the desktop app.</p>
     </div>
 
     <article class="scene">
       <div class="scene-pic ph" data-seq="lcd"><img decoding="async" src="img/motion/arduino-lcd-display-simulation.webp" alt="Close-up of an LCD showing the menu entry Blink, 3 of 5" width="1920" height="1080" loading="lazy"></div>
-      <div class="scene-text"><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated microcontroller. Displays show what your code tells them, and the serial monitor prints what your code prints. Works with C++ and Python.</p></div>
+      <div class="scene-text"><h2>It runs your firmware</h2><p>Your sketch is compiled and runs on an emulated chip, in C++ or Python.</p></div>
       <p class="fact">The text on this display was sent by the sketch.</p>
     </article>
     <article class="scene">
       <div class="scene-pic ph" data-seq="led"><img decoding="async" src="img/motion/led-resistor-breadboard-circuit.webp" alt="Close-up of a lit red LED, a resistor and a knob on a breadboard" width="1920" height="1080" loading="lazy"></div>
-      <div class="scene-text"><h2>Every voltage is calculated</h2><p>The simulator solves the voltage and current through every part. Parts are modelled on their datasheets, so you can see whether an idea works before you spend money on it.</p></div>
+      <div class="scene-text"><h2>Every voltage is calculated</h2><p>Parts follow their datasheets, so you see if an idea works before you buy anything.</p></div>
       <p class="fact">Turning this knob changes a real voltage in the simulation.</p>
     </article>
     <article class="scene">
       <div class="scene-pic ph" data-seq="relay"><img decoding="async" src="img/motion/relay-module-arduino-wiring.webp" alt="Close-up of a blue relay module with red and black wires" width="1920" height="1080" loading="lazy"></div>
-      <div class="scene-text"><h2>Ready for the real build</h2><p>Wiring checks point out likely mistakes, the logic analyzer shows the signals, and the bill of materials lists what to buy.</p></div>
+      <div class="scene-text"><h2>Ready for the real build</h2><p>It points out likely wiring mistakes and lists the parts to buy.</p></div>
       <p class="fact">This relay switches a water pump when the soil is dry.</p>
     </article>
     <article class="scene">
       <div class="scene-pic ph" data-seq="matrix"><img decoding="async" src="img/motion/8x8-rgb-led-matrix-arduino.webp" alt="An 8 by 8 LED matrix lit in blue and white on a dark bench" width="1920" height="1080" loading="lazy"></div>
-      <div class="scene-text"><h2>Start from something that works</h2><p>Open an example that already works, and learn from it.</p></div>
+      <div class="scene-text"><h2>Start from something that works</h2><p>Open an example, run it, then make it your own.</p></div>
       <p class="fact">64 LEDs, one data wire.</p>
     </article>
   </div>
@@ -96,22 +96,22 @@
   <div class="parts-in">
   <div class="wrap parts-head reveal">
     <h2><span id="count">107</span> parts and counting</h2>
-    <p>Boards, sensors, displays, motors and the small stuff in between. <span class="now">106</span> are in the free beta now, with more on the way.</p>
+    <p>All of them are free. Parts we add from now on come with <a href="/pricing">Pro</a>.</p>
   </div>
   <div class="wall" id="wall"><div class="belts" id="belts"></div></div>
-  <p class="all-btn"><button class="btn ghost" id="all" type="button" aria-expanded="false" aria-controls="wall">See every part</button></p>
-  <p class="all-btn"><a href="/parts/">Wiring and code for popular parts</a></p>
+  <div class="all-btn"><button class="btn light" id="all" type="button" aria-expanded="false" aria-controls="wall"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.600"/></svg><span>See every part</span></button><a class="btn ghost" href="/parts/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5"/></svg>Wiring and code</a></div>
   </div>
 </section>
 
 <section class="get wrap reveal" id="download">
   <h2>Ready to build something?</h2>
-  <p>Free, and planned to stay free <a href="#free">after the beta</a>.</p>
+  <p>Both are free, and the plan is to <a href="#free">keep them free</a>.</p>
   <div class="ways">
-  <div><h3>On your PC</h3><p>For Windows 10 and 11. Works offline, no account needed.</p>
-  <a class="btn big-btn" href="/download"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 2.500v10M5.800 8.500L10 12.700l4.200-4.200M3 17h14"/></svg>Download now</a></div>
-  <div><h3>In your browser</h3><p>Nothing to install. Sign up with your Google account first.</p>
-  <a class="btn ghost big-btn" href="https://app.circuitlabs.ca">Sign up free</a></div>
+  <div class="way"><span class="way-i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8.500 20.500h7M12 17v3.500"/></svg></span><h3>Desktop App</h3><p>For Windows 10 and 11. Works offline, no account needed.</p>
+  <a class="btn" href="/download">Download</a></div>
+  <div class="way-or"><span>or</span></div>
+  <div class="way"><span class="way-i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></span><h3>Web App</h3><p>Runs in your browser, nothing to install. Sign in with Google.</p>
+  <a class="btn light" href="https://app.circuitlabs.ca">Open in browser</a></div>
   </div>
 </section>
 
@@ -119,7 +119,7 @@
   <h2 class="reveal">Q&amp;A</h2>
   <div class="reveal">
     <details><summary>Is it really free?</summary><p>Yes. The simulator is free and the parts shown on this page are included. The Windows app does not ask for an account. The web version has you sign in with Google.</p></details>
-    <details id="free"><summary>Will it stay free after the beta?</summary><p>That is the plan. The simulator itself stays free, and you can add small extras if you want them. The first one is a full course of lessons: see <a href="/pricing">pricing</a>. There will also be an open Marketplace where people share the parts and projects they made, and those will be free to use.</p></details>
+    <details id="free"><summary>Will it stay free after the beta?</summary><p>That is the plan. The simulator and the 107 parts it has today stay free. Extras are optional: a full course of lessons, and Pro, which also has the parts we add from now on. See <a href="/pricing">pricing</a>. There will also be an open Marketplace where people share the parts and projects they made, and those will be free to use.</p></details>
     <details><summary><span>Am I limited to the parts in the app?</span></summary><p>No. CircuitLabs has a Marketplace built into the app, made for getting many more parts and projects from us and from the community. Community content will be free to use and opens in a later version. Until then, you can already import your own part files.</p></details>
     <details><summary>What does beta mean?</summary><p>The app works, but it is not finished. You may find bugs, and things can change between versions. Save your projects often, and tell us about problems at <a href="mailto:hello@circuitlabs.ca">hello@circuitlabs.ca</a>.</p></details>
     <details><summary>Windows shows a warning when I open the installer. Why?</summary><p>The app is new and not code-signed yet, so Windows may not recognise the publisher. Compare the file's SHA-256 with the one shown on the <a href="/download">download page</a>. If they differ, do not run it.</p></details>
@@ -143,8 +143,8 @@
   <p>Arduino, ESP32, Wokwi and Tinkercad are trademarks of their owners. CircuitLabs is not affiliated with them. Pictures on this page are renders and screenshots from the app.<br>&copy; 2027 CircuitLabs. All rights reserved.</p>
 </div></footer>
 <script src="data.js?v=6a23fc9a58" defer></script>
-<script src="traces.js?v=cd7552f92d" defer></script>
-<script src="main.js?v=ef45b0d4db" defer></script>
+<script src="traces.js?v=e8d878907f" defer></script>
+<script src="main.js?v=88e9551f1c" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a75f0e126a4a4bbbbdfa5f929f756bb4"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/visit.js?v=f002addec3" defer></script></body>
 </html>

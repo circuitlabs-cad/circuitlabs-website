@@ -375,9 +375,9 @@ ${faqSection(p.faq)}
 fs.writeFileSync(path.join(out, 'index.html'), page({
   url: '/projects/', title: 'Arduino, ESP32 and Pico projects to build and simulate', about: 'Arduino Uno, ESP32 and Raspberry Pi Pico projects with wiring, clean code and pictures. Build them in the free CircuitLabs simulator before you buy the parts.', image: `/img/projects/${PROJECTS.find((p) => p.slug === 'lcd-menu').pics}.webp`,
   ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/projects/${p.slug}` })) },
-  body: `<div class="pj-list"><h1>Arduino, ESP32 and Pico projects</h1><p class="lead">Complete circuits with wiring and code. Each one comes with CircuitLabs, ready to run. New to Arduino? Start with the <a href="/projects/blink-led">blinking LED</a>.</p></div>
-${[['Arduino Uno projects', undefined], ['ESP32 projects', 'esp32'], ['Raspberry Pi Pico projects', 'pico']].map(([h, b]) => `<section class="pj-group"><h2>${h}</h2>
-<div class="pj-cards three">${PROJECTS.filter((p) => p.board === b).map((p) => card(p)).join('\n')}</div></section>`).join('\n')}`,
+  body: `<div class="pj-list"><h1>Projects</h1><p class="lead">Complete circuits with wiring and code, ready to run.</p></div>
+${[['Arduino Uno projects', undefined, 'arduino-uno-r3', 'C++'], ['ESP32 projects', 'esp32', 'esp32-devkit-v1', 'C++'], ['Raspberry Pi Pico projects', 'pico', 'raspberry-pi-pico', 'Python']].map(([h, b, pic, lang]) => { const l = PROJECTS.filter((p) => p.board === b); return `<section class="pj-board" id="${b ?? 'arduino'}"><header><img src="/img/motion/${pic}-3d-model.webp" alt="" width="1200" height="900" loading="lazy"><h2>${h}</h2><p>${l.length} project${l.length > 1 ? 's' : ''} in ${lang}</p></header>
+<div class="pj-cards">${l.map((p) => card(p)).join('\n')}</div></section>`; }).join('\n')}`,
 }));
 // the building blocks of a simulator page
 const rowsOf = (head, rows) => `<table>${head ? `<thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
@@ -446,14 +446,16 @@ ${near.length ? `
 <section class="pj-try"><div><h2>Build it before you buy it</h2><p>CircuitLabs is a free 3D circuit simulator for Windows. It runs your code and works offline.</p>${g.also ? `<p class="pj-more">More about the <a href="${g.also[0]}">${esc(g.also[1])}</a></p>` : ''}</div><a class="btn" href="/download">Download the free beta</a></section>`,
     }));
   }
-  const kinds = [...new Set(all.map((p) => p.category))];
+  const kinds = [...new Set(all.map((p) => p.category))], anchor = (k) => k.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   fs.writeFileSync(path.join(dir, 'index.html'), page({
     url: '/parts/', title: 'Parts list: sensors, displays, motors and chips', about: `All ${all.length} parts in the free CircuitLabs simulator, from the HC-SR04 and SSD1306 to servos and the 555 timer. With pinouts, wiring and code for the popular ones.`, image: '/img/circuitlabs-3d-circuit-simulator.jpg',
     ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'ItemList', name: 'Parts with wiring and code', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `${SITE}/parts/${g.slug}` })) }, crumbs(['Parts', '/parts/'])] },
-    body: `<div class="pj-list"><h1>Parts in CircuitLabs</h1><p class="lead">${all.length} parts to build with, all in the free beta. Pick one below for its pinout, wiring and a short sketch.</p></div>
-<section class="pj-group"><h2>With wiring and code</h2>
+    body: `<div class="pj-list pj-find"><div><h1>Parts</h1><p class="lead">${all.length} parts, all free.</p></div><label class="find" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><input type="search" id="find" placeholder="Search parts" aria-label="Search parts" autocomplete="off"></label></div>
+<nav class="jump" aria-label="Kinds of parts"><a href="#guides">Guides</a>${kinds.map((k) => `<a href="#${anchor(k)}">${esc(k)}</a>`).join('')}</nav>
+<p class="lead" id="none" hidden>No part with that name.</p>
+<section class="pj-kind" id="guides"><h2>Guides with wiring and code</h2>
 <ul class="pj-parts">${GUIDES.map((g) => guideTile(g.slug)).join('')}</ul></section>
-${kinds.map((k) => `<section class="pj-group"><h2>${esc(k)}</h2>
+${kinds.map((k) => `<section class="pj-kind" id="${anchor(k)}"><h2>${esc(k)}</h2>
 <ul class="pj-parts">${all.filter((p) => p.category === k).map(tile).join('')}</ul></section>`).join('\n')}`,
   }));
 }
