@@ -1,5 +1,5 @@
 /* The pricing page only; everything shared is in styles.css.
-   Each plan wears the CircuitLabs mark: grey (Free), blue with a graduation-cap add-on (Lessons), glowing with sparks (Pro). */
+   Each plan wears the CircuitLabs mark: grey (Free), blue with a graduation-cap badge (Lessons), glowing with sparks (Pro). */
 [data-payments=soon] .when-live, [data-payments=live] .when-soon { display: none; }
 
 .p-head { padding-top: 148px; text-align: center; }
@@ -20,12 +20,12 @@
 .tier li::before { content: ''; position: absolute; left: 3px; top: 5px; width: 6px; height: 11px; border: solid var(--atext); border-width: 0 2px 2px 0; transform: rotate(42deg); }
 .tier .btn { width: 100%; }
 
-/* the mark: grey, blue with an add-on, or glowing with sparks all around the jumper's pin */
+/* the mark: grey, blue with a badge, or glowing with sparks all around the jumper's pin */
 .emblem { display: block; width: calc(100% + 32px); max-width: none; height: auto; margin-bottom: 26px; overflow: visible; }
 .c-side { fill: #6686df; } .c-face { fill: #7398fd; } .shell { fill: #747474; } .pin { fill: #b0b0b0; }
 .t-free .c-side { fill: #434a55; } .t-free .c-face { fill: #5d6572; } .t-free .shell { fill: #6b6f77; } .t-free .pin { fill: #999ea6; }
-/* an add-on that plugs onto the pin: a small module with a graduation cap on it */
-.addon .plug { fill: #1f4fb0; } .addon .box { fill: #2f6feb; stroke: #5b8ff5; stroke-width: .5; } .addon .cap { fill: #fff; } .addon .tassel { fill: none; stroke: #fff; stroke-width: .8; stroke-linecap: round; }
+/* a round badge with a graduation cap, cut into the mark's corner */
+.badge { fill: #fff; } .badge circle { fill: #2f6feb; } .badge .tassel { fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round; }
 .t-pro { border-color: rgba(140, 195, 255, .6); box-shadow: 0 0 22px rgba(125, 190, 255, .2), 0 0 90px rgba(110, 180, 255, .16); }
 .t-pro .emblem { filter: drop-shadow(0 0 7px rgba(125, 165, 255, .75)) drop-shadow(0 0 26px rgba(95, 145, 255, .55)); }
 .t-pro .c-side { fill: #7fa0ff; } .t-pro .c-face { fill: #9db9ff; } .t-pro .pin { fill: #dfe6f5; }
